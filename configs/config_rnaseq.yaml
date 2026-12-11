@@ -1,0 +1,332 @@
+# ==============================================================================
+# CONFIGURACIÓN ESPECÍFICA DE TRANSCRIPTÓMICA (config_rnaseq.yaml)
+# Proyecto: Clasificación Multimodal de Gliomas (RNA-Seq + WSI)
+# Marco de referencia: incorpora principios y buenas prácticas de transparencia, reproducibilidad y trazabilidad inspirados en el marco TRUST (Vo & Le, 2026)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 0. DESCARGA DE CONTEOS CRUDOS (scripts/01_download_rnaseq.py)
+# ------------------------------------------------------------------------------
+download:
+  selection:                              # Desempate determinista: 1 muestra por paciente
+    sample_type_priority: ["01", "02"]    # a) Primario ('01') > Recurrente ('02') > resto. b) mayor `size`; c) `file_id` alfabético
+  metadata:
+    variable_aliases:                     # Nombre en pvca.random_effects -> columna de patient_splits.csv
+      TSS: "tss_code"
+  transfer:
+    method: "gdc-client"                  # gdc-client (exige el binario en el PATH del entorno activo) | http (explícito)
+    n_workers: 8                          # Descargas simultáneas (gdc-client -n / hilos HTTP)
+    max_attempts: 5                       # Reintentos por archivo (red o MD5 incorrecto)
+    backoff_seconds: 2.0                  # Espera inicial; se duplica en cada reintento
+    chunk_size_bytes: 1048576
+    timeout_seconds: 120
+
+# ------------------------------------------------------------------------------
+# 1. PREPROCESAMIENTO Y LIMPIEZA DE DATOS TRANSCRIPTÓMICOS
+# ------------------------------------------------------------------------------
+preprocessing:
+  ensembl_cleaning:
+    remove_version: true                  # Elimina versión de catálogo (ej. ENSG00000138413.12 -> ENSG00000138413)
+    deduplication_strategy: "max_median"  # En duplicados, conserva la entrada con mayor expresión mediana
+
+  biotypes:
+    allowed_biotypes:
+      - "protein_coding"
+      - "lncRNA"
+    require_valid_hgnc: true              # Conserva solo genes con símbolo HGNC oficial documentado
+    recover_hgnc_from_gencode_name: true  # Sin símbolo por ID Ensembl: se acepta el gene_name de GENCODE si es símbolo oficial vigente
+                                          # (nunca _PAR_Y, nombres de clon ni símbolos ya asignados)
+
+  sequencing_depth:
+    min_read_counts: 10000000             # 10M de lecturas crudas mínimas por muestra
+
+  edger_filter_by_expr:
+    enabled: true
+    min_count: 10                         # Parámetro min.count de filterByExpr
+    min_total_count: 15                   # Parámetro min.total.count
+    large_n: 10                           # Parámetro large.n
+
+  tmm_normalization:
+    log_cpm_prior_count: 1.0              # Prior count para log2(CPM + prior_count)
+    save_ref_sample: true                 # Guarda la muestra de referencia TMM de train para proyectar a test
+
+  zscore_scaling:
+    with_mean: true
+    with_std: true
+    save_train_params: true               # Guarda media y std de train para escalar val/test
+
+# ------------------------------------------------------------------------------
+# 2. CONTROL DE CALIDAD Y EDA TRANSCRIPTÓMICO (EVALUACIÓN EN TRAIN)
+# ------------------------------------------------------------------------------
+quality_control_eda:
+  counts_matrix:                          # Ensamblado de la matriz cruda (scripts/02_eda_transcriptomics.py)
+    counts_column: "unstranded"           # Columna de conteos de STAR-Counts (GDC)
+    n_read_workers: 8                     # Hilos de lectura de los 666 TSV
+
+  parquet:
+    compression: "zstd"
+    compression_level: 9
+    test_read_only: true                  # counts_test_raw.parquet: chmod solo lectura y nunca se sobrescribe
+
+  confounding:                            # Fisher/Chi-cuadrado: Clase_Molecular vs variables técnicas
+    target: "Clase_Molecular"
+    variables: ["Centro_Secuenciacion", "TSS"]
+    alpha: 0.05
+    fisher_simulations: 100000            # Monte Carlo si Fisher exacto r x c no es abordable
+
+  pca_snr:
+    group_variable: "Clase_Molecular"     # Grupos para señal/ruido
+    plot_center_variable: "Centro_Secuenciacion"   # Forma de los puntos en el PCA
+    n_jobs: 8                             # Hilos del Leave-One-Out
+    n_components: 2                       # Evaluado sobre PC1 y PC2
+    robust_outliers:                      # Criterio principal para N > 500 (1 muestra mueve el SNR < 0.1 dB; el SNR global es solo descriptivo)
+      mad_z_threshold: 3.5                # A) z_MAD (Iglewicz-Hoaglin) de DeltaSNR_i
+      mahalanobis_fwer: 0.05              # B) Mahalanobis robusto (MCD) en PC1-PC2 por estrato, Bonferroni sobre las evaluadas
+      strata: ["Clase_Molecular", "Centro_Secuenciacion"]   # Estratos de B (un Mahalanobis global marca lotes enteros)
+      min_stratum_size: 20                # Estratos menores no se evalúan (MCD 2D inestable)
+      min_candidates_for_test: 3          # Con menos candidatos se consideran aislados y se descartan sin test
+      randomness_alpha: 0.05              # Candidatos concentrados por estrato (Fisher p < alfa) => no aleatorios => se RETIENEN
+
+  plot_labels:                            # Opcional: anula/amplía las etiquetas por defecto de glioma/evaluation/plot_labels.py (solo figuras)
+    variables:                            # La interacción "A:B" se dibuja como "A ×\nB" a partir de estas etiquetas
+      Clase_Molecular: "Clase molecular"
+      Centro_Secuenciacion: "Centro de secuenciación"
+      cohort_project: "Proyecto TCGA"
+    levels: {}                            # p. ej. {Clase_Molecular: {IDH_WT: "IDH-WT"}}
+
+  association:                            # Matriz de colinealidad entre factores técnicos y Clase_Molecular
+    variables: ["Clase_Molecular", "Centro_Secuenciacion", "TSS", "cohort_project", "plate"]   # 'plate' solo si existe en los metadatos
+    fisher_simulations: 20000
+    max_exact_cells: 30                   # Fisher exacto solo si la tabla tiene <= 30 celdas; si no, Monte Carlo
+
+  pvca:
+    variance_threshold: 0.70              # Acumula >= 70% de varianza en componentes principales
+    stable_design:                        # Poda data-driven de random_effects según la matriz de asociación
+      enabled: true
+      protected: ["Clase_Molecular"]      # Nunca se eliminan por anidamiento
+      nested_threshold: 0.95              # Se elimina B si U_Theil(B|A) >= 0.95 (A determina por completo a B: no identificable)
+      min_cell_size: 10                   # Interacción A:B solo si hay un bloque 2x2 con celdas >= 10
+      max_singular_weight: 0.25           # Aviso si > 25 % de la varianza ponderada descansa en ajustes singulares
+    random_effects:
+      - "Clase_Molecular"
+      - "Centro_Secuenciacion"
+      - "TSS"
+      - "cohort_project"
+      - "Centro_Secuenciacion:Clase_Molecular"
+
+  noise_injection_decision:
+    pearson_threshold: 0.50               # Umbral de |r| para contar una pareja de genes como correlacionada (|r| > 0.5)
+    # Regla de recomendación del script 02 (informativa; no modifica stabl.common_params.artificial_type): se recomienda
+    # `knockoff` si al menos `min_pair_fraction` de las parejas de genes tiene |r| > `pearson_threshold`, por la estructura de
+    # coexpresión no despreciable cuya covarianza conviene preservar; en caso contrario, permutaciones.
+    decision_rule: "pair_fraction"        # pair_fraction | mean_abs_r | partner_fraction | report_only
+    min_pair_fraction: 0.01               # pair_fraction: fracción mínima de parejas con |r| > umbral (1 %)
+    min_partner_fraction: 0.50            # Solo con partner_fraction (fracción de genes con algún compañero correlacionado)
+    block_size: 2048                      # Genes por bloque al recorrer la matriz de Pearson (memoria)
+    n_jobs: 8
+
+# ------------------------------------------------------------------------------
+# 3. MARCO STABL (SELECCIÓN DE BIOMARCADORES CON INYECCIÓN DE RUIDO)
+# ------------------------------------------------------------------------------
+stabl:
+  # PRESUPUESTO COMPUTACIONAL (medido con los datos reales, p = 19 209 genes + 19 209 variables artificiales, n = 212 por submuestra):
+  # saga multinomial con tol 1e-4 tarda 20-180 s por ajuste (inviable con 1000 bootstraps x 100 lambdas); liblinear OvR
+  # tarda ~0.5 s. Por eso Lasso y Adaptive Lasso usan liblinear OvR, y las rejillas de lambda y n_bootstraps se reducen
+  # (30 lambdas del modo "auto" de Stabl, 300 bootstraps). No hay prefiltro de genes.
+  # ElasticNet se RETIRÓ del torneo (decisión de diseño previa a ver resultados): su solver saga multinomial era la variante
+  # más cara (partición 0, B=6: ~350 s frente a ~126-137 s de Lasso y Adaptive Lasso), tiende a firmas más densas (contrario
+  # al objetivo de firmas compactas) y no se compensaba con el beneficio esperado. Limitación: el torneo no evalúa si
+  # agrupar genes correlacionados mejora la estabilidad. Con 2 variantes no se aplica Friedman (solo Wilcoxon apareado).
+  # Coste medido con permutaciones (18 workers, una ronda de 18 bootstraps): Lasso 182 s, Adaptive Lasso 373 s -> con
+  # n_bootstraps=300 (17 rondas) ~2.7 h por partición, ~53 h las 20 particiones.
+  common_params:
+    n_bootstraps: 300                     # (antes 1000) error MC de la frecuencia <= 0.029 (= 0.5/sqrt(300)); ver README
+    n_jobs: 18                            # Hilos de joblib dentro de cada ajuste de Stabl (deja 2 hilos libres)
+    sample_fraction: 0.5
+    replace: false
+    # Tipo de variables artificiales (controles sintéticos) que Stabl inyecta junto a las variables reales. Valores admitidos:
+    # "knockoff" (Model-X Knockoffs gaussianos equicorrelados, knockpy vía Stabl) y "random_permutation" (permutaciones
+    # aleatorias de cada columna). El envoltorio de Stabl (glioma/models/stabl_variants.py) lee esta clave en cada ejecución;
+    # el código no fija ningún valor. Las salidas de scripts/04 reciben el sufijo "_knockoff" con este valor.
+    artificial_type: "knockoff"
+    artificial_proportion: 1.0            # 1 variable sintética por variable real
+    fdr_threshold_range: [0.0, 1.0, 0.01] # np.arange(start, stop, step)
+    lambda_grid: "auto"
+    random_state: 42
+
+  base_estimator:
+    solver: "saga"
+    multi_class: "multinomial"
+    class_weight: "balanced"              # Estimador base balanceado
+    max_iter: 2000
+    tol: 0.0001
+    random_state: 42
+
+  variants:                                # `estimator` sobrescribe base_estimator para esa variante
+    lasso:
+      penalty: "l1"
+      n_lambda: 30                         # (antes 100) rejilla "auto" de Stabl: C en [min_C, 100 min_C]
+      estimator: {solver: "liblinear", multi_class: "ovr", max_iter: 1000000}   # liblinear solo admite OvR
+
+    adaptive_lasso:
+      penalty: "l1"
+      n_iter_lasso: 2
+      n_lambda: 30                         # (antes 100)
+      estimator: {solver: "liblinear", multi_class: "ovr", max_iter: 1000000}   # ALogitLasso multiclase: ver glioma/models/stabl_variants.py
+
+# ------------------------------------------------------------------------------
+# 4. SUB-PANELES DE GENES DE LA LITERATURA (BENCHMARK COMPETITIVO)
+# ------------------------------------------------------------------------------
+literature_subpanels:
+  panel_1_minimal:
+    name: "Sub-panel 1 (Mínimo / Marcadores Core)"
+    genes:
+      - "IDH1"
+      - "IDH2"
+      - "CIC"
+      - "FUBP1"
+
+  panel_2_extended:
+    name: "Sub-panel 2 (Extendido / Panel Glioma)"
+    genes:
+      - "IDH1"
+      - "IDH2"
+      - "CIC"
+      - "FUBP1"
+      - "ATRX"
+      - "CDKN2A"
+      - "CDKN2B"
+      - "CDKN1A"
+      - "TP53"
+      - "TP53BP1"
+      - "ERCC2"
+      - "MTAP"
+      - "GLUL"
+      - "GLS"
+      - "SLC1A5"
+      - "BCAT1"
+      - "BCAT2"
+      - "EGFR"
+      - "TERT"
+      - "PTEN"
+
+# ------------------------------------------------------------------------------
+# 5. TORNEO DE CLASIFICADORES TRANSCRIPTÓMICOS
+# ------------------------------------------------------------------------------
+classifiers:
+  tournament:
+    scoring: "roc_auc_ovr"                # Macro OvR
+    inner_cv_folds: 5                     # Validación cruzada interna de 5 particiones para GridSearch
+
+  logistic_regression:
+    init_params:
+      penalty: "l2"
+      multi_class: "multinomial"
+      solver: "lbfgs"
+      max_iter: 1000
+      random_state: 42
+    param_grid:
+      C: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+
+  svm:
+    init_params:
+      decision_function_shape: "ovr"
+      probability: true
+      random_state: 42
+    param_grid:
+      - kernel: ["linear"]
+        C: [0.01, 0.1, 1.0, 10.0, 100.0]
+      - kernel: ["rbf"]
+        C: [0.01, 0.1, 1.0, 10.0, 100.0]
+        gamma: ["scale", "auto", 0.01]
+
+  xgboost:
+    init_params:
+      objective: "multi:softprob"
+      num_class: 3
+      eval_metric: "mlogloss"
+      random_state: 42
+    param_grid:
+      n_estimators: [50, 100, 200]
+      max_depth: [2, 3]
+      learning_rate: [0.01, 0.05, 0.1]
+      subsample: [0.8]
+
+# ------------------------------------------------------------------------------
+# 5b. ORQUESTACIÓN DEL TORNEO RNA-SEQ EN 2 FASES (scripts/04_tournament_rnaseq.py)
+# ------------------------------------------------------------------------------
+rnaseq_tournament:
+  input_counts: "counts_train_eda_clean"  # clave de config_global.paths; NUNCA el conjunto de prueba independiente (counts_test_raw)
+  baseline_classifier: "logistic_regression"   # Predictividad baseline de la Fase 1
+  grid_n_jobs: 18                         # Hilos de GridSearchCV (XGBoost/SVM se ejecutan con 1 hilo cada uno)
+  empty_signature_policy: "prior"         # Stabl sin genes seleccionados -> predice las prioridades de train (AUROC = 0.5), marcado
+  phase1:                                 # Comparación de las variantes de Stabl (solo estadísticos y valores p, sin ganador)
+    directions: {sparsity: "min", stability_jaccard: "max", auroc_baseline: "max"}   # sentido en el que el rango 1 es el mejor valor
+  primary_metrics: ["auroc", "auprc", "mcc", "f1_macro"]
+  secondary_metrics: ["balanced_accuracy", "accuracy", "precision_macro", "recall_macro"]
+  roc_pr_grid_points: 201                 # Malla común (FPR / recall) para promediar las curvas de las 20 particiones
+
+# ------------------------------------------------------------------------------
+# 5c. MODELOS DEFINITIVOS (scripts/06a_train_final_rnaseq.py): 100 % de la cohorte de desarrollo limpia (532 pacientes), sin particiones ni validación interna
+#     Todas las decisiones de esta sección son POSTERIORES a los resultados del torneo y se registran como tales en el
+#     metadato de cada modelo (README: "Modelos definitivos").
+# ------------------------------------------------------------------------------
+final_models:
+  input_counts: "counts_train_eda_clean"  # clave de config_global.paths; NUNCA el conjunto de prueba independiente (counts_test_raw)
+  signature:
+    stabl_variant: "adaptive_lasso"       # Fase 1 (decisión posterior por parsimonia; la regla declarada a priori daba Lasso)
+    artificial_type: "knockoff"           # Model-X Gaussianos equicorrelados (knockpy vía Stabl); mismo tipo que el torneo
+    n_bootstraps: null                    # null: hereda stabl.common_params.n_bootstraps (300), igual que el torneo
+  classifiers:                            # Clasificador definitivo por grupo de variables (reglas de parsimonia, ver README)
+    stabl_signature: "logistic_regression"   # Fase 2: ninguna ganancia significativa tras BH de SVM/XGBoost
+    panel_1_minimal: "svm"                # 4 genes: la regresión logística es significativamente peor (BH); SVM ~ XGBoost -> el más simple
+    panel_2_extended: "logistic_regression"  # 20 genes: sin diferencias significativas entre los 3 clasificadores
+  grid_n_jobs: 18                         # Hilos de GridSearchCV (CV interna de classifiers.tournament.inner_cv_folds)
+  diagnostics:                            # Figuras y tablas de la firma definitiva (glioma/evaluation/final_rnaseq_*.py)
+    tournament_signature_frequency: "rnaseq_tournament_knockoff_signature_frequency.csv"  # en paths.tables_dir; recurrencia en las 20 particiones (torneo con knockoffs)
+    hypothesis_test: "kruskal_wallis"     # kruskal_wallis | anova: contraste multiclase por gen que colorea el UMAP (coherente con la
+                                          # sección 6 y .cursorrules; ambos p-valores se guardan en final_rnaseq_gene_tests.csv)
+    fdr_method: "fdr_bh"                  # Benjamini-Hochberg sobre todos los genes retenidos
+    umap: {n_neighbors: 15, min_dist: 0.1}   # metric="precomputed" sobre 1 - r_Spearman; random_state = master_seed
+
+# ------------------------------------------------------------------------------
+# 6. INTERPRETABILIDAD Y GSEA
+# ------------------------------------------------------------------------------
+downstream_interpretation:
+  umap_genes:
+    disimilarity: "spearman"              # Disimilitud 1 - r_spearman
+    hypothesis_test: "kruskal_wallis"     # Test de diferencias entre las 3 clases
+    fdr_correction: "fdr_bh"
+    point_scale_metric: "-log10(fdr_adjusted)"
+
+  gsea:
+    ranking_metric: "sign_log2fc_pval"   # S_g = sign(log2FC) * -log10(p) del contraste limma "clase vs resto" (ajustado por centro)
+    msigdb_release: "2025.1.Hs"          # Versión fija de MSigDB; los .gmt (símbolos HGNC) se guardan en paths.msigdb_dir con su SHA-256
+    msigdb_collections:                  # KEGG se descarta: su licencia impide redistribuirlo y no está en la descarga libre del Broad
+      H:                                 # Hallmark Gene Sets
+        file: "h.all.v2025.1.Hs.symbols.gmt"
+        sha256: "f22066af72e215ccb7b89d88e492c07e1eef17534c2ca7b0f9902cfecbbdd8e9"
+      C5:GO:BP:                          # Gene Ontology: procesos biológicos
+        file: "c5.go.bp.v2025.1.Hs.symbols.gmt"
+        sha256: "7fb5d2513caf56cc35b810f4ae39b6e075e5140e6cc14bf89de3bceae79b34e2"
+    min_size: 15
+    max_size: 500
+    permutations: 1000                   # nPermSimple de fgsea (multinivel)
+    exponent: 1.0
+    fdr_threshold: 0.05                  # Significación (BH) por colección y contraste
+
+# ------------------------------------------------------------------------------
+# 7. AUDITORÍA DE RUIDO TÉCNICO E INTERPRETACIÓN BIOLÓGICA (scripts/08_audit_batch_effects_and_biology.py)
+#    Solo la cohorte de desarrollo limpia (532 pacientes, 100 %); el conjunto de prueba independiente no se lee. Matriz de 06a: log2(CPM_TMM + 1) (limma,
+#    variancePartition y GSEA) y Z-score (PCA y medianas del SAR), con el preprocesador congelado de 06a (mismas muestras y genes).
+# ------------------------------------------------------------------------------
+batch_audit:
+  groups:                                 # grupos de genes auditados (claves de final_models.classifiers / modelos de 06a)
+    stabl_signature: "Firma de Stabl"
+    panel_2_extended: "Sub-panel 2"
+  pca: {n_components: 2}                  # SNR = Var_Clase / Var_Centro en el espacio de PC1-PC2
+  sar_epsilon: 1.0e-5                     # SAR_g = |Δmediana_Clase| / (|Δmediana_Centro| + epsilon) sobre el Z-score
+  variance_partition:
+    formula: "~ (1|Clase_Molecular) + (1|Centro_Secuenciacion)"   # REML; Clase_Molecular = Clase_IDH del enunciado
+  limma: {trend: true, robust: true, reference_centre: "07"}       # ~ 0 + Clase + Centro sobre todo el transcriptoma
+  cnetplot: {max_pathways: 10, n_curves: 4}   # rutas con genes de la firma que se dibujan (menor FDR)

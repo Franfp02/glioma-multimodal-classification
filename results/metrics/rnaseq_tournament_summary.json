@@ -1,0 +1,114 @@
+{
+  "n_partitions": 20,
+  "artificial_type": "random_permutation",
+  "alpha": 0.05,
+  "tables": [
+    "rnaseq_tournament_metrics_per_partition.csv",
+    "rnaseq_tournament_metrics_summary.csv",
+    "rnaseq_tournament_stabl_diagnostics.csv",
+    "rnaseq_tournament_fold_preprocessing.csv",
+    "rnaseq_tournament_signature_frequency.csv",
+    "rnaseq_tournament_phase1_values.csv",
+    "rnaseq_tournament_phase1_friedman.csv",
+    "rnaseq_tournament_phase1_posthoc_wilcoxon_bh.csv",
+    "rnaseq_tournament_phase2_friedman.csv",
+    "rnaseq_tournament_phase2_posthoc_wilcoxon_bh.csv",
+    "rnaseq_tournament_nogueira_stability.csv",
+    "rnaseq_tournament_nogueira_comparison.csv",
+    "rnaseq_tournament_nogueira_d_sensitivity.csv"
+  ],
+  "nogueira": {
+    "status": "computed",
+    "d_main": 19206,
+    "d_options": {
+      "min_kept": 19129,
+      "median_kept": 19206,
+      "max_kept": 19246,
+      "input_matrix": 25805
+    },
+    "alpha": 0.05,
+    "stability": [
+      {
+        "variant": "Stabl Lasso",
+        "n_partitions": 20,
+        "d": 19206,
+        "k_bar": 125.55,
+        "k_min": 101,
+        "k_max": 170,
+        "n_empty_signatures": 0,
+        "n_distinct_genes": 288,
+        "phi": 0.7357856639335876,
+        "variance": 9.820353853531699e-05,
+        "se": 0.009909769852792596,
+        "ci95_low": 0.7163628719270333,
+        "ci95_high": 0.7552084559401419
+      },
+      {
+        "variant": "Stabl Adaptive Lasso",
+        "n_partitions": 20,
+        "d": 19206,
+        "k_bar": 36.1,
+        "k_min": 18,
+        "k_max": 63,
+        "n_empty_signatures": 0,
+        "n_distinct_genes": 108,
+        "phi": 0.6558628478894637,
+        "variance": 0.000400342144038243,
+        "se": 0.020008551772635694,
+        "ci95_low": 0.6166468070322927,
+        "ci95_high": 0.6950788887466347
+      }
+    ],
+    "test": {
+      "phi_1": 0.7357856639335876,
+      "phi_2": 0.6558628478894637,
+      "var_1": 9.820353853531699e-05,
+      "var_2": 0.000400342144038243,
+      "delta_phi": -0.07992281604412388,
+      "alpha": 0.05,
+      "ci95_1": [
+        0.7163628719270333,
+        0.7552084559401419
+      ],
+      "ci95_2": [
+        0.6166468070322927,
+        0.6950788887466347
+      ],
+      "t_statistic": -3.57946646388426,
+      "p_value": 0.00034429642684553636,
+      "reject_h0": true,
+      "cov_12": 6.389262420950114e-05,
+      "t_paired": -4.150726202593672,
+      "p_paired": 3.3142203979212626e-05,
+      "reject_h0_paired": true
+    },
+    "caveat": "Las particiones se solapan y comparten las variables artificiales entre variantes, por lo que los valores p son orientativos (marco TRUST)."
+  },
+  "figures": {
+    "stabl_panel": [
+      "rnaseq_tournament_stabl_panel.png",
+      "rnaseq_tournament_stabl_panel.pdf"
+    ],
+    "roc_pr_lasso": [
+      "rnaseq_tournament_roc_pr_lasso.png",
+      "rnaseq_tournament_roc_pr_lasso.pdf"
+    ],
+    "roc_pr_adaptive_lasso": [
+      "rnaseq_tournament_roc_pr_adaptive_lasso.png",
+      "rnaseq_tournament_roc_pr_adaptive_lasso.pdf"
+    ],
+    "roc_pr_panel_1_minimal": [
+      "rnaseq_tournament_roc_pr_panel_1_minimal.png",
+      "rnaseq_tournament_roc_pr_panel_1_minimal.pdf"
+    ],
+    "roc_pr_panel_2_extended": [
+      "rnaseq_tournament_roc_pr_panel_2_extended.png",
+      "rnaseq_tournament_roc_pr_panel_2_extended.pdf"
+    ],
+    "nogueira_stability": [
+      "rnaseq_tournament_nogueira_stability.png",
+      "rnaseq_tournament_nogueira_stability.pdf"
+    ]
+  },
+  "empty_signatures": 0
+}

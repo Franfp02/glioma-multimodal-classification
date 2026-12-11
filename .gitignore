@@ -1,0 +1,154 @@
+# ==============================================================================
+# .gitignore - Clasificación multimodal de gliomas (RNA-Seq + WSI)
+# Filosofía: se versiona SOLO código, configuración, manifiestos GDC, particiones
+# congeladas y JSON consolidados de trazabilidad. Todo lo demás queda fuera.
+# Las listas blancas de data/ y results/ están al final del archivo.
+# ==============================================================================
+
+# --- Desarrollo y pruebas locales --------------------------------------------
+scratch/
+test/
+tests/
+logs/
+references/
+.pytest_cache/
+
+# --- Temporales de Python / R / Jupyter / editores ---------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Rproj.user/
+.cursor/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.tmp
+*.lock
+nohup.out
+
+# --- Datos pesados ------------------------------------------------------------
+*.svs
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.parquet
+*.rds
+*.RData
+*.rda
+
+# --- Binarios, pesos y checkpoints --------------------------------------------
+# Los pesos definitivos se distribuyen en GitHub Releases (tag v1.0-tfm).
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.pickle
+*.zip
+modelos_definitivos_v1.0-tfm.zip
+
+# --- Credenciales -------------------------------------------------------------
+*token*
+.env
+*.env
+*.pem
+*.key
+secrets*
+
+# --- Material auxiliar de redacción y reglas locales (fuera del repositorio) --
+/capitulos/
+/imagenes/
+/contexto_revision/
+/biblio.bib
+/m_*.tex*
+/Muestra_escritura.txt
+/.cursorrules
+
+# --- Registros intermedios o de depuración por partición / iteración / lámina --
+results/checkpoints/**/p[0-9][0-9]/
+data/wsi_cache/
+data/explainability/
+results/explainability/
+
+# ==============================================================================
+# LISTA BLANCA de data/ (manifiestos GDC, particiones congeladas y procedencia)
+# ==============================================================================
+/data/*
+!/data/raw/
+/data/raw/*
+!/data/raw/tcga/
+/data/raw/tcga/*
+
+!/data/raw/tcga/clinical/
+/data/raw/tcga/clinical/*
+!/data/raw/tcga/clinical/gdc_query_provenance.json
+
+!/data/raw/tcga/rnaseq/
+/data/raw/tcga/rnaseq/*
+!/data/raw/tcga/rnaseq/rnaseq_manifest.txt
+!/data/raw/tcga/rnaseq/rnaseq_manifest_1sample.txt
+!/data/raw/tcga/rnaseq/rnaseq_file_map.csv
+
+!/data/raw/tcga/wsi/
+/data/raw/tcga/wsi/*
+!/data/raw/tcga/wsi/wsi_candidate_manifest.txt
+!/data/raw/tcga/wsi/wsi_manifest_cohort.txt
+!/data/raw/tcga/wsi/wsi_candidate_file_map.csv
+!/data/raw/tcga/wsi/wsi_batches.csv
+!/data/raw/tcga/wsi/batches/
+/data/raw/tcga/wsi/batches/*
+!/data/raw/tcga/wsi/batches/batch_[0-9][0-9]_manifest.txt
+
+!/data/processed/
+/data/processed/*
+!/data/processed/splits/
+/data/processed/splits/*
+!/data/processed/splits/patient_splits.csv
+!/data/processed/splits/tournament_partitions.json
+!/data/processed/splits/final_validation_split.json
+!/data/processed/splits/final_validation_patients.csv
+!/data/processed/splits/mil_validation_splits.json
+!/data/processed/splits/*.sha256
+
+# ==============================================================================
+# LISTA BLANCA de results/ (solo JSON consolidados de trazabilidad)
+# ==============================================================================
+/results/*
+!/results/manifest_batch_audit.json
+
+!/results/metrics/
+/results/metrics/*
+!/results/metrics/eda_transcriptomics_summary.json
+!/results/metrics/rnaseq_tournament_summary.json
+!/results/metrics/rnaseq_tournament_provenance.json
+!/results/metrics/rnaseq_tournament_knockoff_summary.json
+!/results/metrics/rnaseq_tournament_knockoff_provenance.json
+!/results/metrics/wsi_tournament_provenance.json
+!/results/metrics/final_rnaseq_summary.json
+!/results/metrics/final_rnaseq_diagnostics.json
+!/results/metrics/final_wsi_summary.json
+!/results/metrics/final_multimodal_summary.json
+!/results/metrics/final_test_summary.json
+!/results/metrics/biological_audit_summary.json
+
+!/results/checkpoints/
+/results/checkpoints/*
+!/results/checkpoints/rnaseq_tournament_knockoff/
+/results/checkpoints/rnaseq_tournament_knockoff/*
+!/results/checkpoints/rnaseq_tournament_knockoff/run_config.json
+!/results/checkpoints/final_models/
+/results/checkpoints/final_models/*
+!/results/checkpoints/final_models/manifest_*.json
+!/results/checkpoints/final_models/*_metadata.json
+!/results/checkpoints/final_models/multimodal_final_model.json
+!/results/checkpoints/final_models/rnaseq/
+/results/checkpoints/final_models/rnaseq/*
+!/results/checkpoints/final_models/rnaseq/manifest.json
+!/results/checkpoints/final_models/rnaseq/final_rnaseq_metadata.json
+!/results/checkpoints/final_models/rnaseq/rna_preprocessor.json

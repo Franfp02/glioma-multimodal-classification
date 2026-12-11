@@ -1,0 +1,252 @@
+{
+  "prefix": "wsi_tournament",
+  "generated_at_utc": "2026-11-23T12:55:46+00:00",
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1",
+    "stabl": "1.0.0",
+    "statsmodels": "0.15.0",
+    "scipy": "1.15.2"
+  },
+  "seeds": {
+    "master_seed": 42,
+    "n_tournament_partitions": 20,
+    "child_seeds": [
+      3444837047,
+      2669555309,
+      2046530742,
+      3581440988
+    ]
+  },
+  "partitions": {
+    "cohort_sha256": "40a6a8aa7bcc3460ca53aade45614a4e8e7fe7eb12a2818e5722dcd930f43838",
+    "n_patients": 532,
+    "sha256": "cb5a2b5ce91a1dcece81742908f338f70e6953ef36a1fe63ca018eedb955dc4b"
+  },
+  "configuration": {
+    "feature_extraction": {
+      "model_name": "hoptimus0",
+      "hf_model_id": "bioptimus/H-optimus-0",
+      "embedding_dim": 1536,
+      "precision": "float16",
+      "mmap_mode": "r",
+      "extraction_batch_size": 32,
+      "storage": {
+        "trident_output_format": "h5",
+        "training_format": "npy",
+        "conversion_module": "glioma.feature_extraction.h5_to_npy",
+        "h5_datasets": [
+          "features",
+          "coords"
+        ],
+        "coords_suffix": "_coords",
+        "manifest_file": "conversion_manifest.csv"
+      },
+      "transform": {
+        "interpolation": "bicubic",
+        "antialias": true,
+        "mean": [
+          0.707223,
+          0.578729,
+          0.703617
+        ],
+        "std": [
+          0.211883,
+          0.230117,
+          0.177517
+        ]
+      }
+    },
+    "dataloader": {
+      "batch_size": 1,
+      "num_workers": 4,
+      "pin_memory": true,
+      "persistent_workers": true
+    },
+    "training": {
+      "optimizer": {
+        "name": "AdamW",
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      },
+      "early_stopping": {
+        "metric": "auroc_macro_ovr",
+        "tie_breaker_metric": "val_loss",
+        "auroc_tolerance": 0.001,
+        "mode": "max",
+        "patience": 15,
+        "max_epochs": 100,
+        "val_split_ratio": 0.15
+      }
+    },
+    "evaluation": {
+      "patient_aggregation": {
+        "enabled": true,
+        "method": "mean_probability",
+        "apply_on": [
+          "validation_early_stopping",
+          "out_of_fold_tournament",
+          "external_test"
+        ]
+      }
+    },
+    "aggregators": {
+      "abmil": {
+        "in_dim": 1536,
+        "embed_dim": 512,
+        "num_fc_layers": 1,
+        "dropout": 0.25,
+        "attn_dim": 128,
+        "gate": true,
+        "loss": "cross_entropy"
+      },
+      "clam_sb": {
+        "in_dim": 1536,
+        "embed_dim": 512,
+        "n_fc_layers": 1,
+        "dropout": 0.25,
+        "gate": true,
+        "attention_dim": 256,
+        "k_sample": 8,
+        "subtyping": true,
+        "instance_loss_fn": "svm",
+        "bag_weight": 0.7,
+        "loss": "cross_entropy_smooth_svm_cluster"
+      },
+      "clam_mb": {
+        "in_dim": 1536,
+        "embed_dim": 512,
+        "n_fc_layers": 1,
+        "dropout": 0.25,
+        "gate": true,
+        "attention_dim": 256,
+        "n_branches": 3,
+        "k_sample": 8,
+        "subtyping": true,
+        "instance_loss_fn": "svm",
+        "bag_weight": 0.7,
+        "loss": "cross_entropy_smooth_svm_cluster"
+      },
+      "dtfd_mil": {
+        "in_dim": 1536,
+        "embed_dim": 512,
+        "num_residuals": 0,
+        "dropout": 0.25,
+        "attention_drop": 0.25,
+        "attention_dim": 128,
+        "num_group": 5,
+        "total_instance": 5,
+        "distill": "AFS",
+        "bag_weight": 0.5,
+        "loss": "double_tier_loss"
+      }
+    },
+    "mil_tournament": {
+      "aggregator_order": [
+        "abmil",
+        "clam_sb",
+        "clam_mb",
+        "dtfd_mil"
+      ],
+      "initialization": {
+        "strategy": "xavier_uniform"
+      },
+      "class_balancing": {
+        "strategy": "weighted_sampler",
+        "imbalance_ratio_threshold": 1.25
+      },
+      "primary_metrics": [
+        "auroc",
+        "auprc",
+        "mcc",
+        "f1_macro"
+      ],
+      "secondary_metrics": [
+        "balanced_accuracy",
+        "accuracy",
+        "precision_macro",
+        "recall_macro"
+      ],
+      "hypothesis_metric": "auroc",
+      "roc_pr_grid_points": 201
+    }
+  },
+  "inputs": {
+    "mil_validation_splits": {
+      "sha256": "80640cdcee539f91678f2751edfb3beb1692c64978b571fd5bc8e93d7c997015"
+    }
+  },
+  "statistical_testing": {
+    "alpha": 0.05,
+    "fdr_method": "fdr_bh",
+    "internal_tournament": {
+      "global_test": "friedman",
+      "post_hoc_test": "wilcoxon_paired_two_sided"
+    },
+    "external_test": {
+      "n_bootstraps": 2000,
+      "ci_level": 0.95,
+      "paired_bootstrap_test": true
+    }
+  },
+  "run_signature": null,
+  "checkpoints": {
+    "directory": "checkpoints/wsi_tournament",
+    "n_files": 100,
+    "sha256": "05a0bfda1f8a9b7329990874c1fa2d411fdb2f5a2af7b8107db5480b822d0cce"
+  },
+  "outputs": {
+    "metrics/wsi_tournament_summary.json": {
+      "sha256": "65d7f594681e45205a87f61235b44dacba9d97efc3e4bf5fa6edb5ae298a8af0",
+      "bytes": 1380
+    },
+    "plots/wsi_tournament_boxplots.pdf": {
+      "sha256": "152e94f8105d7c4e17e0a19bec134c0b26ce6ed5e786589c19bb9e18925a5dbf",
+      "bytes": 22789
+    },
+    "plots/wsi_tournament_boxplots.png": {
+      "sha256": "9de8ff5fbf04f8b6b30dd83b2f2b90cabe447c7c2d7188ef664fc635506c8bd0",
+      "bytes": 179308
+    },
+    "plots/wsi_tournament_roc_pr_panel.pdf": {
+      "sha256": "0cc4e93efffefc204015dfcbc6f5e24e9933ac6bcd7caf6b11fbed8c3b4bb4a4",
+      "bytes": 90919
+    },
+    "plots/wsi_tournament_roc_pr_panel.png": {
+      "sha256": "94fe923031e9c3504ad53f4c2473470021a59e8926dca0f02e94cc17cd435ccf",
+      "bytes": 1215160
+    },
+    "tables/wsi_tournament_efficiency.csv": {
+      "sha256": "08d8b888544c8dac560ec9afd77198a1ad13229d9f8667657e12a445d763e7e5",
+      "bytes": 415
+    },
+    "tables/wsi_tournament_friedman.csv": {
+      "sha256": "3257c601be9cbe616ed1f59a2c8e795fc60c1443578086d2394015483ac5a32d",
+      "bytes": 731
+    },
+    "tables/wsi_tournament_metrics_per_partition.csv": {
+      "sha256": "93a2c414af9cf573778d1a37109da6e15b90179d1bea72aaf5cdda23500f863c",
+      "bytes": 18621
+    },
+    "tables/wsi_tournament_metrics_summary.csv": {
+      "sha256": "51915b77a85277542050637bb8291757a7281395ad135077eb95cac66b2a0279",
+      "bytes": 1529
+    },
+    "tables/wsi_tournament_patient_probabilities.csv": {
+      "sha256": "9990a2723e5e7f5b4c0b0abbd4c25e2c6ab7f18f646dc2b6d490437e9293684d",
+      "bytes": 739677
+    },
+    "tables/wsi_tournament_posthoc_wilcoxon_bh.csv": {
+      "sha256": "c6f8d1923f93de71bb24f376410aa7112423aab9df0d8e2c4738e628ad03d06d",
+      "bytes": 2159
+    }
+  }
+}

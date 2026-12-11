@@ -1,0 +1,313 @@
+# ==============================================================================
+# CONFIGURACIÓN ESPECÍFICA DE HISTOPATOLOGÍA DIGITAL Y WSI (config_wsi.yaml)
+# Proyecto: Clasificación Multimodal de Gliomas (RNA-Seq + WSI)
+# Marco de referencia: incorpora principios y buenas prácticas de transparencia, reproducibilidad y trazabilidad inspirados en el marco TRUST (Vo & Le, 2026)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. SEGMENTACIÓN DE TEJIDO Y PARCHEADO CON TRIDENT (HEST)
+# ------------------------------------------------------------------------------
+trident_processing:
+  wsi_extensions: [".svs"]
+  clear_cache: false
+  skip_errors: true                       # Una lámina fallida NO detiene el lote (se registra en el informe de fallos); ver `pipeline`
+  cli_script: "references/trident/run_batch_of_slides.py"   # CLI oficial de Trident (se lanza como subproceso)
+  device: "auto"                          # "cuda:0" si torch.cuda.is_available() else "cpu"
+  segmentation_batch_size: 32             # 12 GB VRAM (RTX 3060)
+
+  # Parámetros de Segmentación (Processor.run_segmentation_job)
+  segmentation:
+    model: "hest"                         # segmentation_model_factory('hest')
+    seg_mag: 10                           # SOLO INFORMATIVO (no se lee ni se pasa a Trident): el CLI no tiene flag y
+                                          # HESTSegmenter fija target_mag=10 (1.0 µm/px, ventanas de 512 px)
+    holes_are_tissue: true                # Trata agujeros internos como tejido en la máscara
+
+  # Parámetros de Parcheado (Processor.run_patching_job)
+  patching:
+    target_magnification: 20              # Magnificación objetivo (20x == 0.5 µm/px)
+    target_mpp: 0.5                       # Resolución espacial física estandarizada
+    patch_size: 224                       # MODEL_INPUT en píxeles (224x224)
+    overlap: 0                            # Solapamiento entre parches adyacentes en píxeles
+    min_tissue_proportion: 0.5            # Proporción mínima de tejido por parche (>= 50%)
+
+# ------------------------------------------------------------------------------
+# 2. EXTRACCIÓN DE EMBEDDINGS (H-optimus-0 ViT)
+# ------------------------------------------------------------------------------
+feature_extraction:
+  model_name: "hoptimus0"                 # Clave EXACTA de Trident (patch_encoder_factory / --patch_encoder); H-optimus-0 ViT-g (~1.1B params)
+  hf_model_id: "bioptimus/H-optimus-0"    # Pesos en HuggingFace (repo con acceso restringido: requiere HF token)
+  embedding_dim: 1536                     # Dimensión del vector latente por parche
+  precision: "float16"                    # dtype de almacenamiento en disco (.npy)
+  mmap_mode: "r"                          # np.load(..., mmap_mode="r"): carga diferida de solo lectura
+  extraction_batch_size: 32               # Ajuste seguro para evitar CUDA OOM en 12 GB VRAM
+
+  # Formato de almacenamiento de embeddings (DECISIÓN FINAL, sincronizada con README.md y .cursorrules):
+  #   Trident SOLO exporta .h5 (o .pt) -> se convierte a .npy float16 para entrenar con DataLoader multi-worker.
+  #   HDF5 + num_workers > 0 genera bloqueos/handles heredados por fork; .npy + mmap permite lecturas concurrentes.
+  storage:
+    trident_output_format: "h5"           # saveas='h5' en Trident: <job_dir>/<coords_dir>/features_hoptimus0/<slide_id>.h5
+    training_format: "npy"                # Formato consumido por el Dataset PyTorch (glioma.data)
+    conversion_module: "glioma.feature_extraction.h5_to_npy"   # convert_directory() / convert_h5_to_npy()
+    h5_datasets: ["features", "coords"]   # Datasets del H5 de Trident: features [N,1536], coords [N,2]
+    coords_suffix: "_coords"              # <slide_id>_coords.npy (int64 [N,2]) para attention heatmaps (script 08)
+    manifest_file: "conversion_manifest.csv"
+
+  # Transformación Nativa y Estadística de Normalización Estándar H-optimus-0.
+  # SOLO INFORMATIVO (no se lee ni se pasa a Trident): HOptimus0InferenceEncoder aplica Resize(224) + ToTensor +
+  # Normalize(mean, std) internamente; un test comprueba que estos valores coinciden con los de Trident.
+  transform:
+    interpolation: "bicubic"
+    antialias: true
+    mean: [0.707223, 0.578729, 0.703617]  # Media canal RGB nativa de H-optimus-0
+    std: [0.211883, 0.230117, 0.177517]   # Desviación típica canal RGB nativa
+
+# ------------------------------------------------------------------------------
+# 3. DATALOADER Y OPTIMIZACIÓN DE MEMORIA / I/O
+# ------------------------------------------------------------------------------
+dataloader:
+  batch_size: 1                           # 1 WSI por iteración
+  num_workers: 4                          # Hilos paralelos para carga diferida de parches
+  pin_memory: true
+  persistent_workers: true
+
+# ------------------------------------------------------------------------------
+# 4. ENTRENAMIENTO MIL (A NIVEL DE WSI INDIVIDUAL)
+# ------------------------------------------------------------------------------
+training:
+  optimizer:
+    name: "AdamW"
+    lr: 0.0001                            # 1e-4
+    weight_decay: 0.00001                 # 1e-5 (regularización L2)
+    betas: [0.9, 0.999]
+    eps: 1.0e-08                          # Formato YAML 1.1 float explícito
+
+  early_stopping:
+    metric: "auroc_macro_ovr"             # Evaluado tras agregar a nivel de paciente en validación
+    tie_breaker_metric: "val_loss"        # Desempate en casos de casi empate de AUCROC
+    auroc_tolerance: 0.001                # Empate técnico: |AUROC - mejor| <= tol; entonces mejora solo si baja val_loss
+    mode: "max"
+    patience: 15                          # Épocas sin mejora antes de detener
+    max_epochs: 100
+    val_split_ratio: 0.15                 # 15% de la partición de entrenamiento reservada a nivel de paciente
+
+# ------------------------------------------------------------------------------
+# 5. INFERENCIA Y EVALUACIÓN A NIVEL DE PACIENTE
+# ------------------------------------------------------------------------------
+evaluation:
+  patient_aggregation:
+    enabled: true
+    method: "mean_probability"            # Exclusivo en inferencia: y_paciente = (1/P) * sum(y_WSI_p)
+    apply_on:
+      - "validation_early_stopping"       # 15% interna de la partición de entrenamiento
+      - "out_of_fold_tournament"          # Evaluación de las 20 particiones
+      - "external_test"                   # Conjunto de prueba independiente
+
+# ------------------------------------------------------------------------------
+# 6. AGREGADORES DE APRENDIZAJE DÉBILMENTE SUPERVISADO (MIL)
+# ------------------------------------------------------------------------------
+aggregators:
+  abmil:
+    in_dim: 1536
+    embed_dim: 512
+    num_fc_layers: 1
+    dropout: 0.25
+    attn_dim: 128
+    gate: true                            # Mecanismo gatable (tanh * sigmoid)
+    loss: "cross_entropy"
+
+  clam_sb:
+    in_dim: 1536
+    embed_dim: 512
+    n_fc_layers: 1
+    dropout: 0.25
+    gate: true
+    attention_dim: 256
+    k_sample: 8                           # Muestras por clase en pérdida por instancia
+    subtyping: true                       # Activa agrupamiento supervisado para las 3 clases
+    instance_loss_fn: "svm"               # Smooth Top-K / SVM margin loss
+    bag_weight: 0.7                       # L = 0.7 * L_bag + 0.3 * L_inst
+    loss: "cross_entropy_smooth_svm_cluster"
+
+  clam_mb:                                # CLAM Multi-Branch: NO existe en MIL-Lab -> glioma.models.clam_mb.CLAMMB
+    in_dim: 1536                          # (portado de references/CLAM/models/model_clam.py; CLAMMB.from_config(cfg, num_classes))
+    embed_dim: 512
+    n_fc_layers: 1
+    dropout: 0.25
+    gate: true
+    attention_dim: 256                    # Por rama de clase
+    n_branches: 3                         # Debe ser == project.num_classes (una rama por clase molecular)
+    k_sample: 8
+    subtyping: true
+    instance_loss_fn: "svm"
+    bag_weight: 0.7
+    loss: "cross_entropy_smooth_svm_cluster"
+
+  dtfd_mil:                               # En MIL-Lab el módulo/clase se llama `dftd` (DFTD, DFTDConfig)
+    in_dim: 1536
+    embed_dim: 512
+    # `num_fc_layers` NO se declara: MIL-Lab lo guarda en DFTDConfig pero DFTD nunca lo usa (sin efecto).
+    num_residuals: 0
+    dropout: 0.25
+    attention_drop: 0.25
+    attention_dim: 128
+    num_group: 5                          # Pseudo-bolsas
+    total_instance: 5                     # Muestras por pseudo-bolsa (>= num_group)
+    distill: "AFS"                        # Attention Feature Selection distillation
+    # Se instancia como `DFTDNormalized` (glioma/models/mil_factory.py): DFTD de MIL-Lab no aplica softmax a la atención
+    # y con H-optimus-0 la pérdida explota (~10^3); la subclase añade el softmax del DTFD-MIL original.
+    bag_weight: 0.5                       # Combinación L1 + L2
+    loss: "double_tier_loss"
+
+# ------------------------------------------------------------------------------
+# 6b. TORNEO HISTOPATOLÓGICO MIL (scripts/05_tournament_wsi.py; glioma/models/mil_tournament.py)
+#     Mismas 20 particiones que el torneo transcriptómico (data/processed/splits/tournament_partitions.json).
+# ------------------------------------------------------------------------------
+mil_tournament:
+  aggregator_order: ["abmil", "clam_sb", "clam_mb", "dtfd_mil"]   # Orden de filas del panel ROC/PR 4x2
+  initialization:
+    strategy: "xavier_uniform"            # Idéntica en los 4 agregadores (todas las nn.Linear; sesgos a cero)
+  class_balancing:                        # Muestreo multinomial ponderado al estilo CLAM (a nivel de lámina)
+    strategy: "weighted_sampler"          # weighted_sampler | none
+    imbalance_ratio_threshold: 1.25       # Se activa si (frecuencia de la clase mayor)/(menor) en el fit (láminas) > umbral.
+                                          # Se evalúa en cada partición de entrenamiento; las 20 particiones dan razón 1.33-1.80 (cohorte train:
+                                          # 407/322/257 láminas = 1.58), así que con 1.25 el muestreo ponderado se aplica de
+                                          # forma UNIFORME y no depende de qué partición cae a un lado de un umbral arbitrario
+  primary_metrics: ["auroc", "auprc", "mcc", "f1_macro"]
+  secondary_metrics: ["balanced_accuracy", "accuracy", "precision_macro", "recall_macro"]
+  hypothesis_metric: "auroc"              # Friedman + Wilcoxon-BH sobre el AUROC (las otras principales, como apoyo)
+  roc_pr_grid_points: 201
+
+# ------------------------------------------------------------------------------
+# 6c. MODELO HISTOPATOLÓGICO DEFINITIVO (scripts/06b_train_final_wsi.py): 85 % de la cohorte de desarrollo limpia
+#     Mismos hiperparámetros, balanceo e inicialización que el torneo (secciones `training`, `aggregators`, `mil_tournament`). El 15 %
+#     de los pacientes (`splits.early_stopping_val_ratio`, estratificado por clase, congelado en `paths.final_validation_split` y
+#     exportado a `paths.final_validation_patients`) controla la parada; el 85 % restante (452 pacientes) entrena. La parada es EXACTAMENTE
+#     la del torneo (`training.early_stopping`: AUROC macro-OvR por paciente, mode: max, desempate por val_loss dentro de
+#     `auroc_tolerance`, paciencia 15, máx. 100 épocas); no hay un bloque propio para el modelo definitivo.
+#     Punto de control: results/checkpoints/final_models/abmil_final_model.pt.
+#     La elección de ABMIL es una decisión POSTERIOR al torneo (se registra como tal en los metadatos).
+# ------------------------------------------------------------------------------
+final_model:
+  aggregator: "abmil"                     # Parsimonia con rendimiento sin diferencias detectables
+  progress_bar: true                      # Barra tqdm por época (se desactiva con --no-progress)
+
+# ------------------------------------------------------------------------------
+# 7. DESCARGA DE WSI (glioma/data/gdc_download.py; los lotes se definen en config_global.yaml -> wsi_download_batching)
+# ------------------------------------------------------------------------------
+download:
+  transfer:                               # Sobrescribe los valores por defecto de TransferSettings
+    n_workers: 8                          # gdc-client -n / hilos HTTP. Las .svs (0.5-4 GB) están limitadas por el ancho de banda
+                                          # y el servidor de GDC, no por la CPU; con disco rotacional, más conexiones fragmentan
+                                          # las escrituras. 8 es el punto de partida; subir a 12-16 solo con SSD/NVMe y enlace
+                                          # > 1 Gbps (medir MB/s con --workers 8 vs 16 antes de cambiarlo)
+    max_attempts: 8                       # Más reintentos/reanudaciones por lámina (cortes de red a mitad de archivo)
+    timeout_seconds: 300
+    disk_safety_margin: 0.05              # Se exige 5 % más de espacio libre que el volumen pendiente del lote
+
+# ------------------------------------------------------------------------------
+# 8. PIPELINE POR LOTES (scripts/03_wsi_download_and_trident.py; glioma/feature_extraction/wsi_pipeline.py)
+#    descarga -> QC -> Trident + .npy -> (NAS opcional) -> borrado del .svs. Estados: PENDING, DOWNLOADED, QC_DONE, PROCESSED,
+#    TRANSFERRED, CLEANED. Los embeddings (.h5 y .npy) SE CONSERVAN siempre en local; solo se borra el .svs.
+# ------------------------------------------------------------------------------
+pipeline:
+  qc:
+    target_mpp: 0.5                       # Debe coincidir con trident_processing.patching.target_mpp
+                                          # Matiz: Trident parchea con la mag. CUANTIZADA del MPP (<0.3 -> 40x, <0.6 -> 20x), no con el
+                                          # MPP real: 40x se reescala 2:1 (448 -> 224 px); 20x (p. ej. 0.46 µm/px) se usa sin reescalar
+    mpp_tolerance: 0.10                   # Se rechaza una lámina cuyo MPP nativo supere target_mpp x (1 + tol): no alcanza 20x
+    mpp_xy_tolerance: 0.05                # Aviso (no fallo) si |mpp_x - mpp_y| / mpp_x supera este valor
+    thumbnail_size: 256                   # Prueba de lectura: miniatura de este lado máximo (px)
+    min_patches_per_slide: 1              # K_n mínimo; una lámina sin parches de tejido se registra como fallida
+  nas:                                    # OPCIONAL. Con enabled: false (por defecto) no se toca ningún NAS: el .svs se borra
+                                          # tras verificar los embeddings locales (.npy y .h5). --nas / --nas-root lo activan
+    enabled: false                        # true: copia verificada (SHA-256) al NAS y el .svs solo se borra si el destino coincide
+    subdir: "glioma_multimodal/wsi"       # Bajo paths.nas_root: trident/batch_XX/ (.h5, contornos), tables/ y state/
+    copy_npy: false                       # true: copia también los .npy (copia de seguridad; en local se conservan siempre)
+    chunk_size_bytes: 8388608             # Bloque de copia y SHA-256 (8 MiB)
+
+# ------------------------------------------------------------------------------
+# 9. EXPLICABILIDAD DE ABMIL (scripts 09x; glioma/explainability/). Solo láminas del conjunto de prueba independiente; el modelo definitivo no se modifica
+# ------------------------------------------------------------------------------
+explainability:
+  encoder:                                # Extractor propio (PyTorch + OpenSlide; sin Trident)
+    hub_id: "hf-hub:bioptimus/H-optimus-0"
+    init_values: 1.0e-5
+    embedding_dim: 1536
+    mean: [0.707223, 0.578729, 0.703617]
+    std: [0.211883, 0.230117, 0.177517]
+    input_px: 224                         # Entrada del codificador (20x). En 40x el recorte de nivel 0 se reduce a este tamaño (bicúbica, antialias)
+  geometry:                               # Parche (px del NIVEL 0) y ROI (tamaño FÍSICO) según el MPP nativo (openslide.mpp-x)
+    mpp_40x_max: 0.3                      # MPP < 0.3 um/px  -> 40x: P0 = 448 px
+    mpp_20x_max: 0.6                      # 0.3 <= MPP < 0.6 -> 20x: P0 = 224 px (sin remuestreo); MPP >= 0.6 se rechaza
+    patch_level0: {x40: 448, x20: 224}
+    roi_default_um: 672.0                 # Lado FÍSICO de la ROI (um) = 6 x P0 a MPP 0.25: lado_px = round(672 / MPP) (2688 px a 40x con MPP 0.25 y 1344 px a 20x con MPP 0.5)
+    roi_max_tissue_fraction: 0.10         # Tope proporcional para biopsias pequeñas: lado de la ROI <= 10 % del lado menor del tejido segmentado (bbox del .geojson HEST)
+    roi_min_patches: 3                    # Suelo del lado de la ROI = 3 x P0 (1344 px a 40x): resolución suficiente en ov90 incluso en biopsias muy pequeñas
+  extraction:
+    overlap_wsi: 0.25                     # --mode wsi: paso S = 0.75 * P0
+    overlap_roi: 0.90                     # --mode roi: paso S = 0.10 * P0
+    min_tissue_fraction: 0.5              # Fracción mínima de tejido HEST por parche (imagen integral de la máscara)
+    mask_downsample: 16                   # Submuestreo de la máscara rasterizada del geojson
+    batch_size: 128
+    num_workers: 8                        # La lectura+decodificación sostiene >500 parches/s con 8 workers (no es el cuello de botella)
+    min_expected_patches_per_s: 10.0      # Aviso (una vez) si el codificador rinde menos: indica GPU degradada o compartida, no un fallo del código
+    max_patches: 400000                   # Tope de seguridad de parches por trabajo
+  scoring:
+    chunk_size: 8192                      # Parches por bloque al proyectar embeddings (sin gradiente)
+  heatmap:
+    wsi_canvas_max_side: 2048             # Lado mayor (px) de la miniatura-lienzo de la lámina
+    max_canvas_pixels: 70000000           # Tope de seguridad de píxeles por lienzo (8000 x 8000 = 64e6)
+    # Dibujo (solo estética; los .npz no cambian): superposición directa de TODOS los parches extraídos (patch_count > 0) con opacidad uniforme y rejilla nítida
+    alpha: 0.50                           # Opacidad UNIFORME del heatmap (atención y Grad-CAM, modos wsi y roi): deja ver la textura nuclear y las zonas p ~ 1/C
+    clip_to_geojson: false                # true: en --mode wsi el mapa se recorta además al contorno HEST (.geojson; huecos y fisuras sin pintar); --mode roi lo ignora SIEMPRE. 09d: --clip-geojson / --no-clip-geojson
+    attention_cmap: "viridis"             # Atención: cuantil ECDF global q en [0, 1] (apta para daltonismo)
+    roi_box:                              # Recuadro del ROI en los mapas WSI (variantes *_roi.png): doble borde concéntrico suavizado, última capa
+      outer_color: "#0F172A"
+      inner_color: "#FFFFFF"
+      outer_px: 3.0                       # Trazo exterior (px del lienzo)
+      inner_px: 1.5                       # Trazo interior (px del lienzo)
+    gradcam:
+      cmap: "cobalt_gold"                 # Divergente centrada en 1/C (registrada en palettes.py): azul cobalto #0369A1 (p < 1/C) -> #38BDF8 -> blanco #FFFFFF (1/C) -> #FACC15 -> ámbar #D97706 (p > 1/C)
+      # Escala ADAPTATIVA por lámina (no altera L y p): delta_global = max(percentil_q de max_c |p_i^c - 1/C| sobre la bolsa de referencia, floor);
+      # TwoSlopeNorm(1/C - delta, 1/C, 1/C + delta) y tau = tau_fraction * delta. null = adaptativo; con valores se fija (override manual).
+      vmin: null                          # --gradcam-vlim VMIN VMAX los sustituye (exige vmin < 1/C < vmax)
+      vmax: null
+      tau: null                           # --tau lo sustituye. Solo informativo (se guarda en .npz/summary): fracción del tejido con |p - 1/C| >= tau
+      delta_percentile: 99.0
+      delta_floor: 1.0e-4
+      tau_fraction: 0.15
+  panel:                                  # Compositor de paneles A4 (09e): ancho = \textwidth de Overleaf (175 mm = 6.9 in)
+    figure_width_in: 6.9
+    row_height_in: 1.85                   # figsize = (6.9, 1.85 * N_filas)
+    display_px: 500                       # Lado mayor (px) de las imágenes tras el remuestreo Lanczos en memoria (peso del PDF acotado)
+    top_k: 5                              # Matriz 2 x 5 de parches extremos de la bolsa de referencia (overlap 0 %)
+    bottom_k: 5
+    patch_in: 0.5                         # Lado (in) de cada parche de la matriz
+    roi_box_outer_lw: 0.6                 # Recuadro de la ROI en ov25 (pt de matplotlib; trazo fino/hairline para no tapar tejido ni mapa): trazo exterior (colores en heatmap.roi_box)
+    roi_box_inner_lw: 0.25                # trazo interior blanco (0.25 pt = mínimo habitual de las revistas)
+    patch_border_linewidth: 0.8
+    top_color: "#D62728"
+    bottom_color: "#1F77B4"
+    font_size: 5.0
+    scale_bar_mm: [0.5, 1, 2, 5, 10, 20]  # Candidatas (mm) para la barra de la lámina completa
+    scale_bar_um: [50, 100, 200, 250, 500, 1000, 2000]   # Candidatas (um) para la barra de la ROI
+  candidates:                             # Selección objetiva de casos para las figuras (09f): umbrales de los arquetipos del conjunto de prueba independiente
+    relax_margin: 0.10                    # RELAXED_FALLBACK: cada umbral numérico se desplaza +-0.10 en sentido permisivo (las condiciones categóricas no se relajan)
+    top_n: 3                              # Candidatos alternativos por arquetipo en el informe JSON
+    min_patches: 200                      # Láminas con menos parches se descartan si hay otras diagnósticas del paciente con más tejido
+    score_tolerance: 0.05                 # Láminas coherentes con puntuación a <= 0.05 de la mejor se consideran equivalentes: desempata DX1 > DX2 > otras DX
+    gold: {prob_min: 0.90, slide_true_min: 0.85, tie_tolerance: 1.0e-3}   # Grupo 1: prob_wsi y prob_mm > 0.90; lámina con prob_true > 0.85; prob_wsi a <= 1e-3 del líder empata -> gana la lámina con más parches (después prob_mm)
+    rescue_rna: {wsi_true_max: 0.50, rna_true_min: 0.85, slide_true_max: 0.50}   # 2A: WSI falla/duda, RNA-seq acierta con seguridad
+    rescue_wsi: {wsi_true_min: 0.85, slide_true_min: 0.85}                       # 2B: RNA-seq falla, WSI acierta con seguridad
+    borderline: {prob_low: 0.40, prob_high: 0.55, prob_center: 0.475}            # 2C: acierto WSI con confianza limítrofe
+    failure: {wsi_pred_min: 0.80, slide_pred_min: 0.75}                          # 2D: fallo de WSI muy seguro (auditoría de seguridad)
+  projection:                             # Proyección PCA / UMAP de los embeddings de lámina (512-D) del test independiente (09g_slide_embeddings_projection.py)
+    standardize: true                     # z-score por dimensión ajustado sobre las propias láminas proyectadas (no supervisado: no usa etiquetas)
+    umap:
+      metric: "cosine"                    # Distancia angular: robusta a la norma de z = sum a_k h_k, que varía con el tamaño y la composición de la bolsa
+      min_dist: 0.1
+      n_neighbors_min: 5                  # n_neighbors = clip(round(sqrt(N)), min, max) y siempre <= N - 1 (estructura local en cohortes de ~10^2 láminas)
+      n_neighbors_max: 30
+    top_tss: 4                            # TSS más frecuentes del test con marcador propio; el resto -> "Otros"
+    markers: ["o", "s", "^", "D", "X"]    # 4 TSS (círculo, cuadrado, triángulo, rombo) + "Otros" (aspa rellena, el último)
+    figure: {width_in: 7.0, height_in: 3.9, point_size: 26, alpha: 0.80, edge_color: "#222222", edge_lw: 0.4, font_size: 7.5}

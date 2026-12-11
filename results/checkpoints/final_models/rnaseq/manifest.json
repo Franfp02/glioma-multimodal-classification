@@ -1,0 +1,41 @@
+{
+  "files": {
+    "rna_preprocessor.npz": {
+      "sha256": "4baa8c3cdec56bdcf5d6dfdec63f8bb959cf34eddcc4b7ed31b590b5f9d513bd",
+      "bytes": 432563
+    },
+    "rna_preprocessor.json": {
+      "sha256": "43344ef33f5600bf01cd41214e3d119aa94ee98f2fd0d58042287a66c337712d",
+      "bytes": 377
+    },
+    "stabl_signature__logistic_regression.joblib": {
+      "sha256": "fd2b9acc9ce85f2806b6008ffe4366e47a3cb5c8250938fe23c4d2ea429d6eb7",
+      "bytes": 838
+    },
+    "panel_1_minimal__svm.joblib": {
+      "sha256": "aaf17708c43c44e98d18020f64ee2c251b0e937840499eedcee4efede7b2b560",
+      "bytes": 14532
+    },
+    "panel_2_extended__logistic_regression.joblib": {
+      "sha256": "bc8c07c395cdbe38ffaf75efba64162cfd7d2584d1863781af6fc926ea54fac9",
+      "bytes": 1111
+    },
+    "stabl_diagnostics.npz": {
+      "sha256": "796d0417a2e772f714fd6f88d066b40bf46d42d44c6ff927df39282434795354",
+      "bytes": 63864
+    },
+    "final_rnaseq_metadata.json": {
+      "sha256": "21c7d31eebf0a8e3bdd93908830217d12a71ad6c672b1317fc9b3dc635e72802",
+      "bytes": 14893
+    }
+  },
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1"
+  },
+  "seed": 42,
+  "task": "06a_train_final_rnaseq"
+}

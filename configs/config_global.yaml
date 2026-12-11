@@ -1,0 +1,260 @@
+# ==============================================================================
+# CONFIGURACIÓN GLOBAL DEL PROYECTO (config_global.yaml)
+# Proyecto: Clasificación Multimodal de Gliomas (RNA-Seq + WSI)
+# Marco de referencia: incorpora principios y buenas prácticas de transparencia, reproducibilidad y trazabilidad inspirados en el marco TRUST (Vo & Le, 2026)
+# ==============================================================================
+
+project:
+  name: "glioma_multimodal_classification"
+  framework: "Principios de transparencia, reproducibilidad y trazabilidad inspirados en TRUST (Vo & Le, 2026)"
+  target_variable: "Clase_Molecular"
+  num_classes: 3
+  classes:
+    - "IDH_WT"
+    - "IDH_Mut_Codel"
+    - "IDH_Mut_Noncodel"
+
+# ------------------------------------------------------------------------------
+# 1. REPRODUCIBILIDAD Y PARTICIONADO MACRO
+# ------------------------------------------------------------------------------
+reproducibility:
+  master_seed: 42
+  n_tournament_seeds: 4                  # El código derivará deterministamente 4 semillas a partir de 42
+  n_folds: 5
+  n_tournament_partitions: 20            # 5 particiones x 4 semillas = 20 particiones
+  cuda_deterministic: true
+  cublas_workspace_config: ":4096:8"
+  omp_num_threads: 1
+
+splits:
+  test_size: 0.20                          # 20 % de reserva (hold-out) para el conjunto de prueba independiente (intocable)
+  train_size: 0.80                         # 80% Cohorte de Desarrollo Interno (Torneos + Final)
+  stratify_by: "Clase_Molecular"
+  split_level: "patient_id"                # Particionado estricto a nivel de paciente
+  early_stopping_val_ratio: 0.15           # 15% interno del train reservado a nivel de paciente (validación del early stopping de los modelos WSI)
+
+# ------------------------------------------------------------------------------
+# 2. CONFIGURACIÓN DE CONSULTA Y FILTRADO TCGA (GDC API)
+# ------------------------------------------------------------------------------
+tcga_download:
+  gdc_api_endpoint: "https://api.gdc.cancer.gov/"
+  projects:
+    - "TCGA-LGG"
+    - "TCGA-GBM"
+
+  # Formato oficial de manifiestos GDC (5 columnas exactas)
+  manifest_columns:
+    - "id"
+    - "filename"
+    - "md5"
+    - "size"
+    - "state"
+
+  # Filtros exactos para RNA-Seq Primario
+  rnaseq:
+    data_category: "Transcriptome Profiling"
+    data_type: "Gene Expression Quantification"
+    workflow_type: "STAR - Counts"
+    sample_type_code: "01"                  # Primary Tumor (01A, 01B...)
+
+  # Filtros exactos para Imágenes Histológicas Diagnósticas Primarias (WSIs)
+  wsi:
+    data_category: "Biospecimen"
+    data_type: "Slide Image"
+    experimental_strategy: "Diagnostic Slide" # Láminas diagnósticas
+    sample_type_code: "01"                  # Primary Tumor
+
+  # Parámetros de las peticiones REST a la API de GDC (solo /cases y /files; sin descargar datos pesados)
+  request:
+    timeout_seconds: 120
+    page_size: 1000                         # Paginación (from/size) de las consultas POST
+    max_retries: 5                          # Reintentos con backoff exponencial (429/5xx)
+
+  # Los marcadores moleculares (IDH, 1p/19q, MGMT, TERT, ATRX, chr7/10, CNA) y la histología/grado
+  # originales NO existen en GDC /cases (verificado: solo 129/1133 casos tienen IDH1 en follow_ups, y
+  # ninguno 1p/19q). Fuente: tabla suplementaria de Ceccarelli et al., Cell 2016 (LGG+GBM), que el
+  # usuario coloca en `path` (csv / tsv / xlsx). Las columnas se localizan por nombre (sin distinguir
+  # mayúsculas ni signos de puntuación); la primera coincidencia de la lista gana.
+  molecular_supplement:
+    path: "data/raw/tcga/clinical/ceccarelli2016_supplementary_table.xlsx"
+    sheet_name: "S1A. TCGA discovery dataset"  # Hoja de Excel (nombre o índice); ignorado en csv/tsv
+    header_row: 1                           # Fila (0-indexada) con los encabezados. La hoja S1A tiene una fila
+                                            # superior ("List of Cases", "Clinical Data"...); ignorado en csv/tsv
+    id_column: ["Case", "Patient", "patient_id", "bcr_patient_barcode", "TCGA barcode"]
+    column_map:
+      idh_status: ["IDH status", "IDH.status", "idh_status"]
+      codeletion_1p19q: ["1p/19q codeletion", "1p19q codeletion", "1p19q_codeletion", "1p/19q"]
+      tert_status: ["TERT promoter status", "TERT status"]
+      chr7_10_status: ["Chr 7 gain/Chr 10 loss", "chr7_10_status"]
+      atrx_status: ["ATRX status"]
+      mgmt_status: ["MGMT promoter status", "MGMT status"]
+      cna_cdkn2a: ["CDKN2A", "CDKN2A CNA", "cna_cdkn2a"]
+      cna_cdkn2b: ["CDKN2B", "CDKN2B CNA", "cna_cdkn2b"]
+      cna_egfr: ["EGFR", "EGFR CNA", "cna_egfr"]
+      histologia_antigua: ["Histology", "Histological type", "histologia_antigua"]
+      grado_antiguo: ["Grade", "Neoplasm histologic grade", "grado_antiguo"]
+
+  # Descarga WSI por lotes a nivel de paciente para control de disco
+  wsi_download_batching:
+    enabled: true
+    num_batches: 5
+    batch_by_patient: true                  # Garantiza que todas las WSIs de un paciente estén en el mismo lote
+
+  # Metadatos clínicos y marcadores moleculares requeridos en la base definitiva
+  clinical_fields:
+    patient_identifiers:
+      - "patient_id"
+      - "tss_code"                          # Tissue Source Site (posiciones 6-7 del barcode)
+      - "cohort_project"                    # TCGA-LGG o TCGA-GBM
+    target_components:
+      - "idh_status"
+      - "codeletion_1p19q"
+    survival_and_demographics:
+      - "age_at_diagnosis"
+      - "gender"
+      - "vital_status"
+      - "days_to_last_follow_up"
+      - "days_to_death"
+    molecular_who2021:
+      - "tert_status"
+      - "chr7_10_status"
+      - "atrx_status"
+      - "mgmt_status"
+      - "cna_cdkn2a"
+      - "cna_cdkn2b"
+      - "cna_egfr"
+    legacy:
+      - "histologia_antigua"
+      - "grado_antiguo"
+    sample_counts:
+      - "recuento_muestras_rna_primarias"
+      - "recuento_imagenes_wsi"
+
+# ------------------------------------------------------------------------------
+# 3. EVALUACIÓN ESTADÍSTICA Y HYPOTHESIS TESTING
+# ------------------------------------------------------------------------------
+statistical_testing:
+  alpha: 0.05
+  fdr_method: "fdr_bh"                      # Benjamini-Hochberg para control de False Discovery Rate
+  
+  # Torneos Internos (20 Particiones Apareadas)
+  internal_tournament:
+    global_test: "friedman"
+    post_hoc_test: "wilcoxon_paired_two_sided"
+
+  # Evaluación en el conjunto de prueba independiente (un único conjunto)
+  external_test:
+    n_bootstraps: 2000
+    ci_level: 0.95
+    paired_bootstrap_test: true             # Comparación pareada sobre Δ_AUC entre modelos
+    curve_grid_points: 201                  # Malla común (FPR / recall) de las curvas ROC y PR con banda de IC
+    bootstrap_n_jobs: 5                     # Procesos en paralelo (uno por modelo); no altera el resultado
+    # SHA-256 de data/processed/splits/patient_splits.csv congelado antes de entrenar ningún modelo definitivo.
+    # El script 07 aborta si la partición ya no coincide (comando: sha256sum data/processed/splits/patient_splits.csv)
+    patient_splits_sha256: "2113afce2434efbf2c0f225c14ce43516110057841eff2205adb17d003c6a986"
+
+# ------------------------------------------------------------------------------
+# 4. ESTRUCTURA COMPLETA DE RUTAS RELATIVAS (PATHS)
+# ------------------------------------------------------------------------------
+paths:
+  # Datos Crudos de TCGA
+  raw_tcga: "data/raw/tcga"
+  raw_tcga_rnaseq: "data/raw/tcga/rnaseq"
+  raw_tcga_wsi: "data/raw/tcga/wsi"
+  
+  # Datos Procesados y Splits
+  processed_dir: "data/processed"
+  processed_metadata: "data/processed/metadata"
+  processed_splits: "data/processed/splits/patient_splits.csv"
+
+  # Salidas de scripts/00_download_and_filter_tcga.py
+  raw_tcga_clinical: "data/raw/tcga/clinical"
+  clinical_metadata_csv: "data/raw/tcga/clinical/tcga_clinical_metadata.csv"   # Tabla SIN filtrar
+  gdc_provenance_json: "data/raw/tcga/clinical/gdc_query_provenance.json"      # Data Release de GDC y filtros
+  rnaseq_manifest: "data/raw/tcga/rnaseq/rnaseq_manifest.txt"
+  rnaseq_file_map: "data/raw/tcga/rnaseq/rnaseq_file_map.csv"
+  wsi_manifest: "data/raw/tcga/wsi/wsi_candidate_manifest.txt"
+  wsi_file_map: "data/raw/tcga/wsi/wsi_candidate_file_map.csv"
+  attrition_table: "results/tables/cohort_attrition_summary.csv"
+  attrition_plot: "results/plots/cohort_attrition_flowchart.png"           # + .pdf vectorial (misma ruta)
+  table1_tex: "results/tables/table1_clinical.tex"                         # Tabla 1 (LaTeX con booktabs)
+  table1_csv: "results/tables/table1_clinical.csv"
+  table1_md: "results/tables/table1_clinical.md"
+
+  # Salidas de scripts/01_download_rnaseq.py (transcriptómica: 1 muestra por paciente + descarga de conteos)
+  rnaseq_manifest_1sample: "data/raw/tcga/rnaseq/rnaseq_manifest_1sample.txt"   # Manifiesto GDC (5 col.) tras el desempate
+  rnaseq_counts_dir: "data/raw/tcga/rnaseq/counts_files"                       # ÚNICA carpeta de descarga de conteos crudos
+  transcriptomics_metadata_csv: "data/processed/metadatos_transcriptomica.csv"
+  rnaseq_download_log: "logs/01_download_rnaseq.log"
+
+  # Descarga WSI por lotes de paciente (glioma/data/wsi_cohort.py, wsi_batches.py, gdc_download.py)
+  wsi_slides_dir: "data/raw/tcga/wsi/slides"                                # Destino de las láminas .svs (<file_id>/<filename>)
+  wsi_manifest_cohort: "data/raw/tcga/wsi/wsi_manifest_cohort.txt"          # Candidato ∩ cohorte válida − exclusiones del EDA (5 col.)
+  wsi_excluded_patients: "data/processed/eda/outliers_transcriptomica_train.csv"  # Salida del EDA (patient_id, filter_failed); opcional
+  wsi_batches_dir: "data/raw/tcga/wsi/batches"                              # batch_XX_manifest.txt (un manifiesto GDC por lote)
+  wsi_batches_table: "data/raw/tcga/wsi/wsi_batches.csv"                    # file_id, patient_id, batch, size
+
+  # Pipeline WSI por lotes (scripts/03_wsi_download_and_trident.py): estado, QC, K_n, informe de fallos y NAS
+  wsi_pipeline_state: "data/processed/wsi/pipeline_state.json"              # Estado por lote/lámina (escritura atómica)
+  wsi_qc_dir: "data/processed/wsi/qc"                                       # wsi_qc_batch_XX.csv (mini-EDA de cada .svs)
+  wsi_transfer_dir: "data/processed/wsi/transfer"                           # transfer_manifest_batch_XX.csv (SHA-256 en el NAS)
+  wsi_patch_counts: "data/processed/wsi/wsi_patch_counts.csv"               # K_n (parches por lámina) y etapa alcanzada
+  wsi_failed_report: "results/tables/wsi_failed_slides.csv"                 # Láminas fallidas (etapa, error, intentos)
+  wsi_summary_metrics: "results/metrics/wsi_pipeline_summary.json"
+  wsi_pipeline_log: "logs/execution_logs/03_wsi_download_and_trident.log"
+  wsi_qc_plot: "results/plots/wsi_qc_summary"                               # + .pdf (vectorial) y .png (300 dpi)
+  nas_root: "/mnt/nas/usuario"                                              # PLACEHOLDER de la raíz del NAS, SOLO si se activa (pipeline.nas.enabled / --nas); ajústala o usa GLIOMA_NAS_ROOT / --nas-root
+  
+  # EDA transcriptómico (scripts/02_eda_transcriptomics.py)
+  eda_dir: "data/processed/eda"
+  counts_train_raw: "data/processed/eda/counts_train_raw.parquet"           # Genes limpios x muestras de train (conteos crudos)
+  counts_test_raw: "data/processed/eda/counts_test_raw.parquet"             # CONJUNTO DE PRUEBA INDEPENDIENTE: congelado, solo lectura, nunca se analiza
+  counts_train_eda_clean: "data/processed/eda/counts_train_eda_clean.parquet"  # Train sin outliers (entrada del torneo Stabl)
+  gene_annotation_clean: "data/processed/eda/gene_annotation_clean.csv"     # gene_id -> gene_symbol (HGNC) / biotipo
+  eda_outliers: "data/processed/eda/outliers_transcriptomica_train.csv"     # patient_id, sample_id, filter_failed, value
+  eda_log: "logs/execution_logs/02_eda_transcriptomics.log"
+
+  # Torneo RNA-Seq (scripts/04_tournament_rnaseq.py) y particiones pareadas compartidas con el torneo WSI
+  tournament_partitions: "data/processed/splits/tournament_partitions.json"       # Manifest congelado de las 20 particiones
+  rnaseq_tournament_dir: "results/checkpoints/rnaseq_tournament"                  # Un subdirectorio por partición (reanudable)
+  rnaseq_tournament_log: "logs/execution_logs/04_tournament_rnaseq.log"
+
+  # Torneo WSI-MIL (scripts/05_tournament_wsi.py): mismas 20 particiones (`tournament_partitions`)
+  wsi_validation_splits: "data/processed/splits/mil_validation_splits.json"      # 15 % de pacientes por partición (early stopping), congelado
+  wsi_tournament_dir: "results/checkpoints/wsi_tournament"                         # Un subdirectorio por partición (reanudable)
+  wsi_tournament_log: "logs/execution_logs/05_tournament_wsi.log"
+
+  # Modelos definitivos: 06a (transcriptómico) con el 100 % de la cohorte de desarrollo LIMPIA; 06b (ABMIL) con el reparto 85/15 congelado;
+  # 06c (fusión tardía calibrada) con las probabilidades out-of-fold de los ganadores de los torneos (sin entrenar redes)
+  final_models_dir: "results/checkpoints/final_models"                             # rnaseq/ (modelos + preprocesador), abmil_final_model.pt y multimodal_final_model.json
+  final_rnaseq_log: "logs/execution_logs/06a_train_final_rnaseq.log"
+  final_wsi_log: "logs/execution_logs/06b_train_final_wsi.log"
+  final_multimodal_log: "logs/execution_logs/06c_train_final_multimodal.log"
+  final_test_log: "logs/execution_logs/07_evaluate_final_models_test.log"             # Evaluación única sobre el conjunto de prueba independiente (script 07)
+
+  # Auditoría de ruido técnico e interpretación biológica (script 08): solo cohorte de desarrollo; MSigDB en data/external
+  batch_audit_log: "logs/execution_logs/08_audit_batch_effects_and_biology.log"
+  msigdb_dir: "data/external/msigdb"                                               # .gmt de MSigDB con versión y SHA-256 fijados en config_rnaseq.yaml
+  final_validation_split: "data/processed/splits/final_validation_split.json"      # Reparto 85/15 congelado del ABMIL (pacientes fit/val; estratificado por clase; se crea una sola vez)
+  final_validation_patients: "data/processed/splits/final_validation_patients.csv" # Exportación patient_id, Clase_Molecular, set (fit/val) del reparto anterior
+
+
+  # Explicabilidad de ABMIL (scripts 09x; glioma/explainability/). Pesado (.svs, embeddings .npy) SOLO en data/explainability/;
+  # results/explainability/<slide_id>/ recibe los mapas (.npz comprimido), las imágenes .png renderizadas y las figuras publicables
+  explainability_wsis_dir: "data/explainability/wsis"                               # Caché oficial <slide_id>.svs (descarga bajo demanda; NO se borra)
+  explainability_features_dir: "data/explainability/fine_features"                  # <slide_id>/ov25_wsi/ y <slide_id>/ov90_roi_<bbox>/ (features.npy, coords.npy)
+  explainability_results_dir: "results/explainability"
+  explainability_rois_csv: "results/explainability/selected_rois.csv"               # 1 ROI por lámina (09a): slide_id, mpp_nat, x0_roi, y0_roi, roi_width_0, roi_height_0
+  explainability_log: "logs/execution_logs/09_explainability.log"
+
+  # Caché de Imágenes e Histopatología
+  wsi_trident_cache: "data/wsi_cache/trident_patches"
+  wsi_features_cache: "data/wsi_cache/h_optimus_0_features"
+  
+  # Artefactos y Salidas
+  checkpoints_dir: "results/checkpoints"
+  metrics_dir: "results/metrics"
+  plots_dir: "results/plots"
+  tables_dir: "results/tables"
+  efficiency_dir: "results/computational_efficiency"
+  logs_dir: "logs/execution_logs"

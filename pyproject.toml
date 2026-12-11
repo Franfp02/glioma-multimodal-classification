@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glioma-multimodal"
+version = "0.1.0"
+description = "Clasificación multimodal de gliomas (RNA-Seq + WSI) bajo el marco TRUST"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+# Las dependencias se gestionan en environment.yml (Conda) para evitar resoluciones duplicadas.
+dependencies = []
+
+[tool.setuptools.packages.find]
+# Solo el paquete `glioma`. NUNCA `src` (colisión con el paquete `src` de MIL-Lab).
+include = ["glioma*"]
+exclude = ["references*", "scripts*", "results*", "data*", "configs*", "scratch*", "logs*"]
