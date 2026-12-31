@@ -1,0 +1,336 @@
+{
+  "aggregator": "abmil",
+  "aggregator_config": {
+    "in_dim": 1536,
+    "embed_dim": 512,
+    "num_fc_layers": 1,
+    "dropout": 0.25,
+    "attn_dim": 128,
+    "gate": true
+  },
+  "classes": [
+    "IDH_WT",
+    "IDH_Mut_Codel",
+    "IDH_Mut_Noncodel"
+  ],
+  "seed": 42,
+  "early_stopping": {
+    "best_epoch": 14,
+    "stopped_epoch": 29,
+    "best_val_auroc_patient": 0.9555386645960674,
+    "best_val_loss": 0.5039130675350266,
+    "settings": {
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "patience": 15,
+      "max_epochs": 100,
+      "tolerance": 0.001
+    }
+  },
+  "n_fit_slides": 865,
+  "n_fit_patients": 452,
+  "n_val_patients": 80,
+  "validation_split": "final_validation_split.json",
+  "validation_split_sha256": "bd3af8687652b6701d74ece3028bb7bb54b8e35cd0d0ce8e4041311f456a0640",
+  "weighted_sampling": true,
+  "embedding": "hoptimus0",
+  "embedding_dim": 1536,
+  "decision_post_hoc": "agregador elegido por parsimonia tras observar el torneo",
+  "task": "06b_train_final_wsi",
+  "trainable_parameters": 919940,
+  "class_balance_fit_slides": {
+    "counts": [
+      348,
+      234,
+      283
+    ],
+    "frequencies": [
+      0.4023,
+      0.2705,
+      0.3272
+    ],
+    "imbalance_ratio": 1.4871794871794872,
+    "threshold": 1.25,
+    "weighted_sampling": true
+  },
+  "tables": {
+    "fit": {
+      "n_slides": 865,
+      "n_patients": 452,
+      "slides_per_class": [
+        348,
+        234,
+        283
+      ],
+      "balance": {
+        "counts": [
+          348,
+          234,
+          283
+        ],
+        "frequencies": [
+          0.4023,
+          0.2705,
+          0.3272
+        ],
+        "imbalance_ratio": 1.4871794871794872,
+        "threshold": 1.25,
+        "weighted_sampling": true
+      },
+      "small_slides": {
+        "TCGA-19-1389-01Z-00-DX1.bd925898-9fb1-4c7c-81b6-9b492e956ca1": 48
+      }
+    },
+    "val": {
+      "n_slides": 121,
+      "n_patients": 80,
+      "slides_per_class": [
+        59,
+        23,
+        39
+      ],
+      "small_slides": {}
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.44450831051862977,
+      "val_loss": 0.4132327568315139,
+      "val_auroc": 0.9395393407847892,
+      "improved": true,
+      "seconds": 167.69706602022052
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.17849520125376808,
+      "val_loss": 0.5140885720864404,
+      "val_auroc": 0.9300362222319415,
+      "improved": false,
+      "seconds": 176.820407086052
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.17152992135412387,
+      "val_loss": 0.5151843129968873,
+      "val_auroc": 0.9407444048917589,
+      "improved": true,
+      "seconds": 172.4358499282971
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.09825895019979952,
+      "val_loss": 0.6326517932468636,
+      "val_auroc": 0.9148648889227173,
+      "improved": false,
+      "seconds": 170.24455266213045
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.10833785424495487,
+      "val_loss": 0.4801360471241393,
+      "val_auroc": 0.9432827036239083,
+      "improved": true,
+      "seconds": 175.78417662717402
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.06959070256186634,
+      "val_loss": 0.5222255734676569,
+      "val_auroc": 0.9431919216590492,
+      "improved": false,
+      "seconds": 170.39769953675568
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.06902791499859004,
+      "val_loss": 0.4560472095655064,
+      "val_auroc": 0.9464087724284144,
+      "improved": true,
+      "seconds": 171.41407364606857
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.03437684910485937,
+      "val_loss": 0.5726332399625059,
+      "val_auroc": 0.9335539070536506,
+      "improved": false,
+      "seconds": 176.4992876839824
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.06737655508745866,
+      "val_loss": 0.7746932426679979,
+      "val_auroc": 0.9441886456717453,
+      "improved": false,
+      "seconds": 172.74732662877068
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.024603873172023016,
+      "val_loss": 0.6134945057512299,
+      "val_auroc": 0.9373897797552226,
+      "improved": false,
+      "seconds": 171.77035045903176
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0069836888157967375,
+      "val_loss": 0.5511801176729154,
+      "val_auroc": 0.9436933934140329,
+      "improved": false,
+      "seconds": 173.73222588701174
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0014045315145156053,
+      "val_loss": 0.5997674230390535,
+      "val_auroc": 0.9436850545946341,
+      "improved": false,
+      "seconds": 174.27736774785444
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.04437191675861323,
+      "val_loss": 0.688420157187628,
+      "val_auroc": 0.9337329761410905,
+      "improved": false,
+      "seconds": 168.8214897341095
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.029829512939042978,
+      "val_loss": 0.5039130675350266,
+      "val_auroc": 0.9555386645960674,
+      "improved": true,
+      "seconds": 172.0726701170206
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.016054865275347257,
+      "val_loss": 0.5328294694060415,
+      "val_auroc": 0.9467019279456984,
+      "improved": false,
+      "seconds": 167.7197454990819
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.030242253987475286,
+      "val_loss": 0.8194342371538506,
+      "val_auroc": 0.9410346900466143,
+      "improved": false,
+      "seconds": 172.77595401834697
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.013521399609372608,
+      "val_loss": 0.6891663150452085,
+      "val_auroc": 0.9321833791751923,
+      "improved": false,
+      "seconds": 170.67021957878023
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.005650811824490705,
+      "val_loss": 0.5374624502478574,
+      "val_auroc": 0.9536798868062352,
+      "improved": false,
+      "seconds": 169.9377290615812
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0009477987772388462,
+      "val_loss": 0.6039299046944863,
+      "val_auroc": 0.9501382292830108,
+      "improved": false,
+      "seconds": 165.86353054177016
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.02723794918332281,
+      "val_loss": 1.0173789309212227,
+      "val_auroc": 0.9306038509181215,
+      "improved": false,
+      "seconds": 161.48606043402106
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.01901510022114975,
+      "val_loss": 0.587537031245996,
+      "val_auroc": 0.941864139586457,
+      "improved": false,
+      "seconds": 170.96142398705706
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.0013751093700186223,
+      "val_loss": 0.6334710655148845,
+      "val_auroc": 0.9415887134168428,
+      "improved": false,
+      "seconds": 170.31221435777843
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.01727191279340524,
+      "val_loss": 0.6747163752049394,
+      "val_auroc": 0.9418126635366589,
+      "improved": false,
+      "seconds": 172.58487803582102
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0038079141073590213,
+      "val_loss": 0.6842125282131195,
+      "val_auroc": 0.9428194701707303,
+      "improved": false,
+      "seconds": 167.75345797510818
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.006149580264329458,
+      "val_loss": 0.5615540492157692,
+      "val_auroc": 0.9511989160531961,
+      "improved": false,
+      "seconds": 158.55845414893702
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.01644941961532746,
+      "val_loss": 0.6002023049189078,
+      "val_auroc": 0.9523305361184432,
+      "improved": false,
+      "seconds": 162.75385511806235
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.013102463964433006,
+      "val_loss": 0.7661646508741833,
+      "val_auroc": 0.9418262768048019,
+      "improved": false,
+      "seconds": 154.7042220919393
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.009353884981723163,
+      "val_loss": 0.8054471856842244,
+      "val_auroc": 0.9356186208514411,
+      "improved": false,
+      "seconds": 158.53000698098913
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.004844709175818858,
+      "val_loss": 0.8218154800254642,
+      "val_auroc": 0.9326173813824936,
+      "improved": false,
+      "seconds": 154.15985846705735
+    }
+  ],
+  "roundtrip_max_abs_logit_diff": 0.0,
+  "note": "La validaci\u00f3n se utiliz\u00f3 para elegir la \u00e9poca (AUROC por paciente), de modo que sus m\u00e9tricas son optimistas. El rendimiento honesto es el del test ciego (script 07)."
+}

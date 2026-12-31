@@ -1,0 +1,21 @@
+{
+  "files": {
+    "multimodal_final_model.json": {
+      "sha256": "9e94b99865e9b085884178e811c7f7a7b83ca73ebc93227cfa756dedefd8302c",
+      "bytes": 1020
+    },
+    "multimodal_final_model_metadata.json": {
+      "sha256": "1e8d3c944934ac5ec1cb2da0a33d1d18c5c3082b5dbec7e35b366fd15548951f",
+      "bytes": 16684
+    }
+  },
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1"
+  },
+  "seed": 42,
+  "task": "06c_train_final_multimodal"
+}

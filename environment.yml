@@ -1,0 +1,116 @@
+# ==============================================================================
+# ENTORNO CONDA: bio_multimodal_env
+# Proyecto: Clasificación Multimodal de Gliomas (RNA-Seq + WSI)
+# Marco de referencia: incorpora principios y buenas prácticas de transparencia, reproducibilidad y trazabilidad inspirados en el marco TRUST (Vo & Le, 2026)
+#
+# Especificaciones de Hardware de Referencia:
+# - CPU: Intel Core i7-12700K (12 núcleos / 20 hilos lógicos)
+# - GPU: NVIDIA GeForce RTX 3060 (12 GB VRAM | Driver 535.309.01 | CUDA 12.1 / 12.2)
+# - RAM: 128 GB DDR4/DDR5
+#
+# CREACIÓN (en dos fases; ver README.md, sección "Instalación"):
+#   1) conda env create -f environment.yml --force
+#   2) conda activate bio_multimodal_env
+#      pip install -e ./references/MIL-Lab
+#      pip install -e ./references/Stabl
+#      pip install -e "./references/trident[full]"
+#      pip install -e .
+#
+# NOTA: Las instalaciones editables (-e) NO se declaran aquí a propósito: dependen del
+# directorio de trabajo y de que `references/` esté clonado, y un fallo en las
+# dependencias git opcionales de `trident[full]` abortaría toda la creación del entorno.
+# ==============================================================================
+
+name: bio_multimodal_env
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  # 1. Núcleo de Python y PyTorch con CUDA 12.1 (Servidor HPC UGR / Local)
+  - python=3.10
+  - pip
+  # 2.3.1 (y no 2.3.0): `pip install -e trident[full]` incluye `madeleine` (torch>=2.3.1); con 2.3.0 pip
+  # sustituiría silenciosamente el PyTorch de conda por 2.14 + CUDA 13, incompatible con el driver 535 (CUDA 12.2).
+  - pytorch=2.3.1
+  - torchvision=0.18.1
+  - pytorch-cuda=12.1
+  - mkl<2024.1                        # PyTorch 2.3 (conda) + MKL>=2024.1 => "undefined symbol: iJIT_NotifyEvent"
+
+  # 2. Entorno R y Paquetes de Bioconductor (vía Conda sin sudo)
+  - r-base>=4.3.0
+  - r-statmod>=1.5.0                  # Requerido por edgeR::glmQLFit
+  - bioconductor-edger>=4.0.0
+  - bioconductor-limma>=3.58.0        # Modelos lineales y ajuste de expresión
+  - bioconductor-biomart>=2.58.0
+  - bioconductor-org.hs.eg.db>=3.18.0
+  - bioconductor-annotationdbi>=1.64.0
+  - bioconductor-pvca>=1.42.0
+  - bioconductor-variancepartition>=1.32.0
+  - bioconductor-clusterprofiler>=4.10.0
+  - r-lme4>=1.1_35
+  - rpy2>=3.5.13
+
+  # 3. Procesamiento de Datos Científicos, Tabulados y ML
+  - numpy>=1.26.2,<2.0.0
+  - pandas>=2.1.4
+  - scipy>=1.11.4
+  - scikit-learn>=1.3.2,<1.6
+  - statsmodels>=0.14.0
+  - xgboost>=2.0.0
+  - h5py>=3.10.0
+  - openpyxl>=3.1.2
+  - pyyaml>=6.0.1
+  - umap-learn>=0.5.5,<0.5.8          # >=0.5.8 exige scikit-learn>=1.6 (el proyecto fija scikit-learn<1.6)
+
+  # 4. Visualización, Tests Estadísticos e Interpretabilidad
+  - matplotlib>=3.8.2
+  - seaborn>=0.13.0
+  - adjusttext>=0.8
+  - shap>=0.45.0
+  - networkx=3.4.2                    # Red gen-ruta (cnetplot) del script 08; versión exacta instalada en bio_multimodal_env
+
+  # 5. Eficiencia Computacional, Trazabilidad e Infraestructura
+  - psutil>=5.9.8
+  - pynvml>=11.5.0                    # Monitoreo directo de VRAM física en GPU NVIDIA
+  - tqdm>=4.66.1
+  - joblib>=1.3.2
+  - requests>=2.31.0
+  # GDC Data Transfer Tool (canal bioconda, ya declarado arriba). >=2.4: la 1.6.1 de bioconda exige pyyaml<4
+  # y no es resoluble con python=3.10. Debe estar en el PATH del entorno activo (glioma/data/gdc_download.py).
+  - gdc-client>=2.4.0
+  - tenacity>=8.0.0                   # la receta de bioconda de gdc-client 2.4.0 NO la declara y sin ella el binario no arranca
+  - pytest>=8.0.0                     # tests/ con datos sintéticos
+
+  # 6. Patología Digital e I/O de Imágenes Gigapíxel
+  - openslide>=3.4.1                  # Librería C subyacente (evita errores de libopenslide.so)
+  - openslide-python>=1.3.1
+  - pillow>=10.0.0                    # Remuestreo/lectura de regiones de láminas (Lanczos/bicúbica de los paneles de 09e); 09a usa solo la biblioteca estándar (http.server)
+
+  # 7. Dependencias PyPI (los paquetes de references/ se instalan después, en modo editable)
+  - pip:
+      - gseapy>=1.1.0
+      - timm>=0.9.16,<2.0.0
+      - transformers>=4.51.0,<5.0.0
+      - safetensors>=0.4.0
+      # Parquet (counts_*.parquet del EDA, ZSTD). Rueda autocontenida vía pip: `conda install pyarrow` degrada MKL/BLAS y
+      # cambia h5py/libprotobuf en este entorno (verificado con el solver de conda).
+      - pyarrow>=14.0.0
+      # cv2 (explicabilidad: rasterizado de los geojson de HEST con cv2.fillPoly y fracción de tejido por imagen integral cv2.integral). Ya es dependencia transitiva de trident[full];
+      # se declara con la versión exacta instalada en bio_multimodal_env para que no dependa de un efecto secundario.
+      - opencv-python==4.11.0.86
+      - huggingface_hub>=0.30.0,<1.0.0   # transformers<5 requiere huggingface_hub<1.0
+      # knockpy >= 1.3.3 exige numpy>=2, incompatible con MIL-Lab (numpy<2) y con este entorno.
+      - knockpy>=1.3.1,<1.3.3
+      - osqp>=1.0.0                      # lo exige cvxpy (dependencia de knockpy/Stabl)
+      # MIL-Lab declara scikit-survival sin pin: pip instalaría 0.25+ y subiría scikit-learn a >=1.6.
+      # 0.23.1 es la última versión compatible con scikit-learn<1.6 (el pin del proyecto).
+      - scikit-survival==0.23.1
+      # smooth-topk (SmoothTop1SVM de CLAM): pinneado al commit exacto (HEAD de master a 2026-10-18).
+      # OJO: el repo se llama smooth-topk pero la distribución pip se llama `topk` (import topk);
+      # pip exige que el nombre antes de "@" coincida con el de los metadatos.
+      # Paquete Python puro: no requiere compilación ni CUDA en la instalación.
+      - topk @ git+https://github.com/oval-group/smooth-topk.git@12c1645f187e2fa0c05f47bf1fe48864d4bd2707

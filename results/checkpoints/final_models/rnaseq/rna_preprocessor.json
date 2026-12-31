@@ -1,0 +1,15 @@
+{
+  "ref_index": 270,
+  "ref_sample": "TCGA-E1-A7YH",
+  "log_gm_raw": -0.006053649788511538,
+  "prior_count": 1.0,
+  "info": {
+    "tmm_ref_sample": "TCGA-E1-A7YH",
+    "n_genes_input": 25805,
+    "n_genes_kept": 19209,
+    "tmm_log_gm_raw": -0.006053649788511538,
+    "norm_factor_min": 0.6865467489231786,
+    "norm_factor_max": 1.4848360360689183,
+    "n_samples": 532
+  }
+}

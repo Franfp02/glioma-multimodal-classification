@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si utiliza este software, cítelo con los metadatos de este archivo."
+type: software
+license: MIT
+title: "Glioma Multimodal Classification: RNA-Seq + WSI Integration"
+authors:
+  - family-names: "García Gómez"
+    given-names: "Francisco Javier"
+repository-code: "https://github.com/Franfp02/glioma-multimodal-classification"
+preferred-citation:
+  type: software
+  title: "Glioma Multimodal Classification: RNA-Seq + WSI Integration"
+  authors:
+    - family-names: "García Gómez"
+      given-names: "Francisco Javier"
+  year: 2026
+  license: MIT
+  url: "https://github.com/Franfp02/glioma-multimodal-classification"

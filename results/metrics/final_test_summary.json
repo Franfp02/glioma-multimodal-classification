@@ -1,0 +1,420 @@
+{
+  "task": "07_evaluate_final_models_test",
+  "seed": 42,
+  "n_bootstrap": 2000,
+  "ci_level": 0.95,
+  "bootstrap": "estratificado por clase a nivel de paciente; mismas r\u00e9plicas para todos los modelos",
+  "p_value_floor": 0.0005,
+  "classes": [
+    "IDH_WT",
+    "IDH_Mut_Codel",
+    "IDH_Mut_Noncodel"
+  ],
+  "n_patients": 134,
+  "class_counts": {
+    "IDH_WT": 52,
+    "IDH_Mut_Codel": 32,
+    "IDH_Mut_Noncodel": 50
+  },
+  "n_test_slides": 293,
+  "wsi_slides_per_patient": {
+    "count": 134.0,
+    "mean": 2.187,
+    "std": 2.308,
+    "min": 1.0,
+    "25%": 1.0,
+    "50%": 1.0,
+    "75%": 2.0,
+    "max": 15.0
+  },
+  "device": "cuda",
+  "metrics": {
+    "RNA Stabl": {
+      "auroc": {
+        "point": 0.9919048768663187,
+        "ci95": [
+          0.9805583966114587,
+          0.9992111438696805
+        ]
+      },
+      "auprc": {
+        "point": 0.9882334500385599,
+        "ci95": [
+          0.9728489645842923,
+          0.9987097323248295
+        ]
+      },
+      "mcc": {
+        "point": 0.9200681467295907,
+        "ci95": [
+          0.853140086528754,
+          0.9771947044814893
+        ]
+      },
+      "f1_macro": {
+        "point": 0.950379387299655,
+        "ci95": [
+          0.9107336458435042,
+          0.9849368010418839
+        ]
+      },
+      "balanced_accuracy": {
+        "point": 0.9463461538461538,
+        "ci95": [
+          0.9020192307692309,
+          0.9829166666666667
+        ]
+      },
+      "accuracy": {
+        "point": 0.9477611940298507,
+        "ci95": [
+          0.9029850746268657,
+          0.9850746268656716
+        ]
+      },
+      "precision_macro": {
+        "point": 0.9553086419753086,
+        "ci95": [
+          0.9201630938249312,
+          0.9870440251572328
+        ]
+      },
+      "recall_macro": {
+        "point": 0.9463461538461538,
+        "ci95": [
+          0.9020192307692309,
+          0.9829166666666667
+        ]
+      }
+    },
+    "Sub-panel 1": {
+      "auroc": {
+        "point": 0.8830677217728867,
+        "ci95": [
+          0.8304722691374862,
+          0.9270266715738827
+        ]
+      },
+      "auprc": {
+        "point": 0.8145187285487764,
+        "ci95": [
+          0.7419673747039961,
+          0.8886433985612825
+        ]
+      },
+      "mcc": {
+        "point": 0.6146489950351359,
+        "ci95": [
+          0.4962433615325621,
+          0.7254147227483007
+        ]
+      },
+      "f1_macro": {
+        "point": 0.7449479040940769,
+        "ci95": [
+          0.6648570269531762,
+          0.8176206245561083
+        ]
+      },
+      "balanced_accuracy": {
+        "point": 0.7504166666666666,
+        "ci95": [
+          0.671371794871795,
+          0.8228076923076921
+        ]
+      },
+      "accuracy": {
+        "point": 0.746268656716418,
+        "ci95": [
+          0.664179104477612,
+          0.8208955223880597
+        ]
+      },
+      "precision_macro": {
+        "point": 0.7417025912019654,
+        "ci95": [
+          0.6662108650289016,
+          0.8196376188213569
+        ]
+      },
+      "recall_macro": {
+        "point": 0.7504166666666666,
+        "ci95": [
+          0.671371794871795,
+          0.8228076923076921
+        ]
+      }
+    },
+    "Sub-panel 2": {
+      "auroc": {
+        "point": 0.9980325501057208,
+        "ci95": [
+          0.9937873373239228,
+          1.0
+        ]
+      },
+      "auprc": {
+        "point": 0.9970676418427543,
+        "ci95": [
+          0.9911386361081272,
+          1.0
+        ]
+      },
+      "mcc": {
+        "point": 0.9660351446108568,
+        "ci95": [
+          0.9215776380066131,
+          1.0
+        ]
+      },
+      "f1_macro": {
+        "point": 0.9784348570603667,
+        "ci95": [
+          0.9486389833013152,
+          1.0
+        ]
+      },
+      "balanced_accuracy": {
+        "point": 0.9805128205128205,
+        "ci95": [
+          0.9543589743589743,
+          1.0
+        ]
+      },
+      "accuracy": {
+        "point": 0.9776119402985075,
+        "ci95": [
+          0.9477611940298507,
+          1.0
+        ]
+      },
+      "precision_macro": {
+        "point": 0.9768270944741534,
+        "ci95": [
+          0.9452847805788981,
+          1.0
+        ]
+      },
+      "recall_macro": {
+        "point": 0.9805128205128205,
+        "ci95": [
+          0.9543589743589743,
+          1.0
+        ]
+      }
+    },
+    "WSI ABMIL": {
+      "auroc": {
+        "point": 0.9776404731686296,
+        "ci95": [
+          0.9566857332324739,
+          0.9929840373141124
+        ]
+      },
+      "auprc": {
+        "point": 0.963595929733638,
+        "ci95": [
+          0.9346825600145062,
+          0.9872538564256264
+        ]
+      },
+      "mcc": {
+        "point": 0.8869778028773478,
+        "ci95": [
+          0.8136467342342388,
+          0.9441987546275343
+        ]
+      },
+      "f1_macro": {
+        "point": 0.9214488424197161,
+        "ci95": [
+          0.8704980723288629,
+          0.9618465627475895
+        ]
+      },
+      "balanced_accuracy": {
+        "point": 0.9233653846153845,
+        "ci95": [
+          0.8726282051282052,
+          0.9639423076923078
+        ]
+      },
+      "accuracy": {
+        "point": 0.9253731343283582,
+        "ci95": [
+          0.8731343283582089,
+          0.9626865671641791
+        ]
+      },
+      "precision_macro": {
+        "point": 0.9212049742710121,
+        "ci95": [
+          0.8729704722468699,
+          0.9642924702736531
+        ]
+      },
+      "recall_macro": {
+        "point": 0.9233653846153845,
+        "ci95": [
+          0.8726282051282052,
+          0.9639423076923078
+        ]
+      }
+    },
+    "Multimodal": {
+      "auroc": {
+        "point": 0.9961451988550268,
+        "ci95": [
+          0.9891459626924566,
+          1.0
+        ]
+      },
+      "auprc": {
+        "point": 0.9937369391990174,
+        "ci95": [
+          0.9831621169149283,
+          1.0
+        ]
+      },
+      "mcc": {
+        "point": 0.9546384720327421,
+        "ci95": [
+          0.9089358799454298,
+          0.988677068012501
+        ]
+      },
+      "f1_macro": {
+        "point": 0.9699754901960785,
+        "ci95": [
+          0.9360702614379085,
+          0.9934634240123041
+        ]
+      },
+      "balanced_accuracy": {
+        "point": 0.9700961538461539,
+        "ci95": [
+          0.9359294871794872,
+          0.9935897435897436
+        ]
+      },
+      "accuracy": {
+        "point": 0.9701492537313433,
+        "ci95": [
+          0.9402985074626866,
+          0.9925373134328358
+        ]
+      },
+      "precision_macro": {
+        "point": 0.9703525641025642,
+        "ci95": [
+          0.9376388888888889,
+          0.9934640522875817
+        ]
+      },
+      "recall_macro": {
+        "point": 0.9700961538461539,
+        "ci95": [
+          0.9359294871794872,
+          0.9935897435897436
+        ]
+      }
+    }
+  },
+  "paired_tests_auroc": {
+    "rnaseq_baselines": [
+      {
+        "label": "RNA Stabl vs Sub-panel 1",
+        "delta": 0.10883715509343195,
+        "ci_low": 0.0650834473642491,
+        "ci_high": 0.1591994777077497,
+        "p_value": 0.0005,
+        "p_adjusted": 0.001
+      },
+      {
+        "label": "RNA Stabl vs Sub-panel 2",
+        "delta": -0.006127673239402109,
+        "ci_low": -0.017044958426616443,
+        "ci_high": 0.001458556769330653,
+        "p_value": 0.126,
+        "p_adjusted": 0.126
+      }
+    ],
+    "final_models": [
+      {
+        "label": "RNA Stabl vs WSI ABMIL",
+        "delta": 0.01426440369768911,
+        "ci_low": -0.00244225418044003,
+        "ci_high": 0.03412711871412086,
+        "p_value": 0.125,
+        "p_adjusted": 0.125
+      },
+      {
+        "label": "Multimodal vs RNA Stabl",
+        "delta": 0.004240321988708162,
+        "ci_low": -0.0006064733429331806,
+        "ci_high": 0.0114840226428284,
+        "p_value": 0.112,
+        "p_adjusted": 0.125
+      },
+      {
+        "label": "Multimodal vs WSI ABMIL",
+        "delta": 0.018504725686397272,
+        "ci_low": 0.004636719865400782,
+        "ci_high": 0.03634260952661251,
+        "p_value": 0.001,
+        "p_adjusted": 0.003
+      }
+    ]
+  },
+  "input_sha256": {
+    "patient_splits.csv": "2113afce2434efbf2c0f225c14ce43516110057841eff2205adb17d003c6a986",
+    "counts_test_raw.parquet": "2800697de8d80ad61d317315bd81f0163fb90a811f7f5a43faec386ae1f83c68",
+    "wsi_patch_counts.csv": "a19357de4c56c1db96dc099ee500f7d9687a962bd4f59d5b29c92828d64a2908",
+    "abmil_final_model.pt": "59720babf7727513e13bf70616c43819a64cd8fa50ae2ac41797b1b0e1933df4",
+    "multimodal_final_model.json": "9e94b99865e9b085884178e811c7f7a7b83ca73ebc93227cfa756dedefd8302c",
+    "rna_preprocessor.npz": "4baa8c3cdec56bdcf5d6dfdec63f8bb959cf34eddcc4b7ed31b590b5f9d513bd",
+    "stabl_signature__logistic_regression.joblib": "fd2b9acc9ce85f2806b6008ffe4366e47a3cb5c8250938fe23c4d2ea429d6eb7",
+    "panel_1_minimal__svm.joblib": "aaf17708c43c44e98d18020f64ee2c251b0e937840499eedcee4efede7b2b560",
+    "panel_2_extended__logistic_regression.joblib": "bc8c07c395cdbe38ffaf75efba64162cfd7d2584d1863781af6fc926ea54fac9"
+  },
+  "output_sha256": {
+    "results/metrics/final_test_patient_predictions.csv": "6cb995ba552a4a60be8c65013b7866be87dc7d567dc5d3c9c507628ced1d39f7",
+    "results/tables/final_test_performance_main.csv": "5dff2533ebc910228ca49c6a8bed19ee83fe5424998698733644d96b9a4aff5e",
+    "results/tables/final_test_performance_main.tex": "3820d6cea5c5a6f85a672d06cc0a2bb43df7917f68a4530729206cc128694607",
+    "results/tables/final_test_performance_supplementary.csv": "fee4e4be99805d2dfd7df8f6720461ecf5cfdb9eb3b1c41ee37461929a636192",
+    "results/tables/final_test_performance_supplementary.tex": "847f346f2d076d8817548235b290d1cdeb059f7745533ca0921d81f2fe6c1b59",
+    "results/tables/final_test_hypothesis_rnaseq_baselines.csv": "e305009101798a43a52476f2b425fe4f4242ed7017e88a4a0baf44fbaa51cf58",
+    "results/tables/final_test_hypothesis_rnaseq_baselines.tex": "f6bd1c57f5dc6f75d441394942d81bb6063210e39514da6630f3019efc01e12d",
+    "results/tables/final_test_hypothesis_final_models.csv": "bb0cb6aa02734f093472310b39ada5e517ad0b75f5f6a5f733730dda467c1761",
+    "results/tables/final_test_hypothesis_final_models.tex": "226f457cd49634914c5360fff92a93d9d302b6cf5fb27a692a54e3b870aadb9b",
+    "results/tables/final_test_metrics_bootstrap.csv": "98c7b5f8f632e6cffa4ed5814907b873643d8ad9e3780039ac7adaa3e6b6ae0e",
+    "results/plots/fig_final_test_rnaseq_baselines_roc_pr.png": "8f6a1cd54d2c49d7881dac867f425e617879140de46c266e4d9a439d010cebc7",
+    "results/plots/fig_final_test_rnaseq_baselines_roc_pr.pdf": "2ac6e9ab7ec72c9981b1d8bb7f5eed4d1e8868ba04963d675a211eec77004a7f",
+    "results/plots/fig_final_test_multimodal_vs_unimodal_roc_pr.png": "8692f59a9cfb5cf0007529f92ea3c4e1fc255bf38098c622e16a486139c44c79",
+    "results/plots/fig_final_test_multimodal_vs_unimodal_roc_pr.pdf": "13bf5fe559d89d1180ac57386fee2200a6b843532cecd3dba675b37f30f2cb91"
+  },
+  "efficiency": {
+    "timestamp": "2026-11-24 16:27:52",
+    "task_name": "07_evaluate_final_models_test",
+    "status": "ok",
+    "elapsed_seconds": 131.38,
+    "ram_peak_mb": 5899.17,
+    "vram_peak_mb": 499.9,
+    "vram_peak_reserved_mb": 966.0,
+    "gpu_name": "NVIDIA GeForce RTX 3060"
+  },
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35"
+  },
+  "notes": [
+    "El test ciego se usa una sola vez; no se reajusta ni calibra nada con \u00e9l.",
+    "Las etiquetas del test solo se pasan a la interfaz de MIL-Lab para calcular la p\u00e9rdida; ABMIL no las usa al predecir.",
+    "evidence_vector_* = z_m / T_m (CLR dividido por la temperatura congelada de 06c).",
+    "Tablas y figuras regeneradas desde las predicciones guardadas (sin re-evaluar los modelos) tras cambiar solo el texto; las m\u00e9tricas coinciden con las originales."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "files": {
+    "abmil_final_model.pt": {
+      "sha256": "59720babf7727513e13bf70616c43819a64cd8fa50ae2ac41797b1b0e1933df4",
+      "bytes": 3684590
+    },
+    "abmil_final_model_metadata.json": {
+      "sha256": "a07e0469101b7dd81a605069342bb12d0cb51b0c0741d3a0dd4a110640d2f648",
+      "bytes": 78011
+    }
+  },
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1"
+  },
+  "seed": 42,
+  "task": "06b_train_final_wsi"
+}

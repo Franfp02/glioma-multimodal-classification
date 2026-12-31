@@ -1,0 +1,667 @@
+patient_id,tss_code,cohort_project,Clase_Molecular,age_at_diagnosis,gender,vital_status,days_to_last_follow_up,days_to_death,idh_status,codeletion_1p19q,tert_status,chr7_10_status,atrx_status,mgmt_status,cna_cdkn2a,cna_cdkn2b,cna_egfr,histologia_antigua,grado_antiguo,recuento_muestras_rna_primarias,recuento_imagenes_wsi,split,is_test
+TCGA-02-0003,02,TCGA-GBM,IDH_WT,50.21,male,Dead,144.0,144.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,3,test,True
+TCGA-02-0016,02,TCGA-GBM,IDH_WT,50.02,male,Dead,2648.0,2648.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,1,train,False
+TCGA-02-0026,02,TCGA-GBM,IDH_Mut_Noncodel,27.44,male,Dead,748.0,748.0,Mutant,non-codel,,No combined CNA,,,,,,glioblastoma,G4,1,2,train,False
+TCGA-02-0033,02,TCGA-GBM,IDH_WT,54.95,male,Dead,86.0,86.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-02-0038,02,TCGA-GBM,IDH_WT,48.59,female,Dead,326.0,326.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-02-0047,02,TCGA-GBM,IDH_WT,78.74,male,Dead,448.0,448.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-02-0070,02,TCGA-GBM,IDH_WT,70.95,male,Alive,762.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,1,test,True
+TCGA-06-0125,06,TCGA-GBM,IDH_WT,63.91,female,Dead,1448.0,1448.0,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0129,06,TCGA-GBM,IDH_Mut_Noncodel,30.89,male,Dead,1024.0,1024.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-06-0130,06,TCGA-GBM,IDH_WT,54.24,male,Dead,394.0,394.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0138,06,TCGA-GBM,IDH_WT,43.08,male,Dead,737.0,737.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,4,train,False
+TCGA-06-0139,06,TCGA-GBM,IDH_WT,40.33,male,Dead,362.0,362.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0141,06,TCGA-GBM,IDH_WT,62.77,male,Dead,313.0,313.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,5,train,False
+TCGA-06-0145,06,TCGA-GBM,IDH_WT,53.83,female,Dead,71.0,71.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,5,train,False
+TCGA-06-0152,06,TCGA-GBM,IDH_WT,68.02,male,Dead,375.0,375.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,9,test,True
+TCGA-06-0154,06,TCGA-GBM,IDH_WT,54.81,male,Dead,424.0,424.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,4,train,False
+TCGA-06-0157,06,TCGA-GBM,IDH_WT,63.32,female,Dead,97.0,97.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,5,train,False
+TCGA-06-0158,06,TCGA-GBM,IDH_WT,73.53,male,Dead,329.0,329.0,Wildtype,non-codel,,No combined CNA,WT,,,,,glioblastoma,G4,1,1,test,True
+TCGA-06-0166,06,TCGA-GBM,IDH_WT,51.75,male,Dead,178.0,178.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,7,train,False
+TCGA-06-0168,06,TCGA-GBM,IDH_WT,59.62,female,Dead,598.0,598.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,3,train,False
+TCGA-06-0169,06,TCGA-GBM,IDH_WT,68.79,male,Dead,100.0,100.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-06-0171,06,TCGA-GBM,IDH_WT,65.94,male,Dead,399.0,399.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,5,train,False
+TCGA-06-0174,06,TCGA-GBM,IDH_WT,54.28,male,Dead,98.0,98.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,4,train,False
+TCGA-06-0176,06,TCGA-GBM,IDH_WT,34.98,male,Alive,2768.0,,Wildtype,non-codel,,No combined CNA,,,,,,glioblastoma,G4,1,4,train,False
+TCGA-06-0178,06,TCGA-GBM,IDH_Mut_Noncodel,38.97,male,Dead,2681.0,2681.0,Mutant,non-codel,,No combined CNA,WT,,,,,glioblastoma,G4,1,8,test,True
+TCGA-06-0184,06,TCGA-GBM,IDH_WT,63.84,male,Dead,2126.0,2126.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,4,test,True
+TCGA-06-0185,06,TCGA-GBM,IDH_WT,54.55,male,Alive,2246.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0187,06,TCGA-GBM,IDH_WT,69.32,male,Dead,828.0,828.0,Wildtype,non-codel,,No combined CNA,,,,,,glioblastoma,G4,1,4,train,False
+TCGA-06-0190,06,TCGA-GBM,IDH_WT,62.52,male,Dead,317.0,317.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0192,06,TCGA-GBM,IDH_WT,58.16,male,Dead,1185.0,1185.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0195,06,TCGA-GBM,IDH_WT,63.33,male,Dead,225.0,225.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,5,train,False
+TCGA-06-0197,06,TCGA-GBM,IDH_WT,65.97,female,Dead,169.0,169.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,3,train,False
+TCGA-06-0208,06,TCGA-GBM,IDH_WT,52.31,female,Dead,256.0,256.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,6,train,False
+TCGA-06-0210,06,TCGA-GBM,IDH_WT,72.83,female,Dead,225.0,225.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,5,train,False
+TCGA-06-0211,06,TCGA-GBM,IDH_WT,47.95,male,Dead,360.0,360.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,2,2,train,False
+TCGA-06-0214,06,TCGA-GBM,IDH_WT,66.22,male,Dead,457.0,457.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,3,train,False
+TCGA-06-0216,06,TCGA-GBM,IDH_WT,61.67,female,Dead,735.0,735.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,5,test,True
+TCGA-06-0219,06,TCGA-GBM,IDH_WT,67.04,male,Dead,22.0,22.0,Wildtype,non-codel,,No combined CNA,WT,,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0238,06,TCGA-GBM,IDH_WT,46.64,male,Dead,405.0,405.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0644,06,TCGA-GBM,IDH_WT,71.86,male,Dead,384.0,384.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0645,06,TCGA-GBM,IDH_WT,55.99,female,Dead,175.0,175.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0646,06,TCGA-GBM,IDH_WT,60.98,male,Dead,175.0,175.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,3,train,False
+TCGA-06-0648,06,TCGA-GBM,IDH_WT,77.97,male,Dead,298.0,298.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0649,06,TCGA-GBM,IDH_WT,73.36,female,Dead,64.0,64.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0686,06,TCGA-GBM,IDH_WT,53.4,male,Dead,432.0,432.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0743,06,TCGA-GBM,IDH_WT,69.63,male,Dead,803.0,803.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0744,06,TCGA-GBM,IDH_WT,67.0,male,Dead,1426.0,1426.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0745,06,TCGA-GBM,IDH_WT,59.92,male,Dead,239.0,239.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-0747,06,TCGA-GBM,IDH_WT,53.82,male,Dead,82.0,82.0,Wildtype,non-codel,,No combined CNA,WT,,,,,glioblastoma,G4,1,5,train,False
+TCGA-06-0749,06,TCGA-GBM,IDH_WT,50.84,male,Dead,82.0,82.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,4,test,True
+TCGA-06-0750,06,TCGA-GBM,IDH_WT,43.85,male,Dead,28.0,28.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,4,test,True
+TCGA-06-0875,06,TCGA-GBM,IDH_WT,61.09,female,Alive,1322.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0876,06,TCGA-GBM,IDH_WT,72.2,female,Alive,1405.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0877,06,TCGA-GBM,IDH_WT,78.74,male,Dead,204.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0878,06,TCGA-GBM,IDH_WT,74.8,male,Alive,218.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-06-0879,06,TCGA-GBM,IDH_WT,52.44,male,Dead,1229.0,1229.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-06-0881,06,TCGA-GBM,IDH_WT,50.04,male,Dead,504.0,504.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-0882,06,TCGA-GBM,IDH_WT,30.42,male,Dead,632.0,632.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-06-1084,06,TCGA-GBM,IDH_WT,54.48,male,Dead,728.0,728.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-1087,06,TCGA-GBM,IDH_WT,75.72,male,Dead,123.0,123.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-1800,06,TCGA-GBM,IDH_WT,61.14,male,Dead,815.0,815.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-06-1801,06,TCGA-GBM,IDH_WT,56.23,female,Dead,360.0,360.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-1805,06,TCGA-GBM,IDH_Mut_Noncodel,28.86,female,Alive,1031.0,,Mutant,non-codel,,No combined CNA,,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-06-5408,06,TCGA-GBM,IDH_WT,54.93,female,Dead,357.0,357.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-06-5410,06,TCGA-GBM,IDH_WT,72.27,female,Dead,108.0,108.0,Wildtype,non-codel,,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-5411,06,TCGA-GBM,IDH_WT,51.56,male,Dead,254.0,254.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-06-5412,06,TCGA-GBM,IDH_WT,78.75,female,Dead,138.0,138.0,Wildtype,non-codel,,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-06-5413,06,TCGA-GBM,IDH_WT,67.01,male,Alive,268.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-5414,06,TCGA-GBM,IDH_WT,61.68,male,Alive,273.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-5415,06,TCGA-GBM,IDH_WT,60.82,male,Alive,260.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-5418,06,TCGA-GBM,IDH_WT,75.52,female,Dead,83.0,83.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-5856,06,TCGA-GBM,IDH_WT,58.13,male,Dead,114.0,114.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-5858,06,TCGA-GBM,IDH_WT,45.62,female,Alive,187.0,,Wildtype,non-codel,,No combined CNA,Mutant,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-5859,06,TCGA-GBM,IDH_WT,63.55,male,Alive,139.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-6388,06,TCGA-GBM,IDH_WT,64.39,female,Dead,159.0,159.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,Mutant,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-6389,06,TCGA-GBM,IDH_Mut_Noncodel,49.96,female,Alive,237.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-6390,06,TCGA-GBM,IDH_WT,58.39,male,Dead,164.0,164.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-06-6391,06,TCGA-GBM,IDH_WT,44.37,female,Dead,45.0,45.0,Wildtype,non-codel,,No combined CNA,Mutant,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-08-0386,08,TCGA-GBM,IDH_WT,74.07,male,Dead,548.0,548.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,1,train,False
+TCGA-12-0615,12,TCGA-GBM,IDH_WT,78.26,female,Dead,467.0,467.0,Wildtype,non-codel,,No combined CNA,WT,,,,,glioblastoma,G4,1,3,train,False
+TCGA-12-0616,12,TCGA-GBM,IDH_WT,36.83,female,Dead,448.0,448.0,Wildtype,non-codel,,No combined CNA,WT,,,,,glioblastoma,G4,1,6,train,False
+TCGA-12-0618,12,TCGA-GBM,IDH_WT,49.48,male,Dead,395.0,395.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-0619,12,TCGA-GBM,IDH_WT,60.01,male,Dead,1062.0,1062.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,3,train,False
+TCGA-12-0657,12,TCGA-GBM,IDH_WT,69.58,male,Dead,3.0,3.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-0662,12,TCGA-GBM,IDH_WT,51.24,male,Dead,1161.0,1161.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-0670,12,TCGA-GBM,IDH_WT,60.75,male,Dead,790.0,790.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-0691,12,TCGA-GBM,IDH_WT,63.02,male,Dead,369.0,369.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,6,train,False
+TCGA-12-0692,12,TCGA-GBM,IDH_WT,75.34,female,Dead,111.0,111.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,5,train,False
+TCGA-12-0773,12,TCGA-GBM,IDH_WT,24.23,male,Dead,1315.0,1315.0,Wildtype,non-codel,,No combined CNA,,,,,,glioblastoma,G4,1,5,train,False
+TCGA-12-0775,12,TCGA-GBM,IDH_WT,75.47,female,Dead,232.0,232.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-0778,12,TCGA-GBM,IDH_WT,53.28,male,Dead,454.0,454.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,,,,,glioblastoma,G4,1,6,train,False
+TCGA-12-0818,12,TCGA-GBM,IDH_Mut_Noncodel,45.63,female,Dead,2791.0,2791.0,Mutant,non-codel,,No combined CNA,,Methylated,,,,glioblastoma,G4,1,5,train,False
+TCGA-12-0819,12,TCGA-GBM,IDH_WT,49.72,female,Dead,754.0,754.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-12-0820,12,TCGA-GBM,IDH_WT,40.73,male,Dead,562.0,562.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-12-0821,12,TCGA-GBM,IDH_WT,62.83,male,Dead,323.0,323.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,3,test,True
+TCGA-12-0822,12,TCGA-GBM,IDH_WT,46.0,male,Dead,715.0,715.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,5,test,True
+TCGA-12-0826,12,TCGA-GBM,IDH_WT,38.02,female,Dead,845.0,845.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-12-0827,12,TCGA-GBM,IDH_Mut_Noncodel,38.58,female,Dead,1179.0,1179.0,Mutant,non-codel,,No combined CNA,,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-12-0828,12,TCGA-GBM,IDH_WT,57.25,male,Dead,272.0,272.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,3,test,True
+TCGA-12-0829,12,TCGA-GBM,IDH_WT,75.21,male,Dead,626.0,626.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-12-1089,12,TCGA-GBM,IDH_WT,64.12,male,Dead,177.0,177.0,Wildtype,non-codel,,No combined CNA,,Unmethylated,,,,glioblastoma,G4,1,3,test,True
+TCGA-12-1092,12,TCGA-GBM,IDH_WT,58.62,male,Dead,661.0,661.0,Wildtype,non-codel,,No combined CNA,,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-12-1093,12,TCGA-GBM,IDH_WT,66.52,female,Dead,486.0,486.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-12-1598,12,TCGA-GBM,IDH_WT,75.92,female,Dead,476.0,476.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-1599,12,TCGA-GBM,IDH_WT,47.73,female,Dead,781.0,781.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-12-1600,12,TCGA-GBM,IDH_WT,86.02,male,Dead,448.0,448.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-12-3644,12,TCGA-GBM,IDH_WT,47.82,female,Dead,1818.0,1818.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-12-3646,12,TCGA-GBM,IDH_WT,59.84,female,Dead,1339.0,1339.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-12-3648,12,TCGA-GBM,IDH_WT,61.5,female,Dead,819.0,819.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-12-3650,12,TCGA-GBM,IDH_WT,46.92,male,Dead,333.0,333.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-12-3651,12,TCGA-GBM,IDH_WT,77.42,male,Dead,386.0,386.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-3652,12,TCGA-GBM,IDH_WT,60.01,male,Dead,1062.0,1062.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,4,train,False
+TCGA-12-3653,12,TCGA-GBM,IDH_WT,34.3,female,Dead,442.0,442.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,4,test,True
+TCGA-14-0786,14,TCGA-GBM,IDH_WT,50.9,female,Dead,701.0,701.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-14-0787,14,TCGA-GBM,IDH_WT,69.34,male,Dead,68.0,68.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,2,test,True
+TCGA-14-0789,14,TCGA-GBM,IDH_WT,54.89,male,Dead,342.0,342.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,7,test,True
+TCGA-14-0813,14,TCGA-GBM,IDH_WT,78.25,male,Dead,41.0,41.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-14-0817,14,TCGA-GBM,IDH_WT,69.61,female,Dead,164.0,164.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-14-0867,14,TCGA-GBM,IDH_WT,67.94,male,Dead,62.0,62.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-14-0871,14,TCGA-GBM,IDH_WT,74.98,female,Dead,880.0,880.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-14-1034,14,TCGA-GBM,IDH_WT,60.31,female,Dead,485.0,485.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,3,test,True
+TCGA-14-1037,14,TCGA-GBM,IDH_WT,66.87,female,Dead,587.0,587.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-14-1396,14,TCGA-GBM,IDH_WT,78.72,female,Dead,34.0,34.0,Wildtype,non-codel,,No combined CNA,,Methylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-14-1451,14,TCGA-GBM,IDH_WT,39.43,male,Dead,703.0,703.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,7,test,True
+TCGA-14-1453,14,TCGA-GBM,IDH_WT,69.26,male,Dead,35.0,35.0,Wildtype,non-codel,,No combined CNA,,Unmethylated,,,,glioblastoma,G4,1,4,test,True
+TCGA-14-1455,14,TCGA-GBM,IDH_WT,61.77,male,Dead,28.0,28.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-14-1795,14,TCGA-GBM,IDH_WT,66.74,male,Dead,60.0,60.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,7,test,True
+TCGA-14-1821,14,TCGA-GBM,IDH_Mut_Noncodel,31.02,male,Dead,541.0,541.0,Mutant,non-codel,,No combined CNA,,Methylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-14-1823,14,TCGA-GBM,IDH_WT,58.55,female,Dead,543.0,543.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,4,train,False
+TCGA-14-1825,14,TCGA-GBM,IDH_WT,70.32,male,Dead,232.0,232.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,4,test,True
+TCGA-14-1827,14,TCGA-GBM,IDH_WT,51.55,male,Dead,179.0,179.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-14-1829,14,TCGA-GBM,IDH_WT,57.3,male,Alive,218.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,8,test,True
+TCGA-15-0742,15,TCGA-GBM,IDH_WT,65.85,male,Dead,419.0,419.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,,,,,glioblastoma,G4,1,2,train,False
+TCGA-15-1444,15,TCGA-GBM,IDH_Mut_Noncodel,21.43,male,Dead,1550.0,1537.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-19-1385,19,TCGA-GBM,IDH_WT,69.7,male,Dead,327.0,327.0,Wildtype,non-codel,,No combined CNA,,Methylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-19-1386,19,TCGA-GBM,IDH_WT,51.14,male,Dead,276.0,276.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-19-1387,19,TCGA-GBM,IDH_WT,81.84,male,Alive,181.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-1388,19,TCGA-GBM,IDH_WT,58.5,male,Dead,394.0,394.0,Wildtype,non-codel,,No combined CNA,,Methylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-19-1389,19,TCGA-GBM,IDH_WT,51.09,male,Dead,141.0,141.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-1390,19,TCGA-GBM,IDH_WT,63.14,female,Dead,772.0,772.0,Wildtype,non-codel,,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-1791,19,TCGA-GBM,IDH_WT,82.31,female,Alive,4.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-2619,19,TCGA-GBM,IDH_WT,55.19,female,Alive,294.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-2620,19,TCGA-GBM,IDH_WT,70.27,male,Dead,148.0,148.0,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-2624,19,TCGA-GBM,IDH_WT,51.72,male,Dead,5.0,5.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-2625,19,TCGA-GBM,IDH_WT,76.47,female,Dead,124.0,124.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-2629,19,TCGA-GBM,IDH_Mut_Noncodel,60.94,male,Dead,737.0,737.0,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-2631,19,TCGA-GBM,IDH_WT,74.47,female,Dead,213.0,213.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-19-4068,19,TCGA-GBM,IDH_WT,68.3,female,Alive,137.0,,Wildtype,,,,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-5947,19,TCGA-GBM,IDH_WT,47.14,female,Dead,202.0,202.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-5952,19,TCGA-GBM,IDH_WT,62.54,male,Dead,575.0,575.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-19-5955,19,TCGA-GBM,IDH_WT,83.64,male,Dead,54.0,54.0,Wildtype,non-codel,,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-5958,19,TCGA-GBM,IDH_WT,56.03,male,Dead,428.0,428.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-5959,19,TCGA-GBM,IDH_WT,77.89,female,Dead,511.0,511.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-19-5960,19,TCGA-GBM,IDH_WT,56.51,male,Dead,455.0,455.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-19-A60I,19,TCGA-GBM,IDH_WT,39.53,male,Alive,541.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,6,test,True
+TCGA-26-1442,26,TCGA-GBM,IDH_Mut_Noncodel,43.67,male,Alive,953.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-26-5132,26,TCGA-GBM,IDH_WT,74.46,male,Alive,286.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-26-5133,26,TCGA-GBM,IDH_WT,59.03,male,Alive,452.0,,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-26-5134,26,TCGA-GBM,IDH_WT,74.23,male,Alive,167.0,,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-26-5135,26,TCGA-GBM,IDH_WT,72.53,female,Dead,270.0,270.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-26-5136,26,TCGA-GBM,IDH_WT,78.02,female,Dead,577.0,577.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-26-5139,26,TCGA-GBM,IDH_WT,65.11,female,Alive,48.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-27-1830,27,TCGA-GBM,IDH_WT,57.85,male,Dead,154.0,154.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,3,train,False
+TCGA-27-1831,27,TCGA-GBM,IDH_WT,66.93,male,Dead,505.0,505.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,4,train,False
+TCGA-27-1832,27,TCGA-GBM,IDH_WT,59.35,female,Dead,300.0,300.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,4,train,False
+TCGA-27-1834,27,TCGA-GBM,IDH_WT,56.31,male,Dead,1233.0,1233.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-27-1835,27,TCGA-GBM,IDH_WT,53.23,female,Dead,648.0,648.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,2,train,False
+TCGA-27-1837,27,TCGA-GBM,IDH_WT,36.6,male,Dead,427.0,427.0,Wildtype,non-codel,,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-27-2519,27,TCGA-GBM,IDH_WT,48.5,male,Dead,550.0,550.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-27-2521,27,TCGA-GBM,IDH_Mut_Noncodel,34.73,male,Dead,510.0,510.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,glioblastoma,G4,1,1,test,True
+TCGA-27-2523,27,TCGA-GBM,IDH_WT,63.06,male,Dead,489.0,489.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-27-2524,27,TCGA-GBM,IDH_WT,56.28,male,Dead,231.0,231.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-27-2526,27,TCGA-GBM,IDH_WT,79.33,female,Dead,87.0,87.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-27-2528,27,TCGA-GBM,IDH_WT,62.61,male,Dead,480.0,480.0,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-41-2571,41,TCGA-GBM,IDH_WT,89.29,male,Dead,26.0,26.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-41-2572,41,TCGA-GBM,IDH_WT,67.09,male,Dead,406.0,406.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-41-3915,41,TCGA-GBM,IDH_WT,48.95,male,Dead,360.0,360.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-41-4097,41,TCGA-GBM,IDH_WT,63.26,female,Dead,6.0,6.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-41-5651,41,TCGA-GBM,IDH_WT,59.41,female,Dead,460.0,460.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,glioblastoma,G4,1,1,train,False
+TCGA-CS-4938,CS,TCGA-LGG,IDH_Mut_Noncodel,31.51,female,Alive,3574.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-CS-4941,CS,TCGA-LGG,IDH_WT,67.29,male,Dead,234.0,234.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-CS-4942,CS,TCGA-LGG,IDH_Mut_Noncodel,44.62,female,Dead,1335.0,1335.0,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-4943,CS,TCGA-LGG,IDH_Mut_Noncodel,37.14,male,Dead,1106.0,1106.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-4944,CS,TCGA-LGG,IDH_Mut_Noncodel,50.63,male,Alive,1828.0,,Mutant,non-codel,Mutant,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-CS-5390,CS,TCGA-LGG,IDH_Mut_Codel,47.8,female,Dead,1848.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-CS-5393,CS,TCGA-LGG,IDH_Mut_Noncodel,39.47,male,Alive,1222.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-5394,CS,TCGA-LGG,IDH_Mut_Noncodel,40.85,male,Alive,8.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-5395,CS,TCGA-LGG,IDH_WT,43.39,male,Dead,639.0,639.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-CS-5396,CS,TCGA-LGG,IDH_Mut_Codel,53.11,female,Alive,1631.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-CS-5397,CS,TCGA-LGG,IDH_WT,54.39,female,Dead,194.0,194.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-6186,CS,TCGA-LGG,IDH_WT,58.37,male,Dead,538.0,538.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-CS-6188,CS,TCGA-LGG,IDH_WT,48.54,male,Dead,814.0,814.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-6290,CS,TCGA-LGG,IDH_Mut_Noncodel,31.94,male,Dead,1137.0,1137.0,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-6665,CS,TCGA-LGG,IDH_Mut_Noncodel,51.96,female,Alive,1568.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-6666,CS,TCGA-LGG,IDH_Mut_Noncodel,22.83,male,Alive,1428.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-CS-6667,CS,TCGA-LGG,IDH_Mut_Noncodel,39.36,female,Alive,1469.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-CS-6668,CS,TCGA-LGG,IDH_Mut_Codel,57.05,female,Alive,1519.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-CS-6669,CS,TCGA-LGG,IDH_WT,26.86,female,Alive,1494.0,,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-CS-6670,CS,TCGA-LGG,IDH_Mut_Codel,43.99,male,Alive,1426.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DB-5270,DB,TCGA-LGG,IDH_Mut_Noncodel,38.07,female,Alive,3733.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-DB-5273,DB,TCGA-LGG,IDH_Mut_Noncodel,33.27,male,Alive,2493.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-DB-5274,DB,TCGA-LGG,IDH_Mut_Codel,37.45,female,Alive,2289.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-DB-5275,DB,TCGA-LGG,IDH_Mut_Noncodel,36.61,male,Alive,1458.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-DB-5276,DB,TCGA-LGG,IDH_Mut_Noncodel,32.14,male,Alive,2218.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-DB-5277,DB,TCGA-LGG,IDH_Mut_Noncodel,34.84,male,Dead,1547.0,1547.0,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,2,test,True
+TCGA-DB-5278,DB,TCGA-LGG,IDH_Mut_Codel,17.74,male,Alive,2772.0,,Mutant,codel,WT,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,2,train,False
+TCGA-DB-5279,DB,TCGA-LGG,IDH_Mut_Codel,59.98,male,Alive,1354.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,2,train,False
+TCGA-DB-5280,DB,TCGA-LGG,IDH_Mut_Noncodel,43.36,male,Alive,1112.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,2,test,True
+TCGA-DB-5281,DB,TCGA-LGG,IDH_Mut_Noncodel,61.17,male,Alive,2381.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-DB-A4X9,DB,TCGA-LGG,IDH_Mut_Noncodel,33.21,female,Alive,1412.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,2,test,True
+TCGA-DB-A4XA,DB,TCGA-LGG,IDH_Mut_Codel,30.65,male,Alive,573.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-DB-A4XB,DB,TCGA-LGG,IDH_Mut_Noncodel,38.3,male,Alive,919.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-DB-A4XC,DB,TCGA-LGG,IDH_Mut_Noncodel,26.57,male,Alive,1421.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-DB-A4XD,DB,TCGA-LGG,IDH_Mut_Noncodel,32.15,male,Alive,1210.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-DB-A4XE,DB,TCGA-LGG,IDH_Mut_Noncodel,27.79,female,Alive,1139.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-DB-A4XF,DB,TCGA-LGG,IDH_Mut_Noncodel,41.25,female,Alive,1021.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-DB-A4XG,DB,TCGA-LGG,IDH_Mut_Codel,34.36,male,Alive,2219.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,2,train,False
+TCGA-DB-A4XH,DB,TCGA-LGG,IDH_Mut_Codel,53.96,female,Alive,962.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-DB-A64L,DB,TCGA-LGG,IDH_Mut_Codel,67.6,female,Alive,736.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DB-A64O,DB,TCGA-LGG,IDH_WT,59.72,male,Dead,775.0,775.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DB-A64P,DB,TCGA-LGG,IDH_Mut_Codel,40.89,male,Alive,916.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DB-A64Q,DB,TCGA-LGG,IDH_Mut_Codel,31.86,female,Alive,182.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DB-A64R,DB,TCGA-LGG,IDH_Mut_Codel,24.5,female,Alive,955.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DB-A64S,DB,TCGA-LGG,IDH_Mut_Noncodel,20.23,male,Alive,835.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-DB-A64U,DB,TCGA-LGG,IDH_Mut_Codel,38.38,female,Alive,846.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,test,True
+TCGA-DB-A64V,DB,TCGA-LGG,IDH_Mut_Codel,54.62,male,Alive,889.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DB-A64W,DB,TCGA-LGG,IDH_Mut_Codel,65.53,female,Dead,438.0,438.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DB-A64X,DB,TCGA-LGG,IDH_Mut_Noncodel,56.47,female,Alive,563.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DB-A75K,DB,TCGA-LGG,IDH_Mut_Codel,55.42,female,Alive,368.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-DB-A75L,DB,TCGA-LGG,IDH_Mut_Noncodel,36.52,female,Alive,342.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-DB-A75M,DB,TCGA-LGG,IDH_Mut_Noncodel,47.33,male,Alive,544.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-DB-A75O,DB,TCGA-LGG,IDH_Mut_Noncodel,29.6,male,Alive,935.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DB-A75P,DB,TCGA-LGG,IDH_WT,25.77,female,Alive,492.0,,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,2,train,False
+TCGA-DH-5140,DH,TCGA-LGG,IDH_WT,38.17,female,Dead,607.0,607.0,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DH-5141,DH,TCGA-LGG,IDH_Mut_Codel,32.43,male,Alive,968.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DH-5142,DH,TCGA-LGG,IDH_Mut_Noncodel,29.23,male,Alive,1943.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DH-5143,DH,TCGA-LGG,IDH_Mut_Noncodel,30.91,male,Alive,1401.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DH-5144,DH,TCGA-LGG,IDH_Mut_Codel,56.28,female,Alive,748.0,,Mutant,codel,Mutant,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DH-A669,DH,TCGA-LGG,IDH_Mut_Codel,70.66,male,Dead,919.0,919.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,2,test,True
+TCGA-DH-A66B,DH,TCGA-LGG,IDH_Mut_Noncodel,52.45,male,Alive,1279.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DH-A66D,DH,TCGA-LGG,IDH_Mut_Noncodel,43.44,female,Alive,846.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-DH-A66F,DH,TCGA-LGG,IDH_Mut_Codel,49.81,male,Alive,523.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-DH-A66G,DH,TCGA-LGG,IDH_Mut_Noncodel,49.83,female,Alive,523.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DH-A7UR,DH,TCGA-LGG,IDH_Mut_Codel,59.69,female,Alive,1650.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DH-A7US,DH,TCGA-LGG,IDH_Mut_Codel,50.46,male,Alive,706.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DH-A7UT,DH,TCGA-LGG,IDH_Mut_Noncodel,30.15,male,Dead,531.0,531.0,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DH-A7UU,DH,TCGA-LGG,IDH_Mut_Noncodel,43.91,male,Alive,417.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DH-A7UV,DH,TCGA-LGG,IDH_Mut_Noncodel,49.72,male,Alive,566.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-5847,DU,TCGA-LGG,IDH_WT,34.51,female,Alive,548.0,,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-5849,DU,TCGA-LGG,IDH_Mut_Codel,48.36,male,Alive,443.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-5851,DU,TCGA-LGG,IDH_Mut_Noncodel,40.53,female,Alive,531.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-5852,DU,TCGA-LGG,IDH_WT,61.19,female,Dead,205.0,205.0,Wildtype,non-codel,Mutant,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-5853,DU,TCGA-LGG,IDH_Mut_Noncodel,29.09,male,Alive,407.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-5854,DU,TCGA-LGG,IDH_WT,57.79,female,Alive,257.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-5855,DU,TCGA-LGG,IDH_Mut_Noncodel,49.92,female,Alive,207.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,test,True
+TCGA-DU-5870,DU,TCGA-LGG,IDH_Mut_Codel,34.95,female,Alive,5546.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-5871,DU,TCGA-LGG,IDH_Mut_Noncodel,37.43,female,Alive,576.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,test,True
+TCGA-DU-5872,DU,TCGA-LGG,IDH_Mut_Noncodel,43.77,female,Alive,532.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-5874,DU,TCGA-LGG,IDH_Mut_Codel,62.55,female,Alive,461.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-6392,DU,TCGA-LGG,IDH_WT,35.14,female,Alive,6423.0,,Wildtype,non-codel,,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-6393,DU,TCGA-LGG,IDH_Mut_Codel,66.48,male,Dead,1585.0,1585.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-6394,DU,TCGA-LGG,IDH_Mut_Codel,53.5,male,Dead,682.0,682.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-6395,DU,TCGA-LGG,IDH_Mut_Noncodel,31.72,male,Dead,1491.0,1491.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-6396,DU,TCGA-LGG,IDH_Mut_Noncodel,31.29,female,Dead,2286.0,2286.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-6397,DU,TCGA-LGG,IDH_Mut_Codel,45.71,male,Dead,1401.0,1401.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-6399,DU,TCGA-LGG,IDH_Mut_Noncodel,54.5,male,Dead,2000.0,2000.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-6400,DU,TCGA-LGG,IDH_Mut_Codel,66.04,female,Dead,37.0,37.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-6401,DU,TCGA-LGG,IDH_Mut_Noncodel,31.75,female,Dead,2660.0,2660.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-6402,DU,TCGA-LGG,IDH_WT,52.59,male,Dead,214.0,214.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-6403,DU,TCGA-LGG,IDH_WT,60.32,female,Dead,354.0,354.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-6404,DU,TCGA-LGG,IDH_WT,24.7,female,Dead,4068.0,4068.0,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-DU-6405,DU,TCGA-LGG,IDH_WT,51.16,female,Dead,605.0,605.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-6406,DU,TCGA-LGG,IDH_WT,59.23,female,Dead,512.0,512.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-6407,DU,TCGA-LGG,IDH_Mut_Noncodel,35.65,female,Dead,2875.0,2875.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-6408,DU,TCGA-LGG,IDH_Mut_Noncodel,23.96,female,Dead,3470.0,3470.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-DU-6410,DU,TCGA-LGG,IDH_Mut_Codel,56.31,male,Alive,242.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-6542,DU,TCGA-LGG,IDH_Mut_Noncodel,25.68,male,Alive,73.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-7006,DU,TCGA-LGG,IDH_WT,60.21,female,Dead,349.0,349.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7007,DU,TCGA-LGG,IDH_Mut_Noncodel,33.52,male,Dead,1915.0,1915.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-DU-7008,DU,TCGA-LGG,IDH_Mut_Noncodel,41.86,female,Alive,4752.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-DU-7009,DU,TCGA-LGG,IDH_Mut_Codel,32.45,female,Dead,4695.0,4695.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-7010,DU,TCGA-LGG,IDH_Mut_Noncodel,58.04,female,Dead,456.0,456.0,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7011,DU,TCGA-LGG,IDH_Mut_Noncodel,25.52,male,Dead,3200.0,3200.0,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-7012,DU,TCGA-LGG,IDH_WT,74.03,female,Dead,199.0,199.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7013,DU,TCGA-LGG,IDH_WT,59.75,male,Dead,269.0,269.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7015,DU,TCGA-LGG,IDH_Mut_Noncodel,41.18,female,Alive,2761.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-7018,DU,TCGA-LGG,IDH_Mut_Codel,57.55,female,Dead,933.0,933.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-7019,DU,TCGA-LGG,IDH_Mut_Noncodel,39.09,male,Alive,800.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-7290,DU,TCGA-LGG,IDH_WT,45.63,female,Dead,315.0,315.0,Wildtype,non-codel,Mutant,No combined CNA,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7292,DU,TCGA-LGG,IDH_WT,69.17,male,Dead,242.0,242.0,Wildtype,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7294,DU,TCGA-LGG,IDH_Mut_Codel,53.71,female,Alive,2869.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-7298,DU,TCGA-LGG,IDH_Mut_Noncodel,38.89,female,Dead,576.0,576.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7299,DU,TCGA-LGG,IDH_Mut_Noncodel,33.58,male,Dead,1339.0,1339.0,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-7300,DU,TCGA-LGG,IDH_Mut_Codel,53.69,female,Dead,1886.0,1886.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-7301,DU,TCGA-LGG,IDH_Mut_Noncodel,53.78,male,Dead,788.0,788.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-7302,DU,TCGA-LGG,IDH_Mut_Codel,48.34,female,Alive,1834.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-7304,DU,TCGA-LGG,IDH_Mut_Noncodel,43.62,male,Dead,709.0,709.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-7306,DU,TCGA-LGG,IDH_Mut_Noncodel,67.9,male,Alive,1277.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-7309,DU,TCGA-LGG,IDH_Mut_Noncodel,41.61,female,Alive,84.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-8158,DU,TCGA-LGG,IDH_WT,57.85,female,Dead,155.0,155.0,Wildtype,non-codel,Mutant,No combined CNA,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-8161,DU,TCGA-LGG,IDH_WT,63.15,female,Dead,722.0,722.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-8162,DU,TCGA-LGG,IDH_WT,61.86,female,Dead,444.0,444.0,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-8163,DU,TCGA-LGG,IDH_Mut_Noncodel,29.63,male,Alive,629.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-8164,DU,TCGA-LGG,IDH_Mut_Codel,51.29,male,Alive,651.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-DU-8165,DU,TCGA-LGG,IDH_WT,60.13,female,Alive,582.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-8166,DU,TCGA-LGG,IDH_Mut_Noncodel,29.13,female,Alive,516.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-8167,DU,TCGA-LGG,IDH_Mut_Noncodel,69.16,female,Alive,471.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,test,True
+TCGA-DU-8168,DU,TCGA-LGG,IDH_Mut_Codel,55.13,female,Alive,431.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-A5TP,DU,TCGA-LGG,IDH_Mut_Noncodel,33.16,male,Alive,1012.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-A5TR,DU,TCGA-LGG,IDH_Mut_Noncodel,51.45,male,Alive,908.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-A5TS,DU,TCGA-LGG,IDH_Mut_Noncodel,42.85,male,Alive,964.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-A5TT,DU,TCGA-LGG,IDH_WT,70.43,male,Alive,743.0,,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-A5TU,DU,TCGA-LGG,IDH_Mut_Noncodel,62.45,female,Alive,796.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-DU-A5TW,DU,TCGA-LGG,IDH_Mut_Noncodel,33.15,female,Alive,760.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-A5TY,DU,TCGA-LGG,IDH_WT,46.39,female,Dead,1033.0,1033.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-DU-A6S2,DU,TCGA-LGG,IDH_Mut_Codel,37.23,female,Alive,777.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-A6S3,DU,TCGA-LGG,IDH_Mut_Codel,60.34,male,Alive,656.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-A6S6,DU,TCGA-LGG,IDH_Mut_Codel,35.07,female,Alive,2893.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-DU-A6S7,DU,TCGA-LGG,IDH_Mut_Noncodel,27.84,female,Alive,638.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-DU-A6S8,DU,TCGA-LGG,IDH_Mut_Codel,74.15,female,Alive,678.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-A76K,DU,TCGA-LGG,IDH_WT,87.0,male,Dead,347.0,347.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-A76L,DU,TCGA-LGG,IDH_WT,54.27,male,Dead,814.0,814.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-A76O,DU,TCGA-LGG,IDH_Mut_Noncodel,30.01,male,Alive,522.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-DU-A76R,DU,TCGA-LGG,IDH_Mut_Codel,51.85,male,Dead,648.0,648.0,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-A7T6,DU,TCGA-LGG,IDH_Mut_Codel,73.28,female,Dead,547.0,547.0,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-DU-A7T8,DU,TCGA-LGG,IDH_Mut_Noncodel,35.89,male,Dead,4229.0,4229.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-A7TA,DU,TCGA-LGG,IDH_Mut_Noncodel,32.21,male,Alive,2565.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-DU-A7TB,DU,TCGA-LGG,IDH_WT,56.68,male,Alive,1567.0,,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-A7TC,DU,TCGA-LGG,IDH_Mut_Noncodel,32.54,male,Alive,1137.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-DU-A7TD,DU,TCGA-LGG,IDH_WT,52.09,male,Dead,228.0,228.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-DU-A7TG,DU,TCGA-LGG,IDH_Mut_Noncodel,40.17,male,Dead,1351.0,1351.0,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-DU-A7TJ,DU,TCGA-LGG,IDH_WT,55.84,male,Alive,17.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-E1-A7YD,E1,TCGA-LGG,IDH_WT,57.55,male,Dead,435.0,435.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,,,1,1,train,False
+TCGA-E1-A7YE,E1,TCGA-LGG,IDH_Mut_Noncodel,32.77,female,Dead,886.0,886.0,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,,,1,1,train,False
+TCGA-E1-A7YH,E1,TCGA-LGG,IDH_Mut_Noncodel,47.82,female,Dead,2835.0,2835.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7YI,E1,TCGA-LGG,IDH_Mut_Noncodel,33.48,female,Dead,111.0,111.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7YJ,E1,TCGA-LGG,IDH_WT,55.25,male,Dead,592.0,592.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,,,1,1,train,False
+TCGA-E1-A7YK,E1,TCGA-LGG,IDH_Mut_Noncodel,52.67,male,Dead,378.0,378.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7YL,E1,TCGA-LGG,IDH_WT,46.49,male,Dead,492.0,492.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,,,1,1,train,False
+TCGA-E1-A7YM,E1,TCGA-LGG,IDH_WT,63.69,male,Dead,648.0,648.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,,,1,1,train,False
+TCGA-E1-A7YN,E1,TCGA-LGG,IDH_WT,63.46,female,Dead,727.0,727.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7YO,E1,TCGA-LGG,IDH_Mut_Codel,45.91,male,Dead,2282.0,2282.0,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-E1-A7YS,E1,TCGA-LGG,IDH_Mut_Codel,71.62,male,Dead,466.0,466.0,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7YU,E1,TCGA-LGG,IDH_Mut_Noncodel,42.01,male,Dead,23.0,23.0,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7YV,E1,TCGA-LGG,IDH_Mut_Noncodel,26.14,female,Dead,987.0,987.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,2,test,True
+TCGA-E1-A7YW,E1,TCGA-LGG,IDH_Mut_Noncodel,28.94,male,Dead,1120.0,1120.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-E1-A7YY,E1,TCGA-LGG,IDH_Mut_Noncodel,27.01,female,Dead,4445.0,4445.0,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7Z2,E1,TCGA-LGG,IDH_WT,58.43,female,Dead,398.0,398.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,,,1,1,train,False
+TCGA-E1-A7Z3,E1,TCGA-LGG,IDH_Mut_Noncodel,31.02,female,Dead,2235.0,2235.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-E1-A7Z4,E1,TCGA-LGG,IDH_Mut_Noncodel,35.18,male,Dead,4412.0,4412.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,2,test,True
+TCGA-E1-A7Z6,E1,TCGA-LGG,IDH_Mut_Noncodel,41.03,female,Dead,984.0,984.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-EZ-7264,EZ,TCGA-LGG,IDH_Mut_Codel,47.73,female,Alive,1201.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-F6-A8O3,F6,TCGA-LGG,IDH_Mut_Codel,34.44,male,Alive,7.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-F6-A8O4,F6,TCGA-LGG,IDH_Mut_Noncodel,44.36,male,Alive,6.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-FG-5962,FG,TCGA-LGG,IDH_Mut_Codel,54.26,male,Alive,1453.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-FG-5963,FG,TCGA-LGG,IDH_WT,23.47,male,Dead,775.0,775.0,Wildtype,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-FG-5964,FG,TCGA-LGG,IDH_Mut_Codel,62.25,male,Alive,1588.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-FG-5965,FG,TCGA-LGG,IDH_Mut_Noncodel,39.01,female,Dead,1120.0,1120.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-FG-6688,FG,TCGA-LGG,IDH_WT,59.53,female,Alive,571.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-FG-6689,FG,TCGA-LGG,IDH_Mut_Noncodel,30.97,male,Alive,454.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-FG-6690,FG,TCGA-LGG,IDH_Mut_Noncodel,70.27,male,Alive,1294.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-FG-6691,FG,TCGA-LGG,IDH_Mut_Noncodel,23.01,female,Alive,1257.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-FG-6692,FG,TCGA-LGG,IDH_WT,63.99,male,Dead,561.0,561.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-FG-7634,FG,TCGA-LGG,IDH_Mut_Codel,28.68,male,Alive,467.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-FG-7636,FG,TCGA-LGG,IDH_Mut_Noncodel,48.85,male,Alive,544.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-FG-7637,FG,TCGA-LGG,IDH_Mut_Noncodel,49.51,male,Alive,1219.0,,Mutant,non-codel,WT,,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-FG-7638,FG,TCGA-LGG,IDH_Mut_Codel,31.56,female,Alive,686.0,,Mutant,codel,Mutant,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-FG-7641,FG,TCGA-LGG,IDH_Mut_Codel,31.09,male,Alive,627.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-FG-7643,FG,TCGA-LGG,IDH_WT,49.85,female,Alive,611.0,,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-FG-8181,FG,TCGA-LGG,IDH_WT,23.66,male,Alive,862.0,,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-FG-8182,FG,TCGA-LGG,IDH_Mut_Noncodel,35.52,male,Alive,416.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-FG-8185,FG,TCGA-LGG,IDH_Mut_Noncodel,37.29,male,Alive,433.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-FG-8186,FG,TCGA-LGG,IDH_Mut_Codel,42.25,female,Alive,487.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,test,True
+TCGA-FG-8187,FG,TCGA-LGG,IDH_Mut_Codel,31.99,male,Alive,611.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-FG-8188,FG,TCGA-LGG,IDH_Mut_Noncodel,41.21,male,Alive,455.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,3,train,False
+TCGA-FG-8189,FG,TCGA-LGG,IDH_Mut_Noncodel,33.91,female,Alive,685.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-FG-8191,FG,TCGA-LGG,IDH_Mut_Noncodel,30.81,male,Alive,992.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-FG-A4MU,FG,TCGA-LGG,IDH_WT,58.73,male,Alive,326.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,oligoastrocytoma,G3,1,3,train,False
+TCGA-FG-A4MW,FG,TCGA-LGG,IDH_WT,63.18,male,Dead,559.0,559.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-FG-A4MX,FG,TCGA-LGG,IDH_Mut_Noncodel,47.59,male,Alive,569.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-FG-A4MY,FG,TCGA-LGG,IDH_Mut_Noncodel,44.65,female,Alive,721.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-FG-A60J,FG,TCGA-LGG,IDH_Mut_Noncodel,47.47,female,Alive,449.0,,Mutant,non-codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-FG-A60K,FG,TCGA-LGG,IDH_Mut_Codel,34.07,female,Alive,542.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-FG-A60L,FG,TCGA-LGG,IDH_Mut_Noncodel,34.44,female,Alive,655.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-FG-A6IZ,FG,TCGA-LGG,IDH_Mut_Codel,60.99,male,Alive,457.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-FG-A6J1,FG,TCGA-LGG,IDH_Mut_Codel,44.1,female,Alive,500.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-FG-A6J3,FG,TCGA-LGG,IDH_Mut_Noncodel,52.4,female,Alive,677.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,5,train,False
+TCGA-FG-A70Y,FG,TCGA-LGG,IDH_Mut_Noncodel,20.32,female,Alive,868.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-FG-A70Z,FG,TCGA-LGG,IDH_WT,53.98,female,Alive,328.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-FG-A710,FG,TCGA-LGG,IDH_Mut_Codel,50.42,female,Alive,1115.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-FG-A711,FG,TCGA-LGG,IDH_Mut_Noncodel,33.53,female,Dead,1481.0,1481.0,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-FG-A713,FG,TCGA-LGG,IDH_Mut_Codel,74.56,female,Alive,622.0,,Mutant,codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,5,train,False
+TCGA-FG-A87N,FG,TCGA-LGG,IDH_Mut_Noncodel,37.25,female,Alive,567.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-FG-A87Q,FG,TCGA-LGG,IDH_WT,61.78,female,Alive,174.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,4,train,False
+TCGA-FN-7833,FN,TCGA-LGG,IDH_Mut_Noncodel,25.26,male,Alive,837.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,test,True
+TCGA-HT-7467,HT,TCGA-LGG,IDH_Mut_Codel,54.6,male,Alive,3.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,4,train,False
+TCGA-HT-7468,HT,TCGA-LGG,IDH_Mut_Codel,30.69,male,Alive,203.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,9,train,False
+TCGA-HT-7469,HT,TCGA-LGG,IDH_WT,30.38,male,Dead,351.0,351.0,Wildtype,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-HT-7470,HT,TCGA-LGG,IDH_Mut_Noncodel,37.26,male,Dead,1220.0,1220.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,9,train,False
+TCGA-HT-7472,HT,TCGA-LGG,IDH_Mut_Noncodel,38.24,male,Alive,1.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,4,train,False
+TCGA-HT-7473,HT,TCGA-LGG,IDH_Mut_Noncodel,28.22,male,Alive,503.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,oligoastrocytoma,G2,1,8,test,True
+TCGA-HT-7474,HT,TCGA-LGG,IDH_Mut_Noncodel,52.43,male,Alive,114.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-HT-7475,HT,TCGA-LGG,IDH_Mut_Noncodel,67.59,male,Alive,530.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,5,train,False
+TCGA-HT-7476,HT,TCGA-LGG,IDH_Mut_Noncodel,26.32,male,Alive,199.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,3,train,False
+TCGA-HT-7477,HT,TCGA-LGG,IDH_Mut_Noncodel,62.83,male,Alive,738.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-7478,HT,TCGA-LGG,IDH_Mut_Noncodel,36.18,male,Alive,194.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-HT-7479,HT,TCGA-LGG,IDH_Mut_Noncodel,44.18,male,Alive,1227.0,,Mutant,non-codel,Mutant,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,3,train,False
+TCGA-HT-7480,HT,TCGA-LGG,IDH_Mut_Codel,33.65,male,Alive,2287.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,5,test,True
+TCGA-HT-7481,HT,TCGA-LGG,IDH_Mut_Codel,39.17,male,Alive,3071.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,4,train,False
+TCGA-HT-7482,HT,TCGA-LGG,IDH_Mut_Noncodel,18.77,female,Alive,3253.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,9,test,True
+TCGA-HT-7483,HT,TCGA-LGG,IDH_Mut_Noncodel,14.42,male,Alive,5255.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,oligoastrocytoma,G2,1,4,test,True
+TCGA-HT-7485,HT,TCGA-LGG,IDH_Mut_Noncodel,42.68,male,Alive,122.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-HT-7601,HT,TCGA-LGG,IDH_Mut_Noncodel,30.09,female,Alive,153.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,5,test,True
+TCGA-HT-7602,HT,TCGA-LGG,IDH_Mut_Noncodel,21.75,male,Alive,908.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,3,train,False
+TCGA-HT-7603,HT,TCGA-LGG,IDH_Mut_Noncodel,29.8,male,Alive,705.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,3,train,False
+TCGA-HT-7604,HT,TCGA-LGG,IDH_Mut_Noncodel,50.49,male,Alive,3725.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-HT-7605,HT,TCGA-LGG,IDH_Mut_Codel,38.03,male,Alive,139.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,4,train,False
+TCGA-HT-7606,HT,TCGA-LGG,IDH_Mut_Noncodel,30.75,female,Alive,526.0,,Mutant,non-codel,WT,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,2,train,False
+TCGA-HT-7607,HT,TCGA-LGG,IDH_Mut_Codel,61.83,female,Dead,96.0,96.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,17,train,False
+TCGA-HT-7608,HT,TCGA-LGG,IDH_Mut_Codel,61.06,male,Alive,671.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,9,train,False
+TCGA-HT-7609,HT,TCGA-LGG,IDH_Mut_Noncodel,34.52,male,Alive,1399.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,5,train,False
+TCGA-HT-7610,HT,TCGA-LGG,IDH_Mut_Noncodel,25.86,female,Alive,1706.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,3,test,True
+TCGA-HT-7611,HT,TCGA-LGG,IDH_Mut_Noncodel,36.45,male,Alive,1752.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-HT-7616,HT,TCGA-LGG,IDH_Mut_Codel,75.8,male,Dead,7.0,7.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,2,train,False
+TCGA-HT-7620,HT,TCGA-LGG,IDH_Mut_Codel,40.13,male,Alive,434.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,5,train,False
+TCGA-HT-7676,HT,TCGA-LGG,IDH_Mut_Noncodel,26.47,male,Alive,5.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-7677,HT,TCGA-LGG,IDH_Mut_Codel,53.69,male,Alive,494.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,9,train,False
+TCGA-HT-7680,HT,TCGA-LGG,IDH_WT,32.77,female,Alive,23.0,,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,3,test,True
+TCGA-HT-7681,HT,TCGA-LGG,IDH_Mut_Codel,29.54,female,Alive,1359.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,4,test,True
+TCGA-HT-7684,HT,TCGA-LGG,IDH_Mut_Noncodel,58.46,male,Alive,184.0,,Mutant,non-codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,7,train,False
+TCGA-HT-7686,HT,TCGA-LGG,IDH_Mut_Noncodel,29.36,female,Alive,1300.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,3,train,False
+TCGA-HT-7687,HT,TCGA-LGG,IDH_Mut_Codel,74.43,male,Alive,3.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,4,train,False
+TCGA-HT-7688,HT,TCGA-LGG,IDH_Mut_Noncodel,59.81,male,Alive,964.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G3,1,9,train,False
+TCGA-HT-7689,HT,TCGA-LGG,IDH_Mut_Noncodel,58.4,female,Alive,455.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,3,train,False
+TCGA-HT-7690,HT,TCGA-LGG,IDH_Mut_Noncodel,29.22,male,Alive,3.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,4,train,False
+TCGA-HT-7691,HT,TCGA-LGG,IDH_WT,31.39,female,Alive,3.0,,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,2,train,False
+TCGA-HT-7692,HT,TCGA-LGG,IDH_Mut_Codel,43.06,male,Alive,90.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-HT-7693,HT,TCGA-LGG,IDH_Mut_Noncodel,51.9,female,Alive,533.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,3,train,False
+TCGA-HT-7694,HT,TCGA-LGG,IDH_Mut_Codel,60.04,male,Alive,210.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,8,test,True
+TCGA-HT-7695,HT,TCGA-LGG,IDH_Mut_Codel,29.64,female,Alive,442.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,2,train,False
+TCGA-HT-7854,HT,TCGA-LGG,IDH_WT,62.25,male,Alive,1201.0,,Wildtype,non-codel,Mutant,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,2,train,False
+TCGA-HT-7855,HT,TCGA-LGG,IDH_Mut_Noncodel,39.69,male,Alive,585.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-7856,HT,TCGA-LGG,IDH_Mut_Codel,35.99,male,Alive,1189.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,9,train,False
+TCGA-HT-7857,HT,TCGA-LGG,IDH_WT,24.4,female,Alive,7.0,,Wildtype,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-HT-7858,HT,TCGA-LGG,IDH_Mut_Noncodel,28.53,male,Alive,1540.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,4,train,False
+TCGA-HT-7860,HT,TCGA-LGG,IDH_WT,60.33,female,Alive,15.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,3,train,False
+TCGA-HT-7873,HT,TCGA-LGG,IDH_Mut_Noncodel,29.58,male,Alive,718.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,3,train,False
+TCGA-HT-7874,HT,TCGA-LGG,IDH_Mut_Codel,41.19,female,Alive,1130.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,5,train,False
+TCGA-HT-7875,HT,TCGA-LGG,IDH_Mut_Codel,56.44,male,Alive,10.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,2,train,False
+TCGA-HT-7877,HT,TCGA-LGG,IDH_Mut_Codel,20.76,female,Alive,4.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,6,train,False
+TCGA-HT-7879,HT,TCGA-LGG,IDH_Mut_Noncodel,31.82,male,Alive,112.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,3,train,False
+TCGA-HT-7880,HT,TCGA-LGG,IDH_Mut_Noncodel,30.23,male,Alive,162.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-HT-7881,HT,TCGA-LGG,IDH_Mut_Codel,38.8,male,Alive,1079.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,5,train,False
+TCGA-HT-7882,HT,TCGA-LGG,IDH_WT,66.94,male,Dead,113.0,113.0,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,5,train,False
+TCGA-HT-7884,HT,TCGA-LGG,IDH_Mut_Noncodel,44.57,female,Alive,343.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-HT-7902,HT,TCGA-LGG,IDH_Mut_Noncodel,30.44,female,Alive,956.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,2,test,True
+TCGA-HT-8010,HT,TCGA-LGG,IDH_Mut_Codel,64.83,female,Alive,50.0,,Mutant,codel,WT,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-8011,HT,TCGA-LGG,IDH_WT,55.24,male,Alive,494.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-HT-8012,HT,TCGA-LGG,IDH_Mut_Codel,30.92,female,Alive,286.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-8013,HT,TCGA-LGG,IDH_Mut_Noncodel,37.65,female,Dead,1933.0,1933.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-HT-8015,HT,TCGA-LGG,IDH_WT,21.25,male,Alive,3.0,,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-HT-8018,HT,TCGA-LGG,IDH_Mut_Noncodel,40.82,female,Dead,1152.0,1152.0,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-HT-8019,HT,TCGA-LGG,IDH_WT,34.69,female,Alive,1004.0,,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-HT-8104,HT,TCGA-LGG,IDH_WT,51.33,female,Alive,372.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-8105,HT,TCGA-LGG,IDH_Mut_Codel,54.87,male,Alive,190.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-HT-8106,HT,TCGA-LGG,IDH_Mut_Noncodel,53.54,male,Alive,3.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-HT-8107,HT,TCGA-LGG,IDH_WT,62.64,male,Alive,14.0,,Wildtype,non-codel,WT,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-HT-8108,HT,TCGA-LGG,IDH_Mut_Noncodel,26.12,female,Alive,76.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-8109,HT,TCGA-LGG,IDH_Mut_Codel,64.3,male,Alive,169.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-HT-8110,HT,TCGA-LGG,IDH_WT,58.0,male,Alive,419.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-8111,HT,TCGA-LGG,IDH_Mut_Noncodel,32.33,male,Alive,7.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-HT-8113,HT,TCGA-LGG,IDH_Mut_Noncodel,49.75,female,Alive,900.0,,Mutant,non-codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-8114,HT,TCGA-LGG,IDH_Mut_Noncodel,36.13,male,Alive,1040.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-HT-8558,HT,TCGA-LGG,IDH_WT,29.98,female,Alive,418.0,,Wildtype,non-codel,WT,,WT,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-8563,HT,TCGA-LGG,IDH_Mut_Noncodel,30.95,female,Alive,860.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-HT-8564,HT,TCGA-LGG,IDH_WT,47.91,male,Alive,478.0,,Wildtype,non-codel,WT,No combined CNA,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-A4DS,HT,TCGA-LGG,IDH_WT,55.57,female,Alive,7.0,,Wildtype,non-codel,Mutant,No combined CNA,WT,Unmethylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-HT-A4DV,HT,TCGA-LGG,IDH_Mut_Codel,51.47,female,Alive,792.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,2,train,False
+TCGA-HT-A5R5,HT,TCGA-LGG,IDH_Mut_Noncodel,33.96,female,Alive,4.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-A5R7,HT,TCGA-LGG,IDH_Mut_Noncodel,33.11,female,Alive,615.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-A5R9,HT,TCGA-LGG,IDH_Mut_Codel,48.67,female,Alive,2.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-HT-A5RA,HT,TCGA-LGG,IDH_WT,65.08,female,Alive,832.0,,Wildtype,non-codel,Mutant,No combined CNA,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-A5RB,HT,TCGA-LGG,IDH_Mut_Noncodel,24.15,male,Alive,3.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-HT-A5RC,HT,TCGA-LGG,IDH_WT,70.56,female,Dead,162.0,162.0,Wildtype,non-codel,WT,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-A614,HT,TCGA-LGG,IDH_Mut_Noncodel,47.62,male,Alive,82.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-HT-A615,HT,TCGA-LGG,IDH_Mut_Codel,38.03,female,Alive,515.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-HT-A616,HT,TCGA-LGG,IDH_Mut_Noncodel,36.2,female,Alive,55.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-HT-A617,HT,TCGA-LGG,IDH_WT,47.45,male,Alive,491.0,,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-A618,HT,TCGA-LGG,IDH_Mut_Noncodel,37.22,female,Alive,512.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-A619,HT,TCGA-LGG,IDH_Mut_Codel,51.63,female,Alive,651.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-HT-A61A,HT,TCGA-LGG,IDH_Mut_Noncodel,20.98,female,Alive,194.0,,Mutant,non-codel,Mutant,,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HT-A61B,HT,TCGA-LGG,IDH_Mut_Noncodel,22.82,male,Alive,533.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-HT-A61C,HT,TCGA-LGG,IDH_WT,66.46,male,Dead,537.0,537.0,Wildtype,non-codel,Mutant,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-HT-A74H,HT,TCGA-LGG,IDH_WT,62.56,male,Alive,74.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HT-A74J,HT,TCGA-LGG,IDH_Mut_Noncodel,33.93,male,Alive,320.0,,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-HT-A74K,HT,TCGA-LGG,IDH_Mut_Codel,58.01,female,Alive,467.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-HT-A74L,HT,TCGA-LGG,IDH_Mut_Codel,22.56,female,Alive,336.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-HT-A74O,HT,TCGA-LGG,IDH_Mut_Noncodel,34.11,male,Alive,3.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HW-7486,HW,TCGA-LGG,IDH_Mut_Codel,37.09,male,Alive,1721.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HW-7487,HW,TCGA-LGG,IDH_Mut_Codel,39.79,male,Alive,1382.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-HW-7489,HW,TCGA-LGG,IDH_Mut_Noncodel,38.88,male,Dead,1262.0,1262.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-HW-7490,HW,TCGA-LGG,IDH_Mut_Noncodel,41.32,male,Alive,1387.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-HW-7491,HW,TCGA-LGG,IDH_Mut_Codel,35.25,male,Alive,2197.0,,Mutant,codel,Mutant,No combined CNA,WT,Unmethylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HW-7495,HW,TCGA-LGG,IDH_Mut_Codel,45.07,female,Alive,1078.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HW-8319,HW,TCGA-LGG,IDH_Mut_Noncodel,34.38,female,Dead,1209.0,1209.0,Mutant,non-codel,WT,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HW-8320,HW,TCGA-LGG,IDH_Mut_Noncodel,36.97,male,Alive,1217.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HW-8321,HW,TCGA-LGG,IDH_Mut_Noncodel,31.41,male,Alive,1294.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HW-8322,HW,TCGA-LGG,IDH_Mut_Codel,39.83,male,Alive,758.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-HW-A5KJ,HW,TCGA-LGG,IDH_Mut_Codel,68.35,male,Dead,962.0,962.0,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-HW-A5KK,HW,TCGA-LGG,IDH_WT,64.3,male,Dead,388.0,388.0,Wildtype,non-codel,Mutant,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-HW-A5KL,HW,TCGA-LGG,IDH_Mut_Noncodel,42.47,female,Alive,878.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-HW-A5KM,HW,TCGA-LGG,IDH_Mut_Noncodel,35.17,male,Alive,630.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-IK-7675,IK,TCGA-LGG,IDH_Mut_Noncodel,43.53,male,Dead,578.0,578.0,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-IK-8125,IK,TCGA-LGG,IDH_Mut_Codel,62.27,male,Alive,1301.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-KT-A74X,KT,TCGA-LGG,IDH_Mut_Codel,26.26,male,Alive,438.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,3,train,False
+TCGA-KT-A7W1,KT,TCGA-LGG,IDH_WT,45.34,female,Alive,438.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-P5-A72U,P5,TCGA-LGG,IDH_WT,71.19,female,Alive,7.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-P5-A72W,P5,TCGA-LGG,IDH_Mut_Noncodel,35.18,male,Alive,317.0,,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-P5-A72X,P5,TCGA-LGG,IDH_Mut_Noncodel,21.66,male,Alive,403.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-P5-A72Z,P5,TCGA-LGG,IDH_Mut_Codel,64.29,female,Alive,354.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-P5-A730,P5,TCGA-LGG,IDH_Mut_Codel,22.02,male,Alive,333.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-P5-A731,P5,TCGA-LGG,IDH_Mut_Noncodel,59.45,female,Alive,274.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-P5-A733,P5,TCGA-LGG,IDH_Mut_Noncodel,52.41,female,Alive,414.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-P5-A735,P5,TCGA-LGG,IDH_Mut_Noncodel,38.75,female,Alive,292.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-P5-A736,P5,TCGA-LGG,IDH_Mut_Noncodel,44.63,female,Alive,230.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-P5-A737,P5,TCGA-LGG,IDH_Mut_Codel,47.61,male,Alive,372.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-P5-A77W,P5,TCGA-LGG,IDH_Mut_Codel,37.08,female,Alive,584.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,test,True
+TCGA-P5-A77X,P5,TCGA-LGG,IDH_Mut_Codel,55.11,female,Alive,105.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,test,True
+TCGA-P5-A780,P5,TCGA-LGG,IDH_Mut_Noncodel,44.25,female,Alive,72.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-P5-A781,P5,TCGA-LGG,IDH_Mut_Codel,34.93,female,Alive,134.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-QH-A65R,QH,TCGA-LGG,IDH_Mut_Codel,38.53,female,Alive,461.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-QH-A65S,QH,TCGA-LGG,IDH_Mut_Noncodel,32.47,female,Alive,77.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,test,True
+TCGA-QH-A65V,QH,TCGA-LGG,IDH_Mut_Codel,43.39,female,Alive,384.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-QH-A65X,QH,TCGA-LGG,IDH_Mut_Codel,28.58,female,Alive,482.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,test,True
+TCGA-QH-A65Z,QH,TCGA-LGG,IDH_Mut_Codel,54.54,male,Alive,427.0,,Mutant,codel,Mutant,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-QH-A6CS,QH,TCGA-LGG,IDH_WT,41.32,male,Alive,588.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-QH-A6CU,QH,TCGA-LGG,IDH_Mut_Codel,52.43,female,Alive,451.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-QH-A6CV,QH,TCGA-LGG,IDH_WT,51.9,male,Alive,442.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-QH-A6CW,QH,TCGA-LGG,IDH_Mut_Noncodel,43.39,male,Alive,414.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-QH-A6CX,QH,TCGA-LGG,IDH_WT,66.4,male,Dead,372.0,372.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-QH-A6CY,QH,TCGA-LGG,IDH_Mut_Codel,38.71,male,Alive,408.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-QH-A6CZ,QH,TCGA-LGG,IDH_Mut_Codel,38.35,male,Alive,279.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-QH-A6X3,QH,TCGA-LGG,IDH_Mut_Noncodel,27.88,male,Alive,313.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-QH-A6X4,QH,TCGA-LGG,IDH_Mut_Codel,47.25,male,Alive,442.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-QH-A6X5,QH,TCGA-LGG,IDH_Mut_Codel,58.15,female,Alive,497.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-QH-A6X8,QH,TCGA-LGG,IDH_Mut_Codel,56.87,female,Alive,509.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-QH-A6X9,QH,TCGA-LGG,IDH_Mut_Noncodel,73.9,female,Alive,58.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-QH-A6XA,QH,TCGA-LGG,IDH_Mut_Noncodel,23.29,female,Alive,502.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,test,True
+TCGA-QH-A6XC,QH,TCGA-LGG,IDH_WT,48.44,male,Alive,508.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-QH-A86X,QH,TCGA-LGG,IDH_Mut_Codel,33.91,male,Alive,337.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-QH-A870,QH,TCGA-LGG,IDH_Mut_Noncodel,38.55,female,Alive,395.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-R8-A6MK,R8,TCGA-LGG,IDH_Mut_Codel,40.29,male,Alive,2702.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,15,test,True
+TCGA-R8-A6ML,R8,TCGA-LGG,IDH_Mut_Codel,52.53,male,Alive,2860.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,7,train,False
+TCGA-R8-A6MO,R8,TCGA-LGG,IDH_Mut_Codel,53.2,female,Alive,993.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,14,train,False
+TCGA-R8-A6YH,R8,TCGA-LGG,IDH_Mut_Noncodel,,,,,,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,,,1,1,train,False
+TCGA-R8-A73M,R8,TCGA-LGG,IDH_Mut_Codel,48.21,female,Alive,1806.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-RY-A83X,RY,TCGA-LGG,IDH_Mut_Codel,46.3,female,Alive,939.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-RY-A83Y,RY,TCGA-LGG,IDH_Mut_Codel,45.09,male,Alive,166.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,test,True
+TCGA-RY-A83Z,RY,TCGA-LGG,IDH_Mut_Noncodel,54.49,female,Alive,301.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-RY-A840,RY,TCGA-LGG,IDH_Mut_Codel,47.92,male,Alive,854.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-RY-A843,RY,TCGA-LGG,IDH_Mut_Noncodel,30.34,male,Alive,63.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-RY-A845,RY,TCGA-LGG,IDH_Mut_Noncodel,40.02,female,Alive,596.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-RY-A847,RY,TCGA-LGG,IDH_Mut_Codel,45.81,male,Alive,933.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-S9-A6TS,S9,TCGA-LGG,IDH_Mut_Noncodel,48.89,female,Dead,1891.0,1891.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A6TU,S9,TCGA-LGG,IDH_Mut_Noncodel,38.63,male,Alive,2650.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-S9-A6TV,S9,TCGA-LGG,IDH_Mut_Noncodel,50.16,male,Alive,571.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,1,test,True
+TCGA-S9-A6TW,S9,TCGA-LGG,IDH_Mut_Codel,40.19,male,Alive,1250.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-S9-A6TX,S9,TCGA-LGG,IDH_Mut_Codel,46.61,male,Alive,1245.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-S9-A6TY,S9,TCGA-LGG,IDH_Mut_Codel,50.83,male,Alive,1076.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-S9-A6TZ,S9,TCGA-LGG,IDH_Mut_Noncodel,39.95,female,Alive,1120.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-S9-A6U0,S9,TCGA-LGG,IDH_WT,46.24,male,Dead,742.0,742.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A6U1,S9,TCGA-LGG,IDH_Mut_Noncodel,22.64,female,Alive,785.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-S9-A6U2,S9,TCGA-LGG,IDH_Mut_Codel,48.73,female,Alive,908.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-S9-A6U5,S9,TCGA-LGG,IDH_Mut_Codel,34.0,male,Alive,992.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-S9-A6U6,S9,TCGA-LGG,IDH_Mut_Noncodel,28.07,male,Alive,1069.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-S9-A6U8,S9,TCGA-LGG,IDH_Mut_Noncodel,24.76,male,Dead,2988.0,2988.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-S9-A6U9,S9,TCGA-LGG,IDH_Mut_Noncodel,36.85,male,Alive,2918.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A6UA,S9,TCGA-LGG,IDH_WT,66.37,male,Dead,178.0,178.0,Wildtype,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A6UB,S9,TCGA-LGG,IDH_Mut_Codel,52.63,male,Alive,3761.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-S9-A6WD,S9,TCGA-LGG,IDH_Mut_Codel,58.13,male,Alive,2289.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-S9-A6WE,S9,TCGA-LGG,IDH_Mut_Codel,34.19,male,Alive,4113.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-S9-A6WG,S9,TCGA-LGG,IDH_Mut_Noncodel,31.51,male,Alive,2602.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A6WH,S9,TCGA-LGG,IDH_Mut_Codel,73.66,female,Alive,1173.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-S9-A6WI,S9,TCGA-LGG,IDH_Mut_Noncodel,56.42,female,Alive,2585.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,test,True
+TCGA-S9-A6WL,S9,TCGA-LGG,IDH_Mut_Codel,52.66,male,Alive,946.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A6WM,S9,TCGA-LGG,IDH_WT,59.58,female,Alive,604.0,,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A6WN,S9,TCGA-LGG,IDH_Mut_Codel,38.22,female,Alive,805.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-S9-A6WO,S9,TCGA-LGG,IDH_Mut_Noncodel,29.93,male,Alive,566.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-S9-A6WP,S9,TCGA-LGG,IDH_Mut_Codel,42.87,male,Alive,567.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-S9-A6WQ,S9,TCGA-LGG,IDH_Mut_Noncodel,57.86,female,Alive,428.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,test,True
+TCGA-S9-A7IQ,S9,TCGA-LGG,IDH_Mut_Codel,45.21,female,Alive,1099.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-S9-A7IS,S9,TCGA-LGG,IDH_Mut_Noncodel,33.95,female,Dead,241.0,241.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A7IX,S9,TCGA-LGG,IDH_WT,57.75,male,Dead,819.0,819.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-S9-A7IY,S9,TCGA-LGG,IDH_Mut_Codel,39.49,male,Alive,715.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,1,train,False
+TCGA-S9-A7IZ,S9,TCGA-LGG,IDH_Mut_Noncodel,48.94,female,Alive,608.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-S9-A7J0,S9,TCGA-LGG,IDH_Mut_Noncodel,30.09,female,Alive,609.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-S9-A7J1,S9,TCGA-LGG,IDH_Mut_Codel,43.6,male,Alive,249.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-S9-A7J2,S9,TCGA-LGG,IDH_Mut_Codel,25.59,male,Alive,62.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-S9-A7J3,S9,TCGA-LGG,IDH_Mut_Codel,52.17,female,Alive,629.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-S9-A7QW,S9,TCGA-LGG,IDH_Mut_Noncodel,54.4,female,Alive,458.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A7QX,S9,TCGA-LGG,IDH_Mut_Noncodel,36.5,female,Alive,564.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A7QY,S9,TCGA-LGG,IDH_Mut_Codel,35.19,female,Alive,863.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-S9-A7QZ,S9,TCGA-LGG,IDH_Mut_Codel,41.89,male,Alive,826.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-S9-A7R1,S9,TCGA-LGG,IDH_Mut_Codel,35.12,male,Dead,5166.0,5166.0,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-S9-A7R2,S9,TCGA-LGG,IDH_WT,69.59,male,Dead,316.0,316.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A7R3,S9,TCGA-LGG,IDH_Mut_Noncodel,28.31,female,Alive,3013.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-S9-A7R4,S9,TCGA-LGG,IDH_Mut_Noncodel,46.91,male,Alive,914.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A7R7,S9,TCGA-LGG,IDH_Mut_Noncodel,27.67,male,Alive,3000.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-S9-A7R8,S9,TCGA-LGG,IDH_Mut_Noncodel,44.56,female,Dead,961.0,961.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A89V,S9,TCGA-LGG,IDH_WT,70.01,male,Alive,569.0,,Wildtype,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-S9-A89Z,S9,TCGA-LGG,IDH_Mut_Noncodel,40.68,male,Alive,623.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,test,True
+TCGA-TM-A7C3,TM,TCGA-LGG,IDH_WT,43.86,female,Dead,1666.0,1666.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-TM-A7C4,TM,TCGA-LGG,IDH_Mut_Noncodel,39.98,female,Alive,1470.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-TM-A7C5,TM,TCGA-LGG,IDH_Mut_Codel,30.9,male,Alive,1500.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-TM-A7CA,TM,TCGA-LGG,IDH_Mut_Noncodel,44.94,male,Alive,1058.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-TM-A7CF,TM,TCGA-LGG,IDH_Mut_Noncodel,41.56,female,Alive,1989.0,,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,2,test,True
+TCGA-TM-A84B,TM,TCGA-LGG,IDH_WT,40.88,male,Dead,758.0,758.0,Wildtype,non-codel,,Gain chr 7 & loss chr 10,WT,Unmethylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-TM-A84C,TM,TCGA-LGG,IDH_WT,32.44,male,Dead,492.0,492.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,1,train,False
+TCGA-TM-A84F,TM,TCGA-LGG,IDH_Mut_Noncodel,48.58,male,Alive,1796.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,2,train,False
+TCGA-TM-A84G,TM,TCGA-LGG,IDH_Mut_Codel,54.8,female,Alive,1236.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,2,train,False
+TCGA-TM-A84H,TM,TCGA-LGG,IDH_Mut_Noncodel,44.56,female,Alive,926.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G3,1,2,train,False
+TCGA-TM-A84I,TM,TCGA-LGG,IDH_Mut_Noncodel,30.72,male,Alive,854.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-TM-A84J,TM,TCGA-LGG,IDH_WT,63.22,male,Alive,735.0,,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,oligodendroglioma,G3,1,2,train,False
+TCGA-TM-A84L,TM,TCGA-LGG,IDH_Mut_Noncodel,31.48,male,Dead,1242.0,1242.0,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,2,train,False
+TCGA-TM-A84M,TM,TCGA-LGG,IDH_Mut_Codel,40.14,male,Alive,754.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,2,train,False
+TCGA-TM-A84O,TM,TCGA-LGG,IDH_Mut_Codel,61.13,female,Dead,1011.0,1011.0,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,test,True
+TCGA-TM-A84Q,TM,TCGA-LGG,IDH_Mut_Noncodel,31.95,male,Alive,772.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-TM-A84R,TM,TCGA-LGG,IDH_Mut_Codel,46.11,male,Alive,566.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,train,False
+TCGA-TM-A84S,TM,TCGA-LGG,IDH_Mut_Codel,36.75,male,Alive,454.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,1,train,False
+TCGA-TM-A84T,TM,TCGA-LGG,IDH_Mut_Noncodel,19.15,male,Alive,724.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,oligoastrocytoma,G2,1,1,train,False
+TCGA-TQ-A7RF,TQ,TCGA-LGG,IDH_Mut_Noncodel,27.16,female,Alive,650.0,,Mutant,non-codel,,No combined CNA,WT,Unmethylated,,,,,,1,1,train,False
+TCGA-TQ-A7RG,TQ,TCGA-LGG,IDH_Mut_Codel,36.21,male,Alive,599.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RH,TQ,TCGA-LGG,IDH_Mut_Noncodel,39.76,male,Alive,486.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RI,TQ,TCGA-LGG,IDH_Mut_Codel,37.78,female,Alive,62.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,test,True
+TCGA-TQ-A7RJ,TQ,TCGA-LGG,IDH_Mut_Noncodel,25.21,female,Alive,1229.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RK,TQ,TCGA-LGG,IDH_Mut_Noncodel,29.41,male,Alive,1341.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RM,TQ,TCGA-LGG,IDH_Mut_Noncodel,41.49,female,Alive,1116.0,,Mutant,non-codel,,Gain chr 7 & loss chr 10,WT,Methylated,,,,,,1,1,test,True
+TCGA-TQ-A7RN,TQ,TCGA-LGG,IDH_Mut_Codel,32.37,male,Alive,1026.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,2,train,False
+TCGA-TQ-A7RO,TQ,TCGA-LGG,IDH_Mut_Codel,29.82,male,Alive,949.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RP,TQ,TCGA-LGG,IDH_WT,66.01,male,Alive,914.0,,Wildtype,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RQ,TQ,TCGA-LGG,IDH_Mut_Codel,38.84,female,Alive,795.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RR,TQ,TCGA-LGG,IDH_Mut_Noncodel,38.39,male,Alive,787.0,,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,,,1,1,test,True
+TCGA-TQ-A7RS,TQ,TCGA-LGG,IDH_Mut_Codel,25.11,female,Alive,-1.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,test,True
+TCGA-TQ-A7RU,TQ,TCGA-LGG,IDH_Mut_Codel,51.99,male,Alive,1032.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RV,TQ,TCGA-LGG,IDH_Mut_Noncodel,27.84,male,Alive,1868.0,,Mutant,non-codel,WT,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A7RW,TQ,TCGA-LGG,IDH_Mut_Noncodel,32.32,male,Dead,821.0,821.0,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-TQ-A8XE,TQ,TCGA-LGG,IDH_Mut_Noncodel,42.79,female,Dead,954.0,954.0,Mutant,non-codel,WT,No combined CNA,WT,Methylated,,,,,,1,1,test,True
+TCGA-VM-A8C8,VM,TCGA-LGG,IDH_Mut_Noncodel,50.63,female,Alive,1397.0,,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,oligodendroglioma,G2,1,9,train,False
+TCGA-VM-A8C9,VM,TCGA-LGG,IDH_WT,37.41,female,Alive,1314.0,,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,astrocytoma,G2,1,9,train,False
+TCGA-VM-A8CA,VM,TCGA-LGG,IDH_Mut_Noncodel,54.73,male,Alive,411.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,9,train,False
+TCGA-VM-A8CB,VM,TCGA-LGG,IDH_Mut_Codel,33.79,male,Alive,3.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G3,1,9,train,False
+TCGA-VM-A8CD,VM,TCGA-LGG,IDH_WT,58.04,male,Dead,240.0,240.0,Wildtype,non-codel,,No combined CNA,WT,Unmethylated,,,,astrocytoma,G3,1,9,train,False
+TCGA-VM-A8CE,VM,TCGA-LGG,IDH_Mut_Codel,25.63,male,Alive,1191.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,9,test,True
+TCGA-VM-A8CF,VM,TCGA-LGG,IDH_Mut_Noncodel,44.72,female,Alive,609.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,9,train,False
+TCGA-VM-A8CH,VM,TCGA-LGG,IDH_Mut_Noncodel,24.65,female,Alive,714.0,,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,astrocytoma,G2,1,7,train,False
+TCGA-VV-A829,VV,TCGA-LGG,IDH_Mut_Codel,44.25,male,Alive,1127.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligoastrocytoma,G3,1,3,train,False
+TCGA-VV-A86M,VV,TCGA-LGG,IDH_Mut_Noncodel,36.83,female,Alive,487.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-W9-A837,W9,TCGA-LGG,IDH_Mut_Codel,,male,Alive,1553.0,,Mutant,codel,,No combined CNA,WT,Methylated,,,,oligodendroglioma,G2,1,1,test,True
+TCGA-WH-A86K,WH,TCGA-LGG,IDH_Mut_Noncodel,65.86,male,Alive,405.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,astrocytoma,G2,1,1,test,True
+TCGA-WY-A858,WY,TCGA-LGG,IDH_Mut_Noncodel,32.46,female,Alive,1337.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,astrocytoma,G3,1,1,train,False
+TCGA-WY-A859,WY,TCGA-LGG,IDH_Mut_Noncodel,34.58,female,Alive,1213.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-WY-A85A,WY,TCGA-LGG,IDH_Mut_Noncodel,20.21,male,Alive,1320.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-WY-A85B,WY,TCGA-LGG,IDH_Mut_Noncodel,24.14,male,Alive,1393.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False
+TCGA-WY-A85C,WY,TCGA-LGG,IDH_Mut_Noncodel,36.98,male,Alive,1426.0,,Mutant,non-codel,,No combined CNA,WT,Methylated,,,,,,1,1,train,False
+TCGA-WY-A85D,WY,TCGA-LGG,IDH_Mut_Noncodel,60.18,male,Alive,1147.0,,Mutant,non-codel,,No combined CNA,Mutant,Unmethylated,,,,,,1,1,test,True
+TCGA-WY-A85E,WY,TCGA-LGG,IDH_Mut_Noncodel,48.95,female,Alive,633.0,,Mutant,non-codel,,No combined CNA,Mutant,Methylated,,,,,,1,1,train,False

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "model": "CalibratedLogOpinionPool",
+  "epsilon": 1e-07,
+  "classes": [
+    "IDH_WT",
+    "IDH_Mut_Codel",
+    "IDH_Mut_Noncodel"
+  ],
+  "theta_bounds": [
+    -6.0,
+    6.0
+  ],
+  "theta_rna": -0.22267659428381545,
+  "theta_wsi": 0.8245960434541543,
+  "T_rna": 0.8003736528574402,
+  "T_wsi": 2.2809591708119106,
+  "alpha": 0.6088620259377385,
+  "fit_info": {
+    "step1_rna": {
+      "loss_initial": 0.22076375624052197,
+      "loss_final": 0.21600769348086546,
+      "converged": true,
+      "at_bound": false
+    },
+    "step1_wsi": {
+      "loss_initial": 0.6442998313947828,
+      "loss_final": 0.4793514346945891,
+      "converged": true,
+      "at_bound": false
+    },
+    "step2_alpha": {
+      "loss_initial": 0.17679130822725525,
+      "loss_final": 0.17244113791525936,
+      "converged": true,
+      "at_bound": false
+    },
+    "class_weights": [
+      0.8650406504065052,
+      1.374677002583974,
+      0.8956228956228967
+    ],
+    "n_rows": 2128,
+    "class_balance": true
+  }
+}

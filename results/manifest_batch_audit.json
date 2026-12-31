@@ -1,0 +1,65 @@
+{
+  "files": {
+    "tables/batch_effect_variance_partition.csv": {
+      "sha256": "01c619a4fd8e1e5143270b133f8375124494fbb41f73b0e6afd3f372bd847bb7",
+      "bytes": 3347
+    },
+    "tables/batch_effect_variance_partition.tex": {
+      "sha256": "c44a5cc4562f2d747ecd6a14a3e61e7ee5d2e71b09936054038798517473b5fc",
+      "bytes": 1995
+    },
+    "tables/batch_effect_limma_sar.csv": {
+      "sha256": "6699c4b6dfdfb962dbc155862c96fc40ced488f236bf36830124018568698468",
+      "bytes": 15572
+    },
+    "tables/batch_effect_limma_sar.tex": {
+      "sha256": "a6e9fc3e7433eccf95dbe44cb37738f74d2d62e19facfcd59cde07cc9abd83af",
+      "bytes": 3451
+    },
+    "tables/gsea_signature_pathways.csv": {
+      "sha256": "b7f02b4947539ed491e83c47af9770663b1b89a81deb6c18f564bd2119d5cd91",
+      "bytes": 33408
+    },
+    "tables/gsea_signature_pathways.tex": {
+      "sha256": "90a38d4fe6d413cc16af23e3f1f8e4b4309eb76452a8642616c476ea7a9d973b",
+      "bytes": 3771
+    },
+    "tables/gsea_all_results.csv": {
+      "sha256": "39b457272a92a27ed7d5f1d62b23469c9b90820dc628478f782eaac61ff9187d",
+      "bytes": 3280609
+    },
+    "tables/gsea_signature_gene_mapping.csv": {
+      "sha256": "1711779d4fb004633c39edb7aaa7842e3daac8cd160310fd311842fc23477f55",
+      "bytes": 918
+    },
+    "plots/fig_batch_effect_audit.png": {
+      "sha256": "2bae5ecbf8d9d6a955a03a2ded2a6445160b5c3d90a976b2969e744975312f3a",
+      "bytes": 530213
+    },
+    "plots/fig_batch_effect_audit.pdf": {
+      "sha256": "2b79ecebb2495912588dce12b6b5adc518c0e053a6faa171e30106154207611b",
+      "bytes": 52905
+    },
+    "plots/fig_biological_interpretation_gsea_cnetplot.png": {
+      "sha256": "2b960fd6e8d44b38887bddc88188bea139f814e5981970bfc809fc3edd294f73",
+      "bytes": 654413
+    },
+    "plots/fig_biological_interpretation_gsea_cnetplot.pdf": {
+      "sha256": "14d1ff8b03922cb70e2627fb094faa7303ba6f3e8dbb2e32ce61e67346d4158b",
+      "bytes": 78704
+    },
+    "metrics/biological_audit_summary.json": {
+      "sha256": "e23dac1d1dde020e2c091fe8ac60e1badd7f96782ae7900ee6e08f8842ae1899",
+      "bytes": 6987
+    }
+  },
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1"
+  },
+  "task": "08_audit_batch_effects_and_biology",
+  "seed": 42
+}

@@ -1,0 +1,194 @@
+{
+  "task": "08_audit_batch_effects_and_biology",
+  "seed": 42,
+  "cohort": "desarrollo limpia (06a), 100 %; el test ciego no se lee",
+  "n_patients": 532,
+  "n_test_patients_used": 0,
+  "n_genes_limma": 19209,
+  "classes": [
+    "IDH_WT",
+    "IDH_Mut_Codel",
+    "IDH_Mut_Noncodel"
+  ],
+  "centres": [
+    "01",
+    "07",
+    "41"
+  ],
+  "class_counts": {
+    "IDH_WT": 205,
+    "IDH_Mut_Noncodel": 198,
+    "IDH_Mut_Codel": 129
+  },
+  "centre_counts": {
+    "07": 398,
+    "41": 71,
+    "01": 63
+  },
+  "confounding": {
+    "contingency": {
+      "IDH_Mut_Codel": {
+        "01": 0,
+        "07": 129,
+        "41": 0
+      },
+      "IDH_Mut_Noncodel": {
+        "01": 4,
+        "07": 188,
+        "41": 6
+      },
+      "IDH_WT": {
+        "01": 59,
+        "07": 81,
+        "41": 65
+      }
+    },
+    "cramers_v": 0.45645006093613727,
+    "chi2": 221.68084424883406,
+    "chi2_dof": 4,
+    "chi2_p": 8.151078902299288e-47,
+    "fisher_p": 7.730881337608564e-52,
+    "fisher_method": "exact"
+  },
+  "limma": {
+    "rank": 5,
+    "df_prior": 3.744500154862212,
+    "df_residual": 527.0,
+    "design_columns": [
+      "C_IDH_WT",
+      "C_IDH_Mut_Codel",
+      "C_IDH_Mut_Noncodel",
+      "Z_01",
+      "Z_41"
+    ],
+    "trend": true,
+    "robust": true
+  },
+  "pca": {
+    "stabl_signature": {
+      "explained": [
+        0.3654376086136571,
+        0.3318258556775354
+      ],
+      "var_clase": 5.072355570702499,
+      "var_centro": 1.1008684624367058,
+      "snr": 4.607594588980365
+    },
+    "panel_2_extended": {
+      "explained": [
+        0.18609554768784067,
+        0.15482409017001908
+      ],
+      "var_clase": 2.7778934546549605,
+      "var_centro": 1.531829707077533,
+      "snr": 1.8134479582294445
+    }
+  },
+  "variance_partition_pct": {
+    "panel_2_extended": {
+      "pct_clase_median": 19.801918555233883,
+      "pct_clase_mean": 20.614119770571275,
+      "pct_centro_median": 5.724360517918237,
+      "pct_centro_mean": 12.435598227587883,
+      "pct_residual_median": 67.47138266315415,
+      "pct_residual_mean": 66.95028200184085
+    },
+    "stabl_signature": {
+      "pct_clase_median": 67.21106638046072,
+      "pct_clase_mean": 64.60430308399371,
+      "pct_centro_median": 0.6888938042276455,
+      "pct_centro_mean": 4.578636359658555,
+      "pct_residual_median": 32.78893361953928,
+      "pct_residual_mean": 30.817060556347727
+    }
+  },
+  "variance_partition_max_abs_sum_error": 1.4210854715202004e-14,
+  "sar_median": {
+    "panel_2_extended": {
+      "sar": 1.0732978745011705,
+      "sar_limma": 1.5202466128433083
+    },
+    "stabl_signature": {
+      "sar": 1.9508375070126107,
+      "sar_limma": 7.719480348895574
+    }
+  },
+  "gsea": {
+    "msigdb_release": "2025.1.Hs",
+    "fdr_threshold": 0.05,
+    "permutations": 1000,
+    "n_significant": {
+      "IDH_Mut_Codel|C5:GO:BP": 694,
+      "IDH_Mut_Codel|H": 23,
+      "IDH_Mut_Noncodel|C5:GO:BP": 38,
+      "IDH_Mut_Noncodel|H": 5,
+      "IDH_WT|C5:GO:BP": 356,
+      "IDH_WT|H": 28
+    },
+    "n_pathways_with_signature_genes": 233,
+    "signature_genes_without_sets": [
+      "LOC107985206"
+    ]
+  },
+  "r_versions": {
+    "R": "R version 4.5.3 (2026-03-11)",
+    "edgeR": "4.8.2",
+    "lme4": "2.0.6",
+    "org.Hs.eg.db": "3.22.0",
+    "limma": "3.66.0",
+    "variancePartition": "1.40.2",
+    "clusterProfiler": "4.18.4",
+    "fgsea": "1.36.2",
+    "DOSE": "4.4.0"
+  },
+  "input_sha256": {
+    "patient_splits": "2113afce2434efbf2c0f225c14ce43516110057841eff2205adb17d003c6a986",
+    "counts_train_eda_clean": "4efd6e8008aac16f2b71d32d5a95597f41661c235e0175f20f500a57696e0666",
+    "transcriptomics_metadata": "351bf76c1142816147ddd7a034259aaded445d4442ab9c08784669f23ba0262c",
+    "gene_annotation_clean": "0439b8eb518befd2cbdba36e477a24339455762be66dc5675781b501e41caa13",
+    "rna_preprocessor_npz": "4baa8c3cdec56bdcf5d6dfdec63f8bb959cf34eddcc4b7ed31b590b5f9d513bd",
+    "rna_preprocessor_json": "43344ef33f5600bf01cd41214e3d119aa94ee98f2fd0d58042287a66c337712d",
+    "final_rnaseq_metadata": "21c7d31eebf0a8e3bdd93908830217d12a71ad6c672b1317fc9b3dc635e72802",
+    "config_rnaseq": "9cb5518e343c50ddea56484ed3e2c71f155a88acab1d2069d8d3d11a7ed8b7ab",
+    "config_global": "3e164b884cfaff211f7b29dbcb58310e6fc71ad28ede9115ce996217fa72d8d4",
+    "msigdb_H": "f22066af72e215ccb7b89d88e492c07e1eef17534c2ca7b0f9902cfecbbdd8e9",
+    "msigdb_C5:GO:BP": "7fb5d2513caf56cc35b810f4ae39b6e075e5140e6cc14bf89de3bceae79b34e2"
+  },
+  "output_sha256": {
+    "results/tables/batch_effect_variance_partition.csv": "01c619a4fd8e1e5143270b133f8375124494fbb41f73b0e6afd3f372bd847bb7",
+    "results/tables/batch_effect_variance_partition.tex": "c44a5cc4562f2d747ecd6a14a3e61e7ee5d2e71b09936054038798517473b5fc",
+    "results/tables/batch_effect_limma_sar.csv": "6699c4b6dfdfb962dbc155862c96fc40ced488f236bf36830124018568698468",
+    "results/tables/batch_effect_limma_sar.tex": "a6e9fc3e7433eccf95dbe44cb37738f74d2d62e19facfcd59cde07cc9abd83af",
+    "results/tables/gsea_signature_pathways.csv": "b7f02b4947539ed491e83c47af9770663b1b89a81deb6c18f564bd2119d5cd91",
+    "results/tables/gsea_signature_pathways.tex": "90a38d4fe6d413cc16af23e3f1f8e4b4309eb76452a8642616c476ea7a9d973b",
+    "results/tables/gsea_all_results.csv": "39b457272a92a27ed7d5f1d62b23469c9b90820dc628478f782eaac61ff9187d",
+    "results/tables/gsea_signature_gene_mapping.csv": "1711779d4fb004633c39edb7aaa7842e3daac8cd160310fd311842fc23477f55",
+    "results/plots/fig_batch_effect_audit.png": "2bae5ecbf8d9d6a955a03a2ded2a6445160b5c3d90a976b2969e744975312f3a",
+    "results/plots/fig_batch_effect_audit.pdf": "2b79ecebb2495912588dce12b6b5adc518c0e053a6faa171e30106154207611b",
+    "results/plots/fig_biological_interpretation_gsea_cnetplot.png": "2b960fd6e8d44b38887bddc88188bea139f814e5981970bfc809fc3edd294f73",
+    "results/plots/fig_biological_interpretation_gsea_cnetplot.pdf": "14d1ff8b03922cb70e2627fb094faa7303ba6f3e8dbb2e32ce61e67346d4158b"
+  },
+  "efficiency": {
+    "timestamp": "2026-11-24 23:17:28",
+    "task_name": "08_audit_batch_effects_and_biology",
+    "status": "ok",
+    "elapsed_seconds": 75.54,
+    "ram_peak_mb": 3378.22,
+    "vram_peak_mb": 0.0,
+    "vram_peak_reserved_mb": 0.0,
+    "gpu_name": "not_tracked"
+  },
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35"
+  },
+  "notes": [
+    "Clase y Centro est\u00e1n confundidos (Codel solo en el centro 07; los centros 01 y 41 son casi todo IDH_WT): el SNR y el SAR marginales pueden sobrestimar el efecto de clase o de centro; se reporta tambi\u00e9n el SAR moderado de limma (sar_limma, ajustado por el otro factor).",
+    "limma usa el dise\u00f1o ~ 0 + Clase + Centro; los q de Clase y Centro son BH del F-test moderado sobre todo el transcriptoma.",
+    "variancePartition ajusta Clase como efecto aleatorio de solo 3 niveles (seg\u00fan el enunciado): sus estimaciones son inestables."
+  ]
+}

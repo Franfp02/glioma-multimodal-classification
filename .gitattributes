@@ -1,0 +1,7 @@
+# Sin conversión de finales de línea en ningún sistema: el repositorio contiene
+# sumas SHA-256 calculadas sobre los bytes exactos (particiones y resultados)
+# y algunos archivos ya versionados con CRLF.
+* -text
+
+*.png binary
+*.pdf binary

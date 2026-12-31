@@ -1,0 +1,58 @@
+{
+  "hypothesis_test": "kruskal_wallis",
+  "fdr_method": "fdr_bh",
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.1
+  },
+  "n_genes_tested": 19209,
+  "n_signature": 9,
+  "n_tournament_partitions": 20,
+  "tournament_variant": "adaptive_lasso",
+  "theta": 0.5,
+  "min_fdp_plus": 0.1111111111111111,
+  "signature_neglog10_fdr": {
+    "NSUN7": 77.03829897572737,
+    "B3GNT7": 68.55832626854124,
+    "DRG2": 64.3347029917289,
+    "FNBP1L": 50.74799361135775,
+    "RIPK2": 53.12945629812735,
+    "LOC107985206": 67.53179423210446,
+    "RNF39": 57.0902021427975,
+    "MTARC2": 49.453906459098285,
+    "TMEM97": 44.82799733280113
+  },
+  "signature_not_in_tournament": [],
+  "annotation_pending": [
+    "B3GNT7",
+    "DRG2",
+    "FNBP1L",
+    "LOC107985206",
+    "MTARC2",
+    "NSUN7",
+    "RIPK2",
+    "RNF39",
+    "TMEM97"
+  ],
+  "figures": {
+    "fdp_curve": [
+      "final_rnaseq_fdp_curve.png",
+      "final_rnaseq_fdp_curve.pdf"
+    ],
+    "diagnostic_panel": [
+      "final_rnaseq_diagnostic_panel.png",
+      "final_rnaseq_diagnostic_panel.pdf"
+    ],
+    "coefficients": [
+      "final_rnaseq_coefficients.png",
+      "final_rnaseq_coefficients.pdf"
+    ]
+  },
+  "tables": [
+    "final_rnaseq_gene_tests.csv",
+    "final_rnaseq_biological_table.csv",
+    "final_rnaseq_biological_table.tex",
+    "final_rnaseq_annotation_template.yaml"
+  ],
+  "note": "p-valores descriptivos: la huella se seleccion\u00f3 con los mismos pacientes de entrenamiento."
+}

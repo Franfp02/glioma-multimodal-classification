@@ -1,0 +1,91 @@
+# ==============================================================================
+# CONFIGURACIÓN ESPECÍFICA DE FUSIÓN MULTIMODAL (config_multimodal.yaml)
+# Proyecto: Clasificación Multimodal de Gliomas (RNA-Seq + WSI)
+# Marco de referencia: incorpora principios y buenas prácticas de transparencia, reproducibilidad y trazabilidad inspirados en el marco TRUST (Vo & Le, 2026)
+#
+# Modelo definitivo de scripts/06c_train_final_multimodal.py (glioma/models/{multimodal_fusion,final_multimodal_run}.py):
+# FUSIÓN TARDÍA CALIBRADA (CalibratedLogOpinionPool). Flujo de las tres etapas definitivas:
+#   06a  Stabl Adaptive Lasso (knockoff) + regresión logística l2 con el 100 % de la cohorte de desarrollo limpia (532 pacientes)
+#          -> firma definitiva, preprocesador ajustado en el 100 % y modelos de referencia de la literatura (mismos 532 pacientes)
+#   06b  ABMIL con el reparto 85/15 congelado (452 pacientes de entrenamiento y 80 de validación), early stopping como el torneo
+#          (AUROC por paciente, desempate por pérdida)                  -> results/checkpoints/final_models/abmil_final_model.pt
+#   06c  Ajuste de 3 parámetros (T_rna, T_wsi, alpha) sobre las probabilidades OUT-OF-FOLD de los ganadores de los dos torneos
+#          (mismas 20 particiones), con validación interna sobre las 20 particiones -> results/checkpoints/final_models/multimodal_final_model.json
+# 06c no entrena redes ni abre el conjunto de prueba independiente (20 %): la evaluación independiente es del script 07.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. ARQUITECTURA Y ESTRATEGIA DE FUSIÓN MULTIMODAL
+# ------------------------------------------------------------------------------
+fusion:
+  architecture: "calibrated_log_opinion_pool"   # Estimador determinista de 3 parámetros (sin redes ni gradiente estocástico)
+  fusion_type: "late"                           # Fusión tardía de probabilidades (no de vectores latentes)
+
+  calibrated_log_opinion_pool:
+    # 1) CLR (Aitchison, 1982):  z_{m,c} = log(p_{m,c} + eps) - (1/K) sum_k log(p_{m,k} + eps),  m en {rna, wsi}
+    epsilon: 1.0e-7
+    # 2) Temperaturas y combinación log-lineal (Guo et al., 2017; Genest y Zidek, 1986):
+    #    s_mm = alpha * z_rna / T_rna + (1 - alpha) * z_wsi / T_wsi;  p_mm = softmax(s_mm);  T_m = exp(theta_m) > 0;  alpha en [0, 1]
+    # 3) Optimización bi-etapa (scipy.optimize.minimize, L-BFGS-B) de la entropía cruzada ponderada por la frecuencia inversa de clase
+    #    (calculada solo con los pacientes de ajuste de cada etapa):
+    optimizer:
+      method: "L-BFGS-B"
+      step1_unimodal_calibration:               # T_rna y T_wsi por separado
+        theta_initial: 0.0                      # T_m = 1
+        theta_bounds: [-6.0, 6.0]               # Solo evita la divergencia con datos perfectamente separables (T entre 2.5e-3 y 4.0e2)
+      step2_modal_weight:                       # alpha con T_rna y T_wsi fijados
+        alpha_initial: 0.5
+        alpha_bounds: [0.0, 1.0]
+    class_weighting: "inverse_frequency"        # n / (K * n_c), con los conteos ponderados de los pacientes de ajuste
+
+  inputs:
+    # Predicciones sobre la partición de validación (out-of-fold) de los modelos ganadores de cada torneo, rutas relativas a la raíz del proyecto.
+    # Cada modalidad se lee de las 20 particiones (p00..p19) y se verifica fila a fila contra data/processed/splits/tournament_partitions.json.
+    rna:
+      checkpoint_dir: "results/checkpoints/rnaseq_tournament_knockoff"   # Torneo con artificial_type: knockoff (sufijo _knockoff)
+      group: "stabl_adaptive_lasso"             # Variante de Stabl elegida (decisión post hoc documentada)
+      classifier: "logistic_regression"         # Archivo de cada partición: <group>__<classifier>.json
+    wsi:
+      checkpoint_dir: "results/checkpoints/wsi_tournament"
+      aggregator: "abmil"                       # Archivo de cada partición: <aggregator>.json
+    n_partitions: 20                            # 4 repeticiones x 5 particiones
+    n_repeats: 4
+    n_folds: 5
+
+  classifier_head:
+    num_classes: 3                              # IDH_WT, IDH_Mut_Codel, IDH_Mut_Noncodel
+
+# ------------------------------------------------------------------------------
+# 2. VALIDACIÓN INTERNA Y AJUSTE DEFINITIVO (sin entrenamiento de redes)
+# ------------------------------------------------------------------------------
+training:
+  internal_validation:
+    scheme: "repeat_fold_nested"                # Cada repetición se procesa por separado: para cada partición f se ajustan (T_rna, T_wsi, alpha)
+                                                # con las probabilidades out-of-fold de la partición de entrenamiento (4/5) y se evalúa en la partición de validación (1/5)
+    compare_against: ["rna", "wsi"]             # Modelos unimodales ganadores sobre exactamente las mismas 20 particiones (sin calibrar)
+    also_report_calibrated_unimodal: true       # Añade rna_calibrated y wsi_calibrated (misma etapa 1) para separar calibración y fusión
+  definitive_fit:
+    rows: "all_partitions"                      # 4N filas: cada paciente participa 4 veces con peso total 1/N
+    sample_weight: "inverse_n_partitions"
+
+# ------------------------------------------------------------------------------
+# 3. INFERENCIA Y EVALUACIÓN MULTIMODAL
+# ------------------------------------------------------------------------------
+evaluation:
+  patient_level_evaluation: true                # Las probabilidades de los torneos ya son por paciente
+  metrics:                                      # Macro OvR (AUROC, AUPRC), MCC, Balanced Accuracy y calibración
+    - "auroc"
+    - "auprc"
+    - "mcc"
+    - "balanced_accuracy"
+    - "brier"                                   # Brier score multiclase (suma de cuadrados sobre las clases, media sobre pacientes)
+    - "ece"                                     # Expected Calibration Error de la clase predicha
+  ece_bins: 10
+  paired_tests:
+    test: "wilcoxon_signed_rank"                # Fusión frente a cada ganador unimodal, 20 particiones pareadas, bilateral
+    correction: "benjamini_hochberg"            # Sobre las 12 comparaciones (6 métricas x 2 modelos); descriptivo (las repeticiones comparten pacientes)
+    alpha: 0.05
+
+  apply_on:
+    - "internal_oof_folds"                      # 06c: predicciones sobre la partición de validación de las 20 particiones (80 % de desarrollo)
+    - "external_test"                           # Conjunto de prueba independiente (20 %): solo en el script 07, con probabilidades de los modelos de 06a y 06b

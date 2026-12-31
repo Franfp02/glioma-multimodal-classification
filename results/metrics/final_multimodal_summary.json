@@ -1,0 +1,258 @@
+{
+  "task": "06c_train_final_multimodal",
+  "seed": 42,
+  "classes": [
+    "IDH_WT",
+    "IDH_Mut_Codel",
+    "IDH_Mut_Noncodel"
+  ],
+  "parameters": {
+    "schema_version": 1,
+    "model": "CalibratedLogOpinionPool",
+    "epsilon": 1e-07,
+    "classes": [
+      "IDH_WT",
+      "IDH_Mut_Codel",
+      "IDH_Mut_Noncodel"
+    ],
+    "theta_bounds": [
+      -6.0,
+      6.0
+    ],
+    "theta_rna": -0.22267659428381545,
+    "theta_wsi": 0.8245960434541543,
+    "T_rna": 0.8003736528574402,
+    "T_wsi": 2.2809591708119106,
+    "alpha": 0.6088620259377385,
+    "fit_info": {
+      "step1_rna": {
+        "loss_initial": 0.22076375624052197,
+        "loss_final": 0.21600769348086546,
+        "converged": true,
+        "at_bound": false
+      },
+      "step1_wsi": {
+        "loss_initial": 0.6442998313947828,
+        "loss_final": 0.4793514346945891,
+        "converged": true,
+        "at_bound": false
+      },
+      "step2_alpha": {
+        "loss_initial": 0.17679130822725525,
+        "loss_final": 0.17244113791525936,
+        "converged": true,
+        "at_bound": false
+      },
+      "class_weights": [
+        0.8650406504065052,
+        1.374677002583974,
+        0.8956228956228967
+      ],
+      "n_rows": 2128,
+      "class_balance": true
+    }
+  },
+  "definitive_fit": {
+    "n_rows": 2128,
+    "n_patients": 532,
+    "row_weight": 0.00046992481203007516
+  },
+  "n_rows": 2128,
+  "n_patients": 532,
+  "inputs": {
+    "rna": {
+      "checkpoint_dir": "results/checkpoints/rnaseq_tournament_knockoff",
+      "group": "stabl_adaptive_lasso",
+      "classifier": "logistic_regression"
+    },
+    "wsi": {
+      "checkpoint_dir": "results/checkpoints/wsi_tournament",
+      "aggregator": "abmil"
+    }
+  },
+  "input_sha256": {
+    "rna": {
+      "files": {
+        "results/checkpoints/rnaseq_tournament_knockoff/p00/stabl_adaptive_lasso__logistic_regression.json": "5691ef1c7165f24d9902cac08ecdd60bb68a3b87bf5a1be178477a58bf1692d2",
+        "results/checkpoints/rnaseq_tournament_knockoff/p01/stabl_adaptive_lasso__logistic_regression.json": "c5c80e2b98a54a53de17d0c62e084ba947de68f5a57f68081ee18ae62d8c7e85",
+        "results/checkpoints/rnaseq_tournament_knockoff/p02/stabl_adaptive_lasso__logistic_regression.json": "70b6e4e1e4a6dcf37993b41a81e3b6ee82afea23a872987cadbfaadb159bb35e",
+        "results/checkpoints/rnaseq_tournament_knockoff/p03/stabl_adaptive_lasso__logistic_regression.json": "676756dd3771eab8aeef52cb96b270a666fee3bd7bf5d7e25c695549e9460b5b",
+        "results/checkpoints/rnaseq_tournament_knockoff/p04/stabl_adaptive_lasso__logistic_regression.json": "1ed7d25ae57be7336dee161d8bf6ab49cd046065e3be3dbf8cd8b330361be424",
+        "results/checkpoints/rnaseq_tournament_knockoff/p05/stabl_adaptive_lasso__logistic_regression.json": "2a9ab6caf5f4ad2dbb26bac539116c2ee3c045c39d714ac7ceabab879e724af8",
+        "results/checkpoints/rnaseq_tournament_knockoff/p06/stabl_adaptive_lasso__logistic_regression.json": "2693dbad96c7ed63d866c6f227e6de6600b22fdbbd9f02b300d98c58876b7acb",
+        "results/checkpoints/rnaseq_tournament_knockoff/p07/stabl_adaptive_lasso__logistic_regression.json": "35fb8a64800161f1ee9b8a3163816d60e02d7b85a6fd4c84f5200fef929805a5",
+        "results/checkpoints/rnaseq_tournament_knockoff/p08/stabl_adaptive_lasso__logistic_regression.json": "512a876f8756acd99bc6a98246dd05b01b1e6219dc1265ebffed92b3dadc675c",
+        "results/checkpoints/rnaseq_tournament_knockoff/p09/stabl_adaptive_lasso__logistic_regression.json": "d0f5043c9fa29b5e0abe221d3c0efa91d2f932d5b25817f929a0e77a7944fe06",
+        "results/checkpoints/rnaseq_tournament_knockoff/p10/stabl_adaptive_lasso__logistic_regression.json": "4e5336799cc19a93cf2a643f82a1b1015e7ed1e2500cf052200b1598777df560",
+        "results/checkpoints/rnaseq_tournament_knockoff/p11/stabl_adaptive_lasso__logistic_regression.json": "22fc30fae01aac4bcdb071cadd2e778daaf7872d4553de1d9d1fdb746d4038d8",
+        "results/checkpoints/rnaseq_tournament_knockoff/p12/stabl_adaptive_lasso__logistic_regression.json": "ad7a217a7ef83a79d2dfe58ed35c1ee7a462979ce09a95397666fb17d808aaf9",
+        "results/checkpoints/rnaseq_tournament_knockoff/p13/stabl_adaptive_lasso__logistic_regression.json": "9c0caa7ed92f6f4549f3ebfaed9f8ee8429bdc52b21d7673cb94cef2aa640e98",
+        "results/checkpoints/rnaseq_tournament_knockoff/p14/stabl_adaptive_lasso__logistic_regression.json": "fa95345ac2d3d53e5457af076222db9a2914565be563385fd4fbdaff239b94ba",
+        "results/checkpoints/rnaseq_tournament_knockoff/p15/stabl_adaptive_lasso__logistic_regression.json": "f848c469540b4cf6287663836755c8305cd5d7a8006d7800282c0642a1a6161a",
+        "results/checkpoints/rnaseq_tournament_knockoff/p16/stabl_adaptive_lasso__logistic_regression.json": "b35857c53ecd518db8cebdaf24462c7d1e41cee13ce3514c668453de5d429aed",
+        "results/checkpoints/rnaseq_tournament_knockoff/p17/stabl_adaptive_lasso__logistic_regression.json": "cafca43ce5edb77dd3220318f0e9b0d3c8d2cc5915bdfbe5b2d7e17cc58766d7",
+        "results/checkpoints/rnaseq_tournament_knockoff/p18/stabl_adaptive_lasso__logistic_regression.json": "9be4f65b468e2b8d5a5eafce761dcabb084a95c20bbd3226efaeaabeb2d9d252",
+        "results/checkpoints/rnaseq_tournament_knockoff/p19/stabl_adaptive_lasso__logistic_regression.json": "c380d5e67a1d5a8f63376b246c99b349b4e88d655f5194fd971386b79d576a30"
+      },
+      "combined_sha256": "49d20b3e86c4f63323adbfdf307fdc8ab0990abe61b992c81a024b400ff53aa2"
+    },
+    "wsi": {
+      "files": {
+        "results/checkpoints/wsi_tournament/p00/abmil.json": "3654c8c7317c972b1d07e8cfc2261bfb765e82d20860f368fa1dc4b4790572af",
+        "results/checkpoints/wsi_tournament/p01/abmil.json": "fb77ad97b1f710382436b24d5c764ed7ab5f7c209da4c5985282144f8d8c41f0",
+        "results/checkpoints/wsi_tournament/p02/abmil.json": "5aa451ed43c82b8949e3a882d3f4e52f3fabf56d942aaf9312776c37b78c3a16",
+        "results/checkpoints/wsi_tournament/p03/abmil.json": "cd4902b0187ba97cd44737b91ff202e6b31b2fbc3dcf1dc4460f7526589e7702",
+        "results/checkpoints/wsi_tournament/p04/abmil.json": "a302fce546538dd7f4d0df6da87cbdc6cf455197933b1f67bf569ec78ada2d7e",
+        "results/checkpoints/wsi_tournament/p05/abmil.json": "92f40613ec5a2f20aa34ec12299e5c800b6450e73dea480d14b847e45df36a81",
+        "results/checkpoints/wsi_tournament/p06/abmil.json": "e124a9bad99bbe94d2bd6497a7cf2bb942a83b3ba6ceec0566eb93834115fa2b",
+        "results/checkpoints/wsi_tournament/p07/abmil.json": "eda4b367ba8e0a03f073919108b115d7009a755cf284c1bff4d3508682abc206",
+        "results/checkpoints/wsi_tournament/p08/abmil.json": "9c6d699ebb9a0668b4ba47d6f038edbf9a12a010f0fde3c00c810b48542dda49",
+        "results/checkpoints/wsi_tournament/p09/abmil.json": "08f2743d239f4fabdd58f9252b6790483147069f608745044537b1afe4715b16",
+        "results/checkpoints/wsi_tournament/p10/abmil.json": "7a5b2e5ec27fd38dfe8fe65c5edb0b6c545de4e980d62284b0d5c762fb5f193b",
+        "results/checkpoints/wsi_tournament/p11/abmil.json": "36481bc62a22e09eea9374005064efc2d7765da205430ff6ded43e2681f44487",
+        "results/checkpoints/wsi_tournament/p12/abmil.json": "68d12730164f0d9ecc9d2140011cf4f0a5d93e0f4e269eda5c31225ec0da332e",
+        "results/checkpoints/wsi_tournament/p13/abmil.json": "2980a2300c4ad104ce00da0dd722f183909c5240bc245995e815016266e60a0c",
+        "results/checkpoints/wsi_tournament/p14/abmil.json": "1a197d570045ada0bd0c10b4e5ec2b91460c9390929026723de3976529a62e8c",
+        "results/checkpoints/wsi_tournament/p15/abmil.json": "3acb892e996efaaa44f7c7b1a1509f8ce9f4f362a59eb46190150e3f92c20c20",
+        "results/checkpoints/wsi_tournament/p16/abmil.json": "454aef7c2764a4a625d365e2ff90a01464e540286a61e9ee911cf94536117b07",
+        "results/checkpoints/wsi_tournament/p17/abmil.json": "2185b43d1ba96aac680756e969204884ec0cfc4de459b7d7261d0bf19eb891f8",
+        "results/checkpoints/wsi_tournament/p18/abmil.json": "6438b1d77949efb495864321851e2892a1f9bef9baa0bcf7cd06aa18cc28f229",
+        "results/checkpoints/wsi_tournament/p19/abmil.json": "2d5a1a889bb71b356748d3a2561758927d9d9061bee5fb13db6f13fd311a8412"
+      },
+      "combined_sha256": "301db93bdfae97b85d3e1e0bd4b4b252e50b2e1730a344affec9e4d3f8a9bbe3"
+    }
+  },
+  "internal_validation_summary": [
+    {
+      "method": "fusion",
+      "auroc_mean": 0.9916390286339751,
+      "auroc_std": 0.010924728277852697,
+      "auprc_mean": 0.9833661041250344,
+      "auprc_std": 0.020594053509053998,
+      "mcc_mean": 0.931670354775837,
+      "mcc_std": 0.053865108354367176,
+      "balanced_accuracy_mean": 0.9535628517823639,
+      "balanced_accuracy_std": 0.04015032266935148,
+      "brier_mean": 0.08749704948494365,
+      "brier_std": 0.0727697691844445,
+      "ece_mean": 0.06559941976004224,
+      "ece_std": 0.07534860685151211
+    },
+    {
+      "method": "rna",
+      "auroc_mean": 0.9920974365131678,
+      "auroc_std": 0.008127288691175572,
+      "auprc_mean": 0.9844217509617563,
+      "auprc_std": 0.016221289873955724,
+      "mcc_mean": 0.9207023935396398,
+      "mcc_std": 0.05219305892774345,
+      "balanced_accuracy_mean": 0.9448545445069836,
+      "balanced_accuracy_std": 0.04297186967677704,
+      "brier_mean": 0.10791279019233926,
+      "brier_std": 0.11330676607455731,
+      "ece_mean": 0.07460270683503128,
+      "ece_std": 0.10905154108995557
+    },
+    {
+      "method": "wsi",
+      "auroc_mean": 0.9445167573222573,
+      "auroc_std": 0.017851847121322144,
+      "auprc_mean": 0.8946621928672875,
+      "auprc_std": 0.03240400763310786,
+      "mcc_mean": 0.7459647466993387,
+      "mcc_std": 0.05060140013918026,
+      "balanced_accuracy_mean": 0.8277925265791121,
+      "balanced_accuracy_std": 0.03572558067391904,
+      "brier_mean": 0.26844226075169175,
+      "brier_std": 0.06511693332450502,
+      "ece_mean": 0.10828729275990452,
+      "ece_std": 0.03742230910472833
+    },
+    {
+      "method": "rna_calibrated",
+      "auroc_mean": 0.9921286810286098,
+      "auroc_std": 0.008159197493376543,
+      "auprc_mean": 0.9844687234405937,
+      "auprc_std": 0.016332366192197866,
+      "mcc_mean": 0.9207023935396398,
+      "mcc_std": 0.05219305892774345,
+      "balanced_accuracy_mean": 0.9448545445069836,
+      "balanced_accuracy_std": 0.04297186967677704,
+      "brier_mean": 0.1087710392400559,
+      "brier_std": 0.11473922058980694,
+      "ece_mean": 0.0766824103422992,
+      "ece_std": 0.10766185298727123
+    },
+    {
+      "method": "wsi_calibrated",
+      "auroc_mean": 0.9445148501882338,
+      "auroc_std": 0.01757002911308559,
+      "auprc_mean": 0.8953531800546102,
+      "auprc_std": 0.03182946413937566,
+      "mcc_mean": 0.7459647466993387,
+      "mcc_std": 0.05060140013918026,
+      "balanced_accuracy_mean": 0.8277925265791121,
+      "balanced_accuracy_std": 0.03572558067391904,
+      "brier_mean": 0.2612105327975835,
+      "brier_std": 0.048254035378246275,
+      "ece_mean": 0.08995232029025438,
+      "ece_std": 0.042234234256407134
+    }
+  ],
+  "parameter_stability": [
+    {
+      "parameter": "T_rna",
+      "mean": 0.7892730940860606,
+      "std": 0.21236890639080333,
+      "min": 0.3252417385421407,
+      "max": 1.2142161712031558
+    },
+    {
+      "parameter": "T_wsi",
+      "mean": 2.2793750537656736,
+      "std": 0.1945951079922211,
+      "min": 1.8095074726880767,
+      "max": 2.682141951473512
+    },
+    {
+      "parameter": "alpha",
+      "mean": 0.6279865929873425,
+      "std": 0.10790323355678141,
+      "min": 0.4710057427301987,
+      "max": 0.8306029123702183
+    }
+  ],
+  "pooled_oof_metrics_definitive_fit": {
+    "fusion": {
+      "auroc": 0.9911748400456079,
+      "auprc": 0.9812093350109284,
+      "mcc": 0.9310919894048003,
+      "balanced_accuracy": 0.953934504813688,
+      "brier": 0.07943263296517213,
+      "ece": 0.035017564011551566
+    },
+    "rna": {
+      "auroc": 0.988386340478459,
+      "auprc": 0.977069481749672,
+      "mcc": 0.9194905436233707,
+      "balanced_accuracy": 0.9447241845568563,
+      "brier": 0.10813854398905269,
+      "ece": 0.05198221034157587
+    },
+    "wsi": {
+      "auroc": 0.9389658847305099,
+      "auprc": 0.8778174835141649,
+      "mcc": 0.7428925015058316,
+      "balanced_accuracy": 0.8279315178634521,
+      "brier": 0.26855003332486027,
+      "ece": 0.08648260877086617
+    }
+  },
+  "roundtrip_max_abs_diff": 0.0,
+  "notes": [
+    "Las probabilidades out-of-fold de los pacientes de train_fold proceden de modelos del torneo entrenados con filas del test_fold de ese pliegue: la fuga solo afecta a la calibraci\u00f3n de 3 par\u00e1metros y no a las probabilidades evaluadas.",
+    "Los valores p pareados son descriptivos (las repeticiones comparten pacientes).",
+    "En el script 07 el integrador recibe las probabilidades de los modelos definitivos de 06a (100 %) y 06b (85 %), entrenados con m\u00e1s datos que los modelos del torneo, por lo que su confianza puede diferir ligeramente.",
+    "El test ciego (20 %) no se abre en 06c."
+  ]
+}

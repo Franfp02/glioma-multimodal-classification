@@ -1,0 +1,164 @@
+{
+  "task": "06a_train_final_rnaseq",
+  "seed": 42,
+  "classes": [
+    "IDH_WT",
+    "IDH_Mut_Codel",
+    "IDH_Mut_Noncodel"
+  ],
+  "n_patients": 532,
+  "training_set": "100 % de la cohorte de desarrollo limpia (sin reparto de validaci\u00f3n)",
+  "class_counts": {
+    "IDH_WT": 205,
+    "IDH_Mut_Codel": 129,
+    "IDH_Mut_Noncodel": 198
+  },
+  "preprocessing": {
+    "tmm_ref_sample": "TCGA-E1-A7YH",
+    "n_genes_input": 25805,
+    "n_genes_kept": 19209,
+    "tmm_log_gm_raw": -0.006053649788511538,
+    "norm_factor_min": 0.6865467489231786,
+    "norm_factor_max": 1.4848360360689183,
+    "n_samples": 532
+  },
+  "preprocessor_roundtrip_max_abs_diff": 6.661338147750939e-15,
+  "stabl": {
+    "variant": "adaptive_lasso",
+    "artificial_type": "knockoff",
+    "n_bootstraps": 300,
+    "theta": 0.5,
+    "min_fdp_plus": 0.1111111111111111,
+    "n_selected": 9,
+    "seconds": 8113.433286481071
+  },
+  "models": [
+    {
+      "group": "stabl_signature",
+      "classifier": "logistic_regression",
+      "n_genes": 9,
+      "gene_ids": [
+        "ENSG00000104312",
+        "ENSG00000108591",
+        "ENSG00000109084",
+        "ENSG00000117791",
+        "ENSG00000137942",
+        "ENSG00000156966",
+        "ENSG00000179299",
+        "ENSG00000204618",
+        "ENSG00000286391"
+      ],
+      "symbols": [
+        "RIPK2",
+        "DRG2",
+        "TMEM97",
+        "MTARC2",
+        "FNBP1L",
+        "B3GNT7",
+        "NSUN7",
+        "RNF39",
+        "LOC107985206"
+      ],
+      "best_params": {
+        "C": 0.01
+      },
+      "inner_cv_auroc": 0.9965598781821935,
+      "seconds": 0.03580852225422859,
+      "missing_genes": [],
+      "file": "stabl_signature__logistic_regression.joblib"
+    },
+    {
+      "group": "panel_1_minimal",
+      "classifier": "svm",
+      "n_genes": 4,
+      "gene_ids": [
+        "ENSG00000079432",
+        "ENSG00000138413",
+        "ENSG00000162613",
+        "ENSG00000182054"
+      ],
+      "symbols": [
+        "CIC",
+        "IDH1",
+        "FUBP1",
+        "IDH2"
+      ],
+      "best_params": {
+        "C": 1.0,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "inner_cv_auroc": 0.8412107536377448,
+      "seconds": 0.39938670489937067,
+      "missing_genes": [],
+      "file": "panel_1_minimal__svm.joblib"
+    },
+    {
+      "group": "panel_2_extended",
+      "classifier": "logistic_regression",
+      "n_genes": 20,
+      "gene_ids": [
+        "ENSG00000060982",
+        "ENSG00000067369",
+        "ENSG00000079432",
+        "ENSG00000085224",
+        "ENSG00000099810",
+        "ENSG00000104884",
+        "ENSG00000105281",
+        "ENSG00000105552",
+        "ENSG00000115419",
+        "ENSG00000124762",
+        "ENSG00000135821",
+        "ENSG00000138413",
+        "ENSG00000141510",
+        "ENSG00000146648",
+        "ENSG00000147883",
+        "ENSG00000147889",
+        "ENSG00000162613",
+        "ENSG00000164362",
+        "ENSG00000171862",
+        "ENSG00000182054"
+      ],
+      "symbols": [
+        "BCAT1",
+        "TP53BP1",
+        "CIC",
+        "ATRX",
+        "MTAP",
+        "ERCC2",
+        "SLC1A5",
+        "BCAT2",
+        "GLS",
+        "CDKN1A",
+        "GLUL",
+        "IDH1",
+        "TP53",
+        "EGFR",
+        "CDKN2B",
+        "CDKN2A",
+        "FUBP1",
+        "TERT",
+        "PTEN",
+        "IDH2"
+      ],
+      "best_params": {
+        "C": 0.1
+      },
+      "inner_cv_auroc": 0.9868528649102608,
+      "seconds": 0.03606374701485038,
+      "missing_genes": [],
+      "file": "panel_2_extended__logistic_regression.joblib"
+    }
+  ],
+  "decisions_post_hoc": {
+    "stabl_signature": "logistic_regression",
+    "panel_1_minimal": "svm",
+    "panel_2_extended": "logistic_regression",
+    "stabl_variant": "adaptive_lasso"
+  },
+  "notes": [
+    "inner_cv_auroc es optimista para la huella de Stabl, porque los genes se eligieron con los mismos pacientes de entrenamiento. Las estimaciones no sesgadas por la selecci\u00f3n de genes son las del torneo (20 particiones) y las del test ciego (script 07).",
+    "Las variables artificiales de Stabl son de tipo 'knockoff', seg\u00fan final_models.signature en config_rnaseq.yaml."
+  ],
+  "signature_csv_sha256": "1015ff966b1d8b1b8f00d647eaaf95b88aa76d4ba36559c0d56bc540c0b9edd6"
+}

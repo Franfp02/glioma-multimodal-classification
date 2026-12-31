@@ -1,0 +1,387 @@
+{
+  "prefix": "rnaseq_tournament",
+  "generated_at_utc": "2026-11-23T12:55:40+00:00",
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "xgboost": "3.2.0",
+    "torch": "2.3.1",
+    "stabl": "1.0.0",
+    "statsmodels": "0.15.0",
+    "scipy": "1.15.2"
+  },
+  "seeds": {
+    "master_seed": 42,
+    "n_tournament_partitions": 20,
+    "child_seeds": [
+      3444837047,
+      2669555309,
+      2046530742,
+      3581440988
+    ]
+  },
+  "partitions": {
+    "cohort_sha256": "40a6a8aa7bcc3460ca53aade45614a4e8e7fe7eb12a2818e5722dcd930f43838",
+    "n_patients": 532,
+    "sha256": "cb5a2b5ce91a1dcece81742908f338f70e6953ef36a1fe63ca018eedb955dc4b"
+  },
+  "configuration": {
+    "preprocessing": {
+      "ensembl_cleaning": {
+        "remove_version": true,
+        "deduplication_strategy": "max_median"
+      },
+      "biotypes": {
+        "allowed_biotypes": [
+          "protein_coding",
+          "lncRNA"
+        ],
+        "require_valid_hgnc": true,
+        "recover_hgnc_from_gencode_name": true
+      },
+      "sequencing_depth": {
+        "min_read_counts": 10000000
+      },
+      "edger_filter_by_expr": {
+        "enabled": true,
+        "min_count": 10,
+        "min_total_count": 15,
+        "large_n": 10
+      },
+      "tmm_normalization": {
+        "log_cpm_prior_count": 1.0,
+        "save_ref_sample": true
+      },
+      "zscore_scaling": {
+        "with_mean": true,
+        "with_std": true,
+        "save_train_params": true
+      }
+    },
+    "stabl": {
+      "common_params": {
+        "n_bootstraps": 300,
+        "n_jobs": 18,
+        "sample_fraction": 0.5,
+        "replace": false,
+        "artificial_type": "random_permutation",
+        "artificial_proportion": 1.0,
+        "fdr_threshold_range": [
+          0.0,
+          1.0,
+          0.01
+        ],
+        "lambda_grid": "auto",
+        "random_state": 42
+      },
+      "base_estimator": {
+        "solver": "saga",
+        "multi_class": "multinomial",
+        "class_weight": "balanced",
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "random_state": 42
+      },
+      "variants": {
+        "lasso": {
+          "penalty": "l1",
+          "n_lambda": 30,
+          "estimator": {
+            "solver": "liblinear",
+            "multi_class": "ovr",
+            "max_iter": 1000000
+          }
+        },
+        "adaptive_lasso": {
+          "penalty": "l1",
+          "n_iter_lasso": 2,
+          "n_lambda": 30,
+          "estimator": {
+            "solver": "liblinear",
+            "multi_class": "ovr",
+            "max_iter": 1000000
+          }
+        }
+      }
+    },
+    "literature_subpanels": {
+      "panel_1_minimal": {
+        "name": "Sub-panel 1 (M\u00ednimo / Marcadores Core)",
+        "genes": [
+          "IDH1",
+          "IDH2",
+          "CIC",
+          "FUBP1"
+        ]
+      },
+      "panel_2_extended": {
+        "name": "Sub-panel 2 (Extendido / Panel Glioma)",
+        "genes": [
+          "IDH1",
+          "IDH2",
+          "CIC",
+          "FUBP1",
+          "ATRX",
+          "CDKN2A",
+          "CDKN2B",
+          "CDKN1A",
+          "TP53",
+          "TP53BP1",
+          "ERCC2",
+          "MTAP",
+          "GLUL",
+          "GLS",
+          "SLC1A5",
+          "BCAT1",
+          "BCAT2",
+          "EGFR",
+          "TERT",
+          "PTEN"
+        ]
+      }
+    },
+    "classifiers": {
+      "tournament": {
+        "scoring": "roc_auc_ovr",
+        "inner_cv_folds": 5
+      },
+      "logistic_regression": {
+        "init_params": {
+          "penalty": "l2",
+          "multi_class": "multinomial",
+          "solver": "lbfgs",
+          "max_iter": 1000,
+          "random_state": 42
+        },
+        "param_grid": {
+          "C": [
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        }
+      },
+      "svm": {
+        "init_params": {
+          "decision_function_shape": "ovr",
+          "probability": true,
+          "random_state": 42
+        },
+        "param_grid": [
+          {
+            "kernel": [
+              "linear"
+            ],
+            "C": [
+              0.01,
+              0.1,
+              1.0,
+              10.0,
+              100.0
+            ]
+          },
+          {
+            "kernel": [
+              "rbf"
+            ],
+            "C": [
+              0.01,
+              0.1,
+              1.0,
+              10.0,
+              100.0
+            ],
+            "gamma": [
+              "scale",
+              "auto",
+              0.01
+            ]
+          }
+        ]
+      },
+      "xgboost": {
+        "init_params": {
+          "objective": "multi:softprob",
+          "num_class": 3,
+          "eval_metric": "mlogloss",
+          "random_state": 42
+        },
+        "param_grid": {
+          "n_estimators": [
+            50,
+            100,
+            200
+          ],
+          "max_depth": [
+            2,
+            3
+          ],
+          "learning_rate": [
+            0.01,
+            0.05,
+            0.1
+          ],
+          "subsample": [
+            0.8
+          ]
+        }
+      }
+    },
+    "rnaseq_tournament": {
+      "input_counts": "counts_train_eda_clean",
+      "baseline_classifier": "logistic_regression",
+      "grid_n_jobs": 18,
+      "empty_signature_policy": "prior",
+      "phase1": {
+        "directions": {
+          "sparsity": "min",
+          "stability_jaccard": "max",
+          "auroc_baseline": "max"
+        }
+      },
+      "primary_metrics": [
+        "auroc",
+        "auprc",
+        "mcc",
+        "f1_macro"
+      ],
+      "secondary_metrics": [
+        "balanced_accuracy",
+        "accuracy",
+        "precision_macro",
+        "recall_macro"
+      ],
+      "roc_pr_grid_points": 201
+    }
+  },
+  "inputs": {},
+  "statistical_testing": {
+    "alpha": 0.05,
+    "fdr_method": "fdr_bh",
+    "internal_tournament": {
+      "global_test": "friedman",
+      "post_hoc_test": "wilcoxon_paired_two_sided"
+    },
+    "external_test": {
+      "n_bootstraps": 2000,
+      "ci_level": 0.95,
+      "paired_bootstrap_test": true
+    }
+  },
+  "run_signature": null,
+  "checkpoints": {
+    "directory": "checkpoints/rnaseq_tournament",
+    "n_files": 300,
+    "sha256": "1bdbc66007ba77d9ee582ac363fd001b3512bb25a7424fa42d2810788eeb7ee0"
+  },
+  "outputs": {
+    "metrics/rnaseq_tournament_summary.json": {
+      "sha256": "9a713d78456a84fbdb0bb96981f70b620fbf05a22422712ae339d857a04c1212",
+      "bytes": 3489
+    },
+    "plots/rnaseq_tournament_nogueira_stability.pdf": {
+      "sha256": "281e6a868a1f7ad04ab37c60e94009145b83c4a9021e1a2d649e64c0b410a655",
+      "bytes": 18388
+    },
+    "plots/rnaseq_tournament_nogueira_stability.png": {
+      "sha256": "62f71562fa3ef63df912a44ae100ef2e13cd9ec0e1134567ce36693ead86ddcd",
+      "bytes": 84449
+    },
+    "plots/rnaseq_tournament_roc_pr_adaptive_lasso.pdf": {
+      "sha256": "25455408469575ff5ce4fad8c2a97b718b6272bbb21f211f43cc5979e1dafb96",
+      "bytes": 39362
+    },
+    "plots/rnaseq_tournament_roc_pr_adaptive_lasso.png": {
+      "sha256": "17a14cff056c2945ffe059e133ea12b7b844c43fe2b4ccb1ba623eb6dd599a47",
+      "bytes": 476356
+    },
+    "plots/rnaseq_tournament_roc_pr_lasso.pdf": {
+      "sha256": "7fe40b914e4c59c0e8ba1ed9c6d62eb8653746796887e6794bc0b6261263ca5b",
+      "bytes": 38322
+    },
+    "plots/rnaseq_tournament_roc_pr_lasso.png": {
+      "sha256": "0b3d76f52ef36dbe019e6c519602cdcf61c67e032b809e1566685bc920d91426",
+      "bytes": 466311
+    },
+    "plots/rnaseq_tournament_roc_pr_panel_1_minimal.pdf": {
+      "sha256": "c81ca0ffae770701cae1220df2bad3df51c360e4be63237b21faf9ed663c73c4",
+      "bytes": 98082
+    },
+    "plots/rnaseq_tournament_roc_pr_panel_1_minimal.png": {
+      "sha256": "9f90469a89d4a246363769855dd58b4d298e5a00a09b9b0e9fe47d952a1c897f",
+      "bytes": 1236074
+    },
+    "plots/rnaseq_tournament_roc_pr_panel_2_extended.pdf": {
+      "sha256": "62ef107327010e48175ee53e9b1643cff8376cb51c315a87d3f3c226359bd98c",
+      "bytes": 48450
+    },
+    "plots/rnaseq_tournament_roc_pr_panel_2_extended.png": {
+      "sha256": "76f4c89c501c795dbcff64b9ceced9e463c0f66fb942ae59ce755a593e1ebac8",
+      "bytes": 598954
+    },
+    "plots/rnaseq_tournament_stabl_panel.pdf": {
+      "sha256": "11193d2fb7051e551f4cbbf1a200ec48b4b406518b1efad5df6d1b1e16b0b8f7",
+      "bytes": 21648
+    },
+    "plots/rnaseq_tournament_stabl_panel.png": {
+      "sha256": "f50f8f74dfbfeae028c20b978febbfd8c35d7df803b4ab9c1b3509960caa0d01",
+      "bytes": 203624
+    },
+    "tables/rnaseq_tournament_fold_preprocessing.csv": {
+      "sha256": "19fc4716826340fd1dfe4f4c2b43a96542e406e82226b901e44c925bc0c52d30",
+      "bytes": 2694
+    },
+    "tables/rnaseq_tournament_metrics_per_partition.csv": {
+      "sha256": "c2833c680c42343de80e9f72ab50203cc077e00fe457e4ddfb9477745808931c",
+      "bytes": 47856
+    },
+    "tables/rnaseq_tournament_metrics_summary.csv": {
+      "sha256": "cbcd63533f951f0a4d102b43f712d7fd93c21381683247494149862c01ed36fd",
+      "bytes": 4373
+    },
+    "tables/rnaseq_tournament_nogueira_comparison.csv": {
+      "sha256": "18ec369bb4fc4be7d3e1c095140b39ed240060f33336826055aaa5953dc14045",
+      "bytes": 395
+    },
+    "tables/rnaseq_tournament_nogueira_d_sensitivity.csv": {
+      "sha256": "d786f560e054a315c8d74f071d58433f3b817a3718cf7e8185132ef18b2b47e4",
+      "bytes": 774
+    },
+    "tables/rnaseq_tournament_nogueira_stability.csv": {
+      "sha256": "d2f1a77c692958f1b566e4d04a6ea9f42a5e55c4cbd5c4c7141c9786ffa9337c",
+      "bytes": 400
+    },
+    "tables/rnaseq_tournament_phase1_friedman.csv": {
+      "sha256": "7ed1509cb4ea680e49641f3012064a3658398a3fa62d421ce08bd551c39f88be",
+      "bytes": 286
+    },
+    "tables/rnaseq_tournament_phase1_posthoc_wilcoxon_bh.csv": {
+      "sha256": "2d091ee3711627a5c61885a9e104e0d3fb0a1a21fc1f621c308f41d91537762b",
+      "bytes": 406
+    },
+    "tables/rnaseq_tournament_phase1_values.csv": {
+      "sha256": "479e934f8d6d2eef24346cdc0a6ff633eaeefae3d1489de390e1c39b88727f71",
+      "bytes": 2632
+    },
+    "tables/rnaseq_tournament_phase2_friedman.csv": {
+      "sha256": "e6ad4dcd8fad84a0a9952099057fa28360f4e860478bedb737e06c17d54fb7fa",
+      "bytes": 4623
+    },
+    "tables/rnaseq_tournament_phase2_posthoc_wilcoxon_bh.csv": {
+      "sha256": "289762eade22ed5203a35d74a3b082e7142b0555b3c7466ca202999eb80744d8",
+      "bytes": 11065
+    },
+    "tables/rnaseq_tournament_signature_frequency.csv": {
+      "sha256": "7b839b941fad1fb66acbfefac0691c5223e61c71dc6777b6370d9e37f651a7ac",
+      "bytes": 15264
+    },
+    "tables/rnaseq_tournament_stabl_diagnostics.csv": {
+      "sha256": "764c1012bc4a80583d3e6d29e5d05ba41a4459aaf2c3cf68f435750d82f77c66",
+      "bytes": 2576
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-10-25 17:25:14",
+  "gdc_data_release": "Data Release 46.0 - August 10, 2026",
+  "gdc_api_version": "8.5.0",
+  "projects": [
+    "TCGA-LGG",
+    "TCGA-GBM"
+  ],
+  "master_seed": 42,
+  "molecular_supplement": {
+    "file": "ceccarelli2016_supplementary_table.xlsx",
+    "sha256": "84e1b493d045dd0794f2d2dcba77d533311751b5d2e3caa7989a141cba0dfa29"
+  },
+  "counts": {
+    "n_inicial": 1133,
+    "n_clase": 992,
+    "n_rna": 800,
+    "n_wsi": 879,
+    "n_multimodal_final": 666
+  }
+}
